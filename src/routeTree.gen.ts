@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConfirmationRouteImport } from './routes/confirmation'
+import { Route as DemandeRouteImport } from './routes/demande'
+import { Route as PlombierMontrealRouteImport } from './routes/plombier-montreal'
+import { Route as ProblemesFuiteEauRouteImport } from './routes/problemes/fuite-eau'
+import { Route as ServicesIndexRouteImport } from './routes/services/index'
+import { Route as ServicesPlomberieRouteImport } from './routes/services/plomberie'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConfirmationRoute = ConfirmationRouteImport.update({
+  id: '/confirmation',
+  path: '/confirmation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemandeRoute = DemandeRouteImport.update({
+  id: '/demande',
+  path: '/demande',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlombierMontrealRoute = PlombierMontrealRouteImport.update({
+  id: '/plombier-montreal',
+  path: '/plombier-montreal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProblemesFuiteEauRoute = ProblemesFuiteEauRouteImport.update({
+  id: '/problemes/fuite-eau',
+  path: '/problemes/fuite-eau',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesPlomberieRoute = ServicesPlomberieRouteImport.update({
+  id: '/services/plomberie',
+  path: '/services/plomberie',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/confirmation': typeof ConfirmationRoute
+  '/demande': typeof DemandeRoute
+  '/plombier-montreal': typeof PlombierMontrealRoute
+  '/problemes/fuite-eau': typeof ProblemesFuiteEauRoute
+  '/services/plomberie': typeof ServicesPlomberieRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/confirmation': typeof ConfirmationRoute
+  '/demande': typeof DemandeRoute
+  '/plombier-montreal': typeof PlombierMontrealRoute
+  '/problemes/fuite-eau': typeof ProblemesFuiteEauRoute
+  '/services/plomberie': typeof ServicesPlomberieRoute
+  '/services': typeof ServicesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/confirmation': typeof ConfirmationRoute
+  '/demande': typeof DemandeRoute
+  '/plombier-montreal': typeof PlombierMontrealRoute
+  '/problemes/fuite-eau': typeof ProblemesFuiteEauRoute
+  '/services/plomberie': typeof ServicesPlomberieRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/confirmation'
+    | '/demande'
+    | '/plombier-montreal'
+    | '/problemes/fuite-eau'
+    | '/services/plomberie'
+    | '/services/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/confirmation'
+    | '/demande'
+    | '/plombier-montreal'
+    | '/problemes/fuite-eau'
+    | '/services/plomberie'
+    | '/services'
+  id:
+    | '__root__'
+    | '/'
+    | '/confirmation'
+    | '/demande'
+    | '/plombier-montreal'
+    | '/problemes/fuite-eau'
+    | '/services/plomberie'
+    | '/services/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConfirmationRoute: typeof ConfirmationRoute
+  DemandeRoute: typeof DemandeRoute
+  PlombierMontrealRoute: typeof PlombierMontrealRoute
+  ProblemesFuiteEauRoute: typeof ProblemesFuiteEauRoute
+  ServicesPlomberieRoute: typeof ServicesPlomberieRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/confirmation': {
+      id: '/confirmation'
+      path: '/confirmation'
+      fullPath: '/confirmation'
+      preLoaderRoute: typeof ConfirmationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demande': {
+      id: '/demande'
+      path: '/demande'
+      fullPath: '/demande'
+      preLoaderRoute: typeof DemandeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plombier-montreal': {
+      id: '/plombier-montreal'
+      path: '/plombier-montreal'
+      fullPath: '/plombier-montreal'
+      preLoaderRoute: typeof PlombierMontrealRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/problemes/fuite-eau': {
+      id: '/problemes/fuite-eau'
+      path: '/problemes/fuite-eau'
+      fullPath: '/problemes/fuite-eau'
+      preLoaderRoute: typeof ProblemesFuiteEauRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/plomberie': {
+      id: '/services/plomberie'
+      path: '/services/plomberie'
+      fullPath: '/services/plomberie'
+      preLoaderRoute: typeof ServicesPlomberieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConfirmationRoute: ConfirmationRoute,
+  DemandeRoute: DemandeRoute,
+  PlombierMontrealRoute: PlombierMontrealRoute,
+  ProblemesFuiteEauRoute: ProblemesFuiteEauRoute,
+  ServicesPlomberieRoute: ServicesPlomberieRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
