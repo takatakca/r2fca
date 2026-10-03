@@ -117,7 +117,7 @@ function Index() {
         <SectionTitle eyebrow="Accès rapide" title="De quoi avez-vous besoin?" />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {CATEGORIES.map((c) => {
-            const Icon = ICONS[c.icon];
+            const Icon = ICONS[c.icon] ?? Wrench;
             return (
               <Link
                 key={c.label}
