@@ -1,0 +1,84 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { Section, SectionTitle } from "@/components/Blocks";
+import proImg from "@/assets/pro-r2f.jpg";
+
+export const Route = createFileRoute("/professionnels")({
+  head: () => ({
+    meta: [
+      { title: "Professionnels — Recevez des occasions de projets | R2F" },
+      { name: "description", content: "Entrepreneurs, plombiers, électriciens et pros des services : recevez des occasions de projets correspondant à vos services et à votre secteur." },
+      { property: "og:title", content: "Rejoindre R2F — Professionnels" },
+      { property: "og:description", content: "Recevez des occasions de projets dans votre secteur." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Professionnels,
+});
+
+function Professionnels() {
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+      <Section className="border-b border-border bg-primary text-primary-foreground">
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <p className="eyebrow mb-3">Professionnels</p>
+            <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+              Recevez des occasions de projets dans votre secteur.
+            </h1>
+            <p className="mt-4 max-w-md text-lg text-primary-foreground/70">
+              Des demandes correspondant à vos services et à votre territoire. Simple, direct, sans paperasse.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link to="/demande" className="btn-cta">Je veux rejoindre R2F <ArrowRight className="h-4 w-4" /></Link>
+            </div>
+          </div>
+          <img
+            src={proImg}
+            alt="Un entrepreneur devant sa camionnette de service"
+            width={1280}
+            height={960}
+            loading="lazy"
+            className="w-full rounded-xl border border-primary-foreground/15 object-cover"
+          />
+        </div>
+      </Section>
+
+      <Section>
+        <SectionTitle title="Comment ça fonctionne" />
+        <div className="grid gap-6 md:grid-cols-3">
+          {[
+            { n: "01", t: "Choisissez vos services", d: "Indiquez les types de travaux que vous offrez : plomberie, électricité, ménage, toiture, HVAC et plus." },
+            { n: "02", t: "Choisissez votre territoire", d: "Définissez les secteurs où vous voulez recevoir des occasions." },
+            { n: "03", t: "Recevez des occasions", d: "Les demandes correspondantes vous sont transmises. Vous gérez la suite." },
+          ].map((s) => (
+            <div key={s.n} className="rounded-xl border border-border bg-card p-6">
+              <span className="font-display text-3xl font-extrabold text-accent">{s.n}</span>
+              <h3 className="mt-2 text-lg font-bold">{s.t}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{s.d}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section className="bg-secondary/40">
+        <SectionTitle title="Pour qui?" />
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {["Entrepreneurs généraux", "Plombiers", "Électriciens", "Services de ménage", "Couvreurs", "Techniciens HVAC", "Peintres", "Paysagistes"].map((p) => (
+            <div key={p} className="flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-3.5 text-sm font-semibold">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-accent" /> {p}
+            </div>
+          ))}
+        </div>
+        <div className="mt-8">
+          <Link to="/demande" className="btn-cta">Rejoindre R2F <ArrowRight className="h-4 w-4" /></Link>
+        </div>
+      </Section>
+      <Footer />
+    </div>
+  );
+}
