@@ -1,26 +1,67 @@
-# Rapid Fix Solutions
+# R2F RAPIDE2FIX
 
-RAPIDE 2 FIX R2F.CA 55505RUE IRWIN LASALLE QC ,  514 444 8578
+R2F RAPIDE2FIX is a Quebec property-services acquisition experience in the GROUPE TAKATAK ecosystem.
 
-This project was built with [Lovable](https://lovable.dev).
+## Architecture
 
-**Live app**: https://r2fca.lovable.app
+- **This repository (`takatakca/r2fca`)** owns the R2F customer-facing website/app experience.
+- **`takatakca/takatak-v1`** is the central operations brain and system-of-record orchestration layer.
+- **FLEXS** is the professional opportunity/lead surface.
+- **QMAPS** is the local business, category and service-area discovery layer.
+- Products integrate through explicit, secured, versioned APIs. R2F does not share databases with sibling products.
 
-## Build with Lovable
+R2F is developed directly from GitHub. Lovable is no longer part of the runtime, build or deployment architecture.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/a3d5cf9a-57aa-4d1e-9bf7-3102e04b1a14).
+## Local development
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requirements:
+- Node.js 22
+- npm
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+## Quality checks
+
+```sh
+npm run typecheck
+npm test
+npm run build
+```
+
+Or run the combined gate:
+
+```sh
+npm run qa
+```
+
+## Production runtime
+
+The application uses TanStack Start with Nitro. A production build is created with:
+
+```sh
+npm run build
+```
+
+and started with:
+
+```sh
+npm start
+```
+
+The expected Nitro Node entry is `.output/server/index.mjs`.
+
+No production deployment target is claimed until the repository's hosting target, domain, secrets and release approval are explicitly configured and verified.
+
+## TAKATAK integration
+
+See:
+- `docs/TAKATAK_ECOSYSTEM.md`
+- `docs/TAKATAK_INTEGRATION.md`
+- `docs/TAKATAK_INTEGRATION_STATUS.md`
+- `docs/TAKATAK_DEPLOYMENT.md`
+- `docs/TAKATAK_AGENT_HANDOFF.md`
+
+Parent TAKATAK work: `takatakca/takatak-v1#160`.
