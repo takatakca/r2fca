@@ -23,7 +23,7 @@ jobs:
           node-version: 22
 
       - name: Install
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Typecheck
         run: npm run typecheck
