@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Camera, CheckCircle2 } from "lucide-react";
 import { CATEGORIES } from "@/lib/data";
+import { submitR2FLead } from "@/lib/takatak/r2f-submit.functions";
+import type { R2FSubmission } from "@/lib/takatak/r2f-contract";
 
 const NEEDS = ["J'ai un problème", "J'ai une urgence", "J'ai un projet", "J'ai besoin d'entretien", "Je cherche un service"];
 const PROPERTIES = ["Maison", "Condo", "Duplex / Triplex", "Immeuble locatif", "Commerce", "Autre"];
@@ -17,12 +19,14 @@ type Data = {
   need: string; service: string; description: string; property: string;
   postal: string; city: string; timing: string;
   firstName: string; lastName: string; phone: string; email: string; lang: string;
+  contactConsent: boolean; marketingConsent: boolean;
 };
 
 const initial: Data = {
   need: "", service: "", description: "", property: "",
   postal: "", city: "", timing: "",
   firstName: "", lastName: "", phone: "", email: "", lang: "Français",
+  contactConsent: false, marketingConsent: false,
 };
 
 function OptionGrid({ options, value, onChange }: { options: string[]; value: string; onChange: (v: string) => void }) {
@@ -50,11 +54,99 @@ function OptionGrid({ options, value, onChange }: { options: string[]; value: st
 const inputCls =
   "w-full rounded-lg border-2 border-input bg-card px-4 py-3.5 text-base text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none";
 
+const NEED_TYPES: Record<string, R2FSubmission["project"]["needType"]> = {
+  "J'ai un problème": "problem",
+  "J'ai une urgence": "emergency",
+  "J'ai un projet": "project",
+  "J'ai besoin d'entretien": "maintenance",
+  "Je cherche un service": "service",
+};
+
+const PROPERTY_TYPES: Record<string, R2FSubmission["project"]["propertyType"]> = {
+  Maison: "house",
+  Condo: "condo",
+  "Duplex / Triplex": "duplex_triplex",
+  "Immeuble locatif": "rental_building",
+  Commerce: "commercial",
+  Autre: "other",
+};
+
+const URGENCY_TYPES: Record<string, R2FSubmission["project"]["urgency"]> = {
+  "Maintenant / urgent": "urgent",
+  "Dans les prochains jours": "days",
+  "Dans les prochaines semaines": "weeks",
+  "Je planifie seulement": "planning",
+};
+
+function campaignAttribution(): R2FSubmission["attribution"] {
+  if (typeof window === "undefined") {
+    return {
+      sourcePage: null,
+      referrer: null,
+      channel: null,
+      campaign: null,
+      utmSource: null,
+      utmMedium: null,
+      utmCampaign: null,
+      utmTerm: null,
+      utmContent: null,
+      gclid: null,
+      fbclid: null,
+      ttclid: null,
+    };
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const take = (key: string, max: number) => {
+    const value = params.get(key)?.trim();
+    return value ? value.slice(0, max) : null;
+  };
+  const utmSource = take("utm_source", 160);
+  const utmMedium = take("utm_medium", 160);
+  const utmCampaign = take("utm_campaign", 200);
+
+  return {
+    sourcePage: window.location.pathname.slice(0, 300),
+    referrer: document.referrer ? document.referrer.slice(0, 500) : null,
+    channel:
+      (utmMedium ?? utmSource ?? (document.referrer ? "referral" : "direct")).slice(
+        0,
+        100,
+      ),
+    campaign: utmCampaign?.slice(0, 160) ?? null,
+    utmSource,
+    utmMedium,
+    utmCampaign,
+    utmTerm: take("utm_term", 200),
+    utmContent: take("utm_content", 200),
+    gclid: take("gclid", 300),
+    fbclid: take("fbclid", 300),
+    ttclid: take("ttclid", 300),
+  };
+}
+
+function createRequestId(): string {
+  return globalThis.crypto?.randomUUID?.() ??
+    `r2f-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
+}
+
 export function LeadForm() {
   const [step, setStep] = useState(0);
   const [data, setData] = useState<Data>(initial);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const requestIdRef = useRef<string | null>(null);
   const navigate = useNavigate();
-  const set = (k: keyof Data) => (v: string) => setData((d) => ({ ...d, [k]: v }));
+
+  const invalidatePendingRequest = () => {
+    requestIdRef.current = null;
+    setSubmitError(null);
+  };
+
+  const set = (k: keyof Data) => (v: string) => {
+    invalidatePendingRequest();
+    setData((d) => ({ ...d, [k]: v }));
+  };
 
   const canContinue = [
     data.need !== "",
@@ -63,16 +155,89 @@ export function LeadForm() {
     data.property !== "",
     data.postal.trim().length >= 3 && data.city.trim().length > 1,
     data.timing !== "",
-    data.firstName.trim() && data.lastName.trim() && data.phone.trim().length >= 10 && data.email.includes("@"),
+    Boolean(
+      data.firstName.trim() &&
+        data.lastName.trim() &&
+        data.phone.trim().length >= 10 &&
+        data.email.includes("@") &&
+        data.contactConsent,
+    ),
     true,
   ][step];
 
-  const next = () => {
-    if (step === 7) {
-      navigate({ to: "/confirmation" });
+  const next = async () => {
+    if (step !== 7) {
+      setStep((current) => Math.min(current + 1, 7));
       return;
     }
-    setStep((s) => Math.min(s + 1, 7));
+
+    if (submitting) return;
+
+    const needType = NEED_TYPES[data.need];
+    const propertyType = PROPERTY_TYPES[data.property];
+    const urgency = URGENCY_TYPES[data.timing];
+
+    if (!needType || !propertyType || !urgency || !data.contactConsent) {
+      setSubmitError("Certaines informations de la demande sont incomplètes.");
+      return;
+    }
+
+    const requestId = requestIdRef.current ?? createRequestId();
+    requestIdRef.current = requestId;
+    setSubmitting(true);
+    setSubmitError(null);
+
+    const result = await submitR2FLead({
+      data: {
+        requestId,
+        contact: {
+          firstName: data.firstName.trim(),
+          lastName: data.lastName.trim(),
+          email: data.email.trim().toLowerCase() || null,
+          phone: data.phone.trim() || null,
+          preferredLanguage: data.lang === "English" ? "en" : "fr",
+        },
+        project: {
+          needType,
+          serviceCategory: data.service,
+          serviceSubcategory: null,
+          problemType: null,
+          market: data.property === "Commerce" ? "commercial" : "residential",
+          propertyType,
+          urgency,
+          city: data.city.trim(),
+          postalCode: data.postal.trim().toUpperCase(),
+          description: data.description.trim(),
+          budgetCents: null,
+        },
+        attribution: campaignAttribution(),
+        consent: {
+          contact: true,
+          marketing: data.marketingConsent,
+          capturedAt: new Date().toISOString(),
+        },
+      },
+    }).catch(() => ({
+      ok: false as const,
+      code: "temporarily_unavailable" as const,
+      retryable: true,
+    }));
+
+    setSubmitting(false);
+
+    if (!result.ok) {
+      setSubmitError(
+        result.retryable
+          ? "L'envoi n'a pas fonctionné pour le moment. Réessayez dans quelques instants."
+          : "La demande n'a pas pu être envoyée. Vérifiez vos informations et réessayez.",
+      );
+      return;
+    }
+
+    navigate({
+      to: "/confirmation",
+      search: { ref: result.reference },
+    });
   };
 
   return (
@@ -211,6 +376,42 @@ export function LeadForm() {
                 ))}
               </div>
             </div>
+            <div className="space-y-3 rounded-lg border border-border bg-secondary/40 p-4">
+              <label className="flex items-start gap-3 text-sm text-foreground">
+                <input
+                  type="checkbox"
+                  checked={data.contactConsent}
+                  onChange={(event) => {
+                    invalidatePendingRequest();
+                    setData((current) => ({
+                      ...current,
+                      contactConsent: event.target.checked,
+                    }));
+                  }}
+                  className="mt-0.5 h-4 w-4 accent-[var(--accent)]"
+                />
+                <span>
+                  J'autorise R2F à utiliser les renseignements fournis pour traiter ma demande et me contacter à ce sujet.
+                </span>
+              </label>
+              <label className="flex items-start gap-3 text-sm text-muted-foreground">
+                <input
+                  type="checkbox"
+                  checked={data.marketingConsent}
+                  onChange={(event) => {
+                    invalidatePendingRequest();
+                    setData((current) => ({
+                      ...current,
+                      marketingConsent: event.target.checked,
+                    }));
+                  }}
+                  className="mt-0.5 h-4 w-4 accent-[var(--accent)]"
+                />
+                <span>
+                  Je souhaite aussi recevoir des nouvelles ou offres de R2F. Cette option est facultative.
+                </span>
+              </label>
+            </div>
           </div>
         )}
 
@@ -240,17 +441,33 @@ export function LeadForm() {
           </div>
         )}
 
+        {submitError && (
+          <p role="alert" className="mt-6 rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm font-medium text-destructive">
+            {submitError}
+          </p>
+        )}
+
         <div className="mt-8 flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => setStep((s) => Math.max(s - 1, 0))}
-            disabled={step === 0}
+            disabled={step === 0 || submitting}
             className="btn-outline disabled:opacity-40"
           >
             <ArrowLeft className="h-4 w-4" /> Retour
           </button>
-          <button type="button" onClick={next} disabled={!canContinue} className="btn-cta disabled:opacity-40">
-            {step === 7 ? "Envoyer ma demande" : "Continuer"} <ArrowRight className="h-4 w-4" />
+          <button
+            type="button"
+            onClick={() => void next()}
+            disabled={!canContinue || submitting}
+            className="btn-cta disabled:opacity-40"
+          >
+            {submitting
+              ? "Envoi en cours..."
+              : step === 7
+                ? "Envoyer ma demande"
+                : "Continuer"}{" "}
+            <ArrowRight className="h-4 w-4" />
           </button>
         </div>
       </div>
