@@ -1,0 +1,136 @@
+import { createHmac } from "node:crypto";
+
+import type { R2FSubmission } from "./r2f-contract";
+
+const PATH = "/api/v1/integrations/r2f/leads";
+
+type Config = {
+  origin: string;
+  integrationId: string;
+  secret: string;
+};
+
+function readConfig(): Config | null {
+  const rawOrigin = process.env.TAKATAK_R2F_API_ORIGIN?.trim() ?? "";
+  const integrationId =
+    process.env.TAKATAK_R2F_INTEGRATION_ID?.trim() ?? "";
+  const secret = process.env.TAKATAK_R2F_INTAKE_SECRET?.trim() ?? "";
+
+  if (!rawOrigin || !integrationId || secret.length < 32) return null;
+
+  let url: URL;
+  try {
+    url = new URL(rawOrigin);
+  } catch {
+    return null;
+  }
+
+  const local =
+    url.hostname === "localhost" ||
+    url.hostname === "127.0.0.1" ||
+    url.hostname === "::1";
+
+  if (url.protocol !== "https:" && !(local && url.protocol === "http:")) {
+    return null;
+  }
+
+  return {
+    origin: url.origin,
+    integrationId,
+    secret,
+  };
+}
+
+export type SubmitR2FResult =
+  | { ok: true; reference: string; duplicate: boolean }
+  | {
+      ok: false;
+      code:
+        | "not_configured"
+        | "invalid_response"
+        | "rejected"
+        | "conflict"
+        | "rate_limited"
+        | "temporarily_unavailable";
+      retryable: boolean;
+    };
+
+export async function sendR2FLeadToTakatak(
+  input: R2FSubmission,
+): Promise<SubmitR2FResult> {
+  const config = readConfig();
+  if (!config) {
+    return { ok: false, code: "not_configured", retryable: false };
+  }
+
+  const payload = {
+    version: 1 as const,
+    ...input,
+  };
+  const rawBody = JSON.stringify(payload);
+  const timestamp = String(Math.floor(Date.now() / 1000));
+  const signature = createHmac("sha256", config.secret)
+    .update(`${timestamp}.${input.requestId}.${rawBody}`, "utf8")
+    .digest("hex");
+
+  let response: Response;
+  try {
+    response = await fetch(new URL(PATH, config.origin), {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-integration-id": config.integrationId,
+        "x-event-id": input.requestId,
+        "x-timestamp": timestamp,
+        "x-signature": `sha256=${signature}`,
+      },
+      body: rawBody,
+      signal: AbortSignal.timeout(10_000),
+      cache: "no-store",
+    });
+  } catch (error) {
+    console.error(
+      "[r2f-takatak] transport failed",
+      error instanceof Error ? error.message : "unknown_error",
+    );
+    return {
+      ok: false,
+      code: "temporarily_unavailable",
+      retryable: true,
+    };
+  }
+
+  const body = (await response.json().catch(() => null)) as
+    | { accepted?: unknown; reference?: unknown; duplicate?: unknown }
+    | null;
+
+  if (response.ok) {
+    if (
+      body?.accepted === true &&
+      typeof body.reference === "string" &&
+      /^[A-Z0-9]{8,50}$/.test(body.reference)
+    ) {
+      return {
+        ok: true,
+        reference: body.reference,
+        duplicate: body.duplicate === true,
+      };
+    }
+    return { ok: false, code: "invalid_response", retryable: true };
+  }
+
+  if (response.status === 409) {
+    return { ok: false, code: "conflict", retryable: false };
+  }
+  if (response.status === 429) {
+    return { ok: false, code: "rate_limited", retryable: true };
+  }
+  if (response.status >= 500) {
+    return {
+      ok: false,
+      code: "temporarily_unavailable",
+      retryable: true,
+    };
+  }
+  return { ok: false, code: "rejected", retryable: false };
+}
