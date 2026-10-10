@@ -57,3 +57,22 @@ TAKATAK, not R2F, orchestrates QMAPS and FLEXS.
 - QMAPS supplies candidate business/category/service-area information through its TAKATAK adapter.
 - FLEXS receives authorized opportunity projections from TAKATAK.
 - Neither child app owns the master R2F lead/project state.
+
+
+## Implemented R2F server adapter
+
+The R2F frontend now has a TanStack Start server function that:
+
+1. validates the browser payload with Zod;
+2. reads TAKATAK credentials only on the R2F server;
+3. signs the exact JSON body with HMAC-SHA256;
+4. sends it to `POST /api/v1/integrations/r2f/leads`;
+5. returns only the public TAKATAK reference or a normalized failure state to the browser.
+
+Server environment variables:
+
+- `TAKATAK_R2F_API_ORIGIN`
+- `TAKATAK_R2F_INTEGRATION_ID`
+- `TAKATAK_R2F_INTAKE_SECRET`
+
+The corresponding TAKATAK V1 endpoint is under review in `takatakca/takatak-v1#163`. Until both sides are merged and their server-only variables are configured, the frontend fails closed and does not display a false success confirmation.
