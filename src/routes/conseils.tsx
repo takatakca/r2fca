@@ -27,7 +27,8 @@ const ARTICLES = [
 ];
 
 function Conseils() {
-  const featured = ARTICLES[0]!;\n  const rest = ARTICLES.slice(1);
+  const featured = ARTICLES[0]!;
+  const rest = ARTICLES.slice(1);
   return (
     <div className="min-h-screen bg-background">
       <Header />
