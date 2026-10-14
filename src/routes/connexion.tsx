@@ -8,6 +8,7 @@ export const Route = createFileRoute("/connexion")({
     meta: [
       { title: "Accès professionnel — R2F RAPIDE2FIX" },
       { name: "description", content: "Informations sur l'activation de l'accès professionnel R2F." },
+      { name: "robots", content: "noindex, nofollow" },
       { property: "og:title", content: "Accès professionnel — R2F RAPIDE2FIX" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
