@@ -11,7 +11,10 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "start": "node .output/server/index.mjs",
+    "typecheck": "tsc --noEmit",
+    "qa": "npm run typecheck && npm run test && npm run build"
   },
   "overrides": {
     "rolldown": "1.2.1"
@@ -72,7 +75,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
-    "@lovable.dev/vite-tanstack-config": "^2.24.0",
     "@testing-library/jest-dom": "^6.6.0",
     "@testing-library/react": "^16.0.0",
     "@types/node": "^22.16.5",
@@ -91,6 +93,11 @@
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",
     "vite": "8.1.5",
-    "vitest": "^4.1.10"
+    "vitest": "^4.1.10",
+    "@testing-library/dom": "^10.4.2"
+  },
+  "packageManager": "npm@10",
+  "engines": {
+    "node": ">=22 <23"
   }
 }
