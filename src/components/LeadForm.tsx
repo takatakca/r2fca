@@ -4,6 +4,13 @@ import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { CATEGORIES } from "@/lib/data";
 import { submitR2FLead } from "@/lib/takatak/r2f-submit.functions";
 import type { R2FSubmission } from "@/lib/takatak/r2f-contract";
+import {
+  isCanadianPostalCode,
+  isValidR2FEmail,
+  isValidR2FPhone,
+  normalizeCanadianPostalCode,
+  readRequestEntryAttribution,
+} from "@/lib/takatak/r2f-input";
 
 const NEEDS = ["J'ai un problème", "J'ai une urgence", "J'ai un projet", "J'ai besoin d'entretien", "Je cherche un service"];
 const PROPERTIES = ["Maison", "Condo", "Duplex / Triplex", "Immeuble locatif", "Commerce", "Autre"];
@@ -96,7 +103,8 @@ function campaignAttribution(): R2FSubmission["attribution"] {
     };
   }
 
-  const params = new URLSearchParams(window.location.search);
+  const entry = readRequestEntryAttribution();
+  const params = new URLSearchParams(entry?.search || window.location.search);
   const take = (key: string, max: number) => {
     const value = params.get(key)?.trim();
     return value ? value.slice(0, max) : null;
@@ -106,10 +114,10 @@ function campaignAttribution(): R2FSubmission["attribution"] {
   const utmCampaign = take("utm_campaign", 200);
 
   return {
-    sourcePage: window.location.pathname.slice(0, 300),
-    referrer: document.referrer ? document.referrer.slice(0, 500) : null,
+    sourcePage: (entry?.sourcePage || window.location.pathname).slice(0, 300),
+    referrer: entry?.referrer || (document.referrer ? document.referrer.slice(0, 500) : null),
     channel:
-      (utmMedium ?? utmSource ?? (document.referrer ? "referral" : "direct")).slice(
+      (utmMedium ?? utmSource ?? (entry?.referrer || document.referrer ? "referral" : "direct")).slice(
         0,
         100,
       ),
@@ -135,6 +143,7 @@ export function LeadForm() {
   const [data, setData] = useState<Data>(initial);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [acceptedReference, setAcceptedReference] = useState<string | null>(null);
   const requestIdRef = useRef<string | null>(null);
   const navigate = useNavigate();
 
@@ -164,15 +173,19 @@ export function LeadForm() {
   const canContinue = [
     data.need !== "",
     data.service !== "",
-    data.description.trim().length > 3,
+    data.description.trim().length >= 4 && data.description.trim().length <= 4000,
     data.property !== "",
-    data.postal.trim().length >= 3 && data.city.trim().length > 1,
+    isCanadianPostalCode(data.postal) &&
+      data.city.trim().length >= 2 && data.city.trim().length <= 120,
     data.timing !== "",
     Boolean(
       data.firstName.trim() &&
         data.lastName.trim() &&
-        data.phone.trim().length >= 10 &&
-        data.email.includes("@") &&
+        data.firstName.trim().length <= 80 &&
+        data.lastName.trim().length <= 80 &&
+        (isValidR2FPhone(data.phone) || isValidR2FEmail(data.email)) &&
+        (!data.phone.trim() || isValidR2FPhone(data.phone)) &&
+        (!data.email.trim() || isValidR2FEmail(data.email)) &&
         data.contactConsent,
     ),
     true,
@@ -219,7 +232,7 @@ export function LeadForm() {
           propertyType,
           urgency,
           city: data.city.trim(),
-          postalCode: data.postal.trim().toUpperCase(),
+          postalCode: normalizeCanadianPostalCode(data.postal),
           description: data.description.trim(),
           budgetCents: null,
         },
@@ -247,11 +260,33 @@ export function LeadForm() {
       return;
     }
 
-    navigate({
-      to: "/confirmation",
-      search: { ref: result.reference },
-    });
+    // An accepted reference is the only state that can produce success UI.
+    setAcceptedReference(result.reference);
+    try {
+      window.sessionStorage.setItem("r2f:accepted-reference", result.reference);
+      await navigate({
+        to: "/confirmation",
+        search: { ref: result.reference },
+      });
+    } catch {
+      // Storage/navigation can be blocked; the in-form success is still accurate.
+    }
   };
+
+  if (acceptedReference) {
+    return (
+      <div className="mx-auto w-full max-w-2xl rounded-xl border border-border bg-card p-8 text-center" role="status">
+        <CheckCircle2 className="mx-auto h-12 w-12 text-accent" aria-hidden="true" />
+        <h2 className="mt-4 text-2xl font-extrabold">Votre demande a été reçue.</h2>
+        <p className="mt-3 text-muted-foreground">
+          Référence TAKATAK : <strong className="font-mono text-foreground">{acceptedReference}</strong>
+        </p>
+        <p className="mt-3 text-sm text-muted-foreground">
+          Conservez cette référence pour votre suivi.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto w-full max-w-2xl">
@@ -307,6 +342,7 @@ export function LeadForm() {
               value={data.description}
               onChange={(e) => set("description")(e.target.value)}
               rows={5}
+              maxLength={4000}
               placeholder="Ex. : Ma toilette est bouchée depuis ce matin..."
               className={inputCls}
             />
@@ -329,11 +365,19 @@ export function LeadForm() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="postal" className="mb-1.5 block text-sm font-semibold">Code postal</label>
-                <input id="postal" value={data.postal} onChange={(e) => set("postal")(e.target.value)} placeholder="H8N 1A1" className={inputCls} />
+                <input id="postal" value={data.postal} onChange={(e) => set("postal")(e.target.value.toUpperCase().slice(0, 12))}
+                  onBlur={() => set("postal")(normalizeCanadianPostalCode(data.postal))}
+                  autoComplete="postal-code"
+                  maxLength={12}
+                  aria-describedby="postal-help"
+                  placeholder="H8N 1A1" className={inputCls} />
+                <p id="postal-help" className="mt-1 text-xs text-muted-foreground">
+                  Code postal canadien complet (ex. H8N 1A1).
+                </p>
               </div>
               <div>
                 <label htmlFor="city" className="mb-1.5 block text-sm font-semibold">Ville</label>
-                <input id="city" value={data.city} onChange={(e) => set("city")(e.target.value)} placeholder="LaSalle" className={inputCls} />
+                <input id="city" value={data.city} onChange={(e) => set("city")(e.target.value)} maxLength={120} autoComplete="address-level2" placeholder="LaSalle" className={inputCls} />
               </div>
             </div>
           </div>
@@ -352,21 +396,24 @@ export function LeadForm() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="fn" className="mb-1.5 block text-sm font-semibold">Prénom</label>
-                <input id="fn" value={data.firstName} onChange={(e) => set("firstName")(e.target.value)} className={inputCls} autoComplete="given-name" />
+                <input id="fn" value={data.firstName} onChange={(e) => set("firstName")(e.target.value)} maxLength={80} className={inputCls} autoComplete="given-name" />
               </div>
               <div>
                 <label htmlFor="ln" className="mb-1.5 block text-sm font-semibold">Nom</label>
-                <input id="ln" value={data.lastName} onChange={(e) => set("lastName")(e.target.value)} className={inputCls} autoComplete="family-name" />
+                <input id="ln" value={data.lastName} onChange={(e) => set("lastName")(e.target.value)} maxLength={80} className={inputCls} autoComplete="family-name" />
               </div>
               <div>
                 <label htmlFor="ph" className="mb-1.5 block text-sm font-semibold">Téléphone</label>
-                <input id="ph" type="tel" value={data.phone} onChange={(e) => set("phone")(e.target.value)} placeholder="514 000 0000" className={inputCls} autoComplete="tel" />
+                <input id="ph" type="tel" value={data.phone} onChange={(e) => set("phone")(e.target.value)} maxLength={40} placeholder="514 000 0000" className={inputCls} autoComplete="tel" />
               </div>
               <div>
                 <label htmlFor="em" className="mb-1.5 block text-sm font-semibold">Courriel</label>
-                <input id="em" type="email" value={data.email} onChange={(e) => set("email")(e.target.value)} placeholder="vous@exemple.com" className={inputCls} autoComplete="email" />
+                <input id="em" type="email" value={data.email} onChange={(e) => set("email")(e.target.value)} maxLength={254} placeholder="vous@exemple.com" className={inputCls} autoComplete="email" />
               </div>
             </div>
+            <p className="text-sm text-muted-foreground">
+              Indiquez un numéro de téléphone ou un courriel valide (les deux sont facultatifs séparément).
+            </p>
             <div>
               <span className="mb-1.5 block text-sm font-semibold">Langue préférée</span>
               <div className="flex gap-3">
