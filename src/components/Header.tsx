@@ -44,7 +44,6 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <span className="text-xs font-semibold text-muted-foreground">FR / EN</span>
           <Link to="/connexion" className="text-sm font-medium text-foreground hover:text-accent">
             Connexion
           </Link>
@@ -95,7 +94,6 @@ export function Header() {
             <Link to="/connexion" onClick={() => setOpen(false)} className="rounded-md px-3 py-3 text-base font-medium text-foreground hover:bg-secondary">
               Connexion
             </Link>
-            <div className="px-3 pt-2 text-xs font-semibold text-muted-foreground">FR / EN</div>
           </div>
         </nav>
       )}
