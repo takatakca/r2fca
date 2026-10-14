@@ -80,7 +80,7 @@ function HeroForm() {
       </div>
       <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
         <CheckCircle2 className="h-3.5 w-3.5 text-accent" />
-        Gratuit et sans engagement — réponse adaptée à votre situation.
+        Décrivez votre besoin gratuitement, sans engagement.
       </p>
     </form>
   );
@@ -115,7 +115,7 @@ function Index() {
               className="w-full rounded-xl border border-border object-cover"
             />
             <div className="absolute bottom-4 left-4 rounded-lg bg-card/95 px-4 py-3 shadow-sm backdrop-blur">
-              <p className="text-sm font-bold">Ouvert 24 heures</p>
+              <p className="text-sm font-bold">Parlez-nous de votre besoin</p>
               <a href={PHONE_HREF} className="text-sm font-semibold text-accent">{PHONE}</a>
             </div>
           </div>
