@@ -52,9 +52,9 @@ function submission(): R2FSubmission {
 }
 
 afterEach(() => {
-  delete process.env.TAKATAK_R2F_API_ORIGIN;
-  delete process.env.TAKATAK_R2F_INTEGRATION_ID;
-  delete process.env.TAKATAK_R2F_INTAKE_SECRET;
+  delete process.env["TAKATAK_R2F_API_ORIGIN"];
+  delete process.env["TAKATAK_R2F_INTEGRATION_ID"];
+  delete process.env["TAKATAK_R2F_INTAKE_SECRET"];
   vi.restoreAllMocks();
 });
 
@@ -81,9 +81,9 @@ describe("R2F TAKATAK contract", () => {
   });
 
   it("signs the exact body and never needs a browser secret", async () => {
-    process.env.TAKATAK_R2F_API_ORIGIN = "https://takatak.ca";
-    process.env.TAKATAK_R2F_INTEGRATION_ID = "r2f-production";
-    process.env.TAKATAK_R2F_INTAKE_SECRET = SECRET;
+    process.env["TAKATAK_R2F_API_ORIGIN"] = "https://takatak.ca";
+    process.env["TAKATAK_R2F_INTEGRATION_ID"] = "r2f-production";
+    process.env["TAKATAK_R2F_INTAKE_SECRET"] = SECRET;
 
     let seenRequest: { url: string; init: RequestInit } | null = null;
     vi.stubGlobal(
@@ -137,9 +137,9 @@ describe("R2F TAKATAK contract", () => {
   });
 
   it("marks upstream 5xx as retryable without exposing details", async () => {
-    process.env.TAKATAK_R2F_API_ORIGIN = "https://takatak.ca";
-    process.env.TAKATAK_R2F_INTEGRATION_ID = "r2f-production";
-    process.env.TAKATAK_R2F_INTAKE_SECRET = SECRET;
+    process.env["TAKATAK_R2F_API_ORIGIN"] = "https://takatak.ca";
+    process.env["TAKATAK_R2F_INTEGRATION_ID"] = "r2f-production";
+    process.env["TAKATAK_R2F_INTAKE_SECRET"] = SECRET;
 
     vi.stubGlobal(
       "fetch",

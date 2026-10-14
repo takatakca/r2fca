@@ -6,8 +6,8 @@ import { Footer } from "@/components/Footer";
 export const Route = createFileRoute("/confirmation")({
   validateSearch: (search: Record<string, unknown>) => ({
     ref:
-      typeof search.ref === "string" && /^[A-Z0-9]{8,50}$/.test(search.ref)
-        ? search.ref
+      typeof search["ref"] === "string" && /^[A-Z0-9]{8,50}$/.test(search["ref"])
+        ? search["ref"]
         : null,
   }),
   head: () => ({

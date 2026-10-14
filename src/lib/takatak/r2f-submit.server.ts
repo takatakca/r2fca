@@ -11,10 +11,10 @@ type Config = {
 };
 
 function readConfig(): Config | null {
-  const rawOrigin = process.env.TAKATAK_R2F_API_ORIGIN?.trim() ?? "";
+  const rawOrigin = process.env["TAKATAK_R2F_API_ORIGIN"]?.trim() ?? "";
   const integrationId =
-    process.env.TAKATAK_R2F_INTEGRATION_ID?.trim() ?? "";
-  const secret = process.env.TAKATAK_R2F_INTAKE_SECRET?.trim() ?? "";
+    process.env["TAKATAK_R2F_INTEGRATION_ID"]?.trim() ?? "";
+  const secret = process.env["TAKATAK_R2F_INTAKE_SECRET"]?.trim() ?? "";
 
   if (!rawOrigin || !integrationId || secret.length < 32) return null;
 
