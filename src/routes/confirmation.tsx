@@ -4,6 +4,12 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
 export const Route = createFileRoute("/confirmation")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    ref:
+      typeof search["ref"] === "string" && /^[A-Z0-9]{8,50}$/.test(search["ref"])
+        ? search["ref"]
+        : null,
+  }),
   head: () => ({
     meta: [
       { title: "Demande envoyée — R2F RAPIDE2FIX" },
@@ -17,6 +23,8 @@ export const Route = createFileRoute("/confirmation")({
 });
 
 function Confirmation() {
+  const { ref } = Route.useSearch();
+
   return (
     <div className="min-h-screen bg-secondary/40">
       <Header />
@@ -28,6 +36,11 @@ function Confirmation() {
         <p className="mt-4 max-w-md text-lg text-muted-foreground">
           Merci! Nous analysons votre besoin et nous vous recontactons selon les coordonnées fournies.
         </p>
+        {ref && (
+          <p className="mt-4 rounded-lg border border-border bg-card px-4 py-3 text-sm font-semibold text-foreground">
+            Référence de votre demande : <span className="font-mono">{ref}</span>
+          </p>
+        )}
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link to="/" className="btn-cta">Retour à l'accueil</Link>
           <Link to="/conseils" className="btn-outline">Lire nos conseils</Link>
