@@ -30,6 +30,8 @@ describe("R2F lead validation", () => {
   it("rejects invalid or partial contact fields", () => {
     expect(isValidR2FPhone("(514) 444-8578")).toBe(true);
     expect(isValidR2FPhone("514")).toBe(false);
+    expect(isValidR2FPhone("call-me-5145550101")).toBe(false);
+    expect(isValidR2FPhone("514-555-0101\\nX-Customer: test")).toBe(false);
     expect(isValidR2FEmail("client@example.ca")).toBe(true);
     expect(isValidR2FEmail("client@")).toBe(false);
   });
