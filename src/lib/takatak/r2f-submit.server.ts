@@ -53,6 +53,14 @@ function readConfig(): Config | null {
   };
 }
 
+/**
+ * Server-side configuration check only. This does not assert that the upstream
+ * TAKATAK service is reachable or that an accepted lead can be persisted.
+ */
+export function isR2FIntegrationConfigured(): boolean {
+  return readConfig() !== null;
+}
+
 export type SubmitR2FResult =
   | { ok: true; reference: string; duplicate: boolean }
   | {
