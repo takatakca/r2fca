@@ -25,6 +25,22 @@ export const Route = createFileRoute("/confirmation")({
 function Confirmation() {
   const { ref } = Route.useSearch();
 
+  if (!ref) {
+    return (
+      <div className="min-h-screen bg-secondary/40">
+        <Header />
+        <main className="container-site flex flex-col items-center py-16 text-center md:py-24">
+          <h1 className="text-3xl font-extrabold tracking-tight">Aucune demande confirmée</h1>
+          <p className="mt-4 max-w-md text-lg text-muted-foreground">
+            Aucun numéro de référence n'est disponible. Remplissez le formulaire et attendez la confirmation du serveur.
+          </p>
+          <Link to="/demande" className="btn-cta mt-8">Faire une demande</Link>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-secondary/40">
       <Header />
