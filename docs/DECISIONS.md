@@ -1,0 +1,27 @@
+# R2F.CA — Journal des décisions
+
+## 2026-10-14 — GitHub est maître
+L'application R2F maintient son code et son historique dans `takatakca/r2fca`. La migration hors runtime/outil Lovable est fusionnée (PR #1). Ne pas introduire un fournisseur de génération comme dépendance de build.
+
+## 2026-10-14 — Produits cloisonnés
+R2F demeure une application publique avec sa propre navigation et son identité; TAKATAK V1 est l'autorité des identités et données maîtres. Pas d'accès direct aux bases QMAPS/FLEXS ni de menus R2F injectés dans le tableau de bord TAKATAK sans entitlement.
+
+## 2026-10-14 — Acceptation des leads
+Le navigateur envoie à une fonction serveur R2F; celle-ci signe le corps exact du POST vers `/api/v1/integrations/r2f/leads` avec HMAC-SHA256, identifiant idempotent et horodatage. Aucun secret dans le navigateur. Consentement de contact requis; publicité facultative. Une page de confirmation n'est pas une preuve d'intégration tant qu'une référence n'a pas été acceptée par le vrai service master.
+
+## 2026-10-14 — Déploiement indépendant et explicitement configuré
+Node.js 22 + Nitro. `Dockerfile.coolify` est préparé, mais ne prouve pas que Coolify est le fournisseur réellement choisi. Le workflow `R2F Coolify deploy` est opt-in après la CI de `main`; ne jamais activer sans cible vérifiée, secrets, DNS/TLS et contrôle de version.
+
+## 2026-10-14 — Pas de faux succès
+Pas de formulaires « envoyés » qui appellent simplement `preventDefault`. Pas de simulation d'auth, d'upload ou de dispatch FLEXS/QMAPS. Si l'amont ne répond pas, l'utilisateur voit une erreur et peut réessayer; les champs ne sont pas effacés.
+
+## 2026-10-14 — Données de formulaire
+Valider côté navigateur pour l'ergonomie, côté serveur pour l'autorité. Codes postaux canadiens complets normalisés, téléphone/courriel utilisables. Conserver la provenance de campagne en session uniquement lorsque le visiteur commence une demande; ne pas utiliser ce stockage comme preuve d'authentification.
+
+## Décisions restant à approuver
+- Hébergement et espace cible R2F : **non confirmé**.
+- URL publique `www` ou sans `www`, DNS et certificats : **non confirmés**.
+- Fournisseur et stratégie de conservation des pièces jointes : **à décider**.
+- Ententes juridiques, politiques publiées et gestion des cookies : **à valider**.
+
+Toute nouvelle décision significative doit être datée, motivée et reliée à un commit/PR dans ce fichier.
