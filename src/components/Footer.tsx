@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ADDRESS, PHONE, PHONE_HREF } from "@/lib/data";
+import { rememberRequestEntryAttribution, rememberContextualRequestDraft } from "@/lib/takatak/r2f-input";
 
 const COLS: { title: string; links: { label: string; to: string }[] }[] = [
   {
@@ -41,10 +42,10 @@ const COLS: { title: string; links: { label: string; to: string }[] }[] = [
   {
     title: "Régions",
     links: [
-      { label: "Montréal", to: "/plombier-montreal" },
-      { label: "Laval", to: "/plombier-montreal" },
-      { label: "Longueuil", to: "/plombier-montreal" },
-      { label: "Québec", to: "/plombier-montreal" },
+      { label: "Montréal", to: "/demande" },
+      { label: "Laval", to: "/demande" },
+      { label: "Longueuil", to: "/demande" },
+      { label: "Québec", to: "/demande" },
     ],
   },
 ];
@@ -80,7 +81,16 @@ export function Footer() {
               <ul className="space-y-2">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <Link to={l.to} className="text-sm text-primary-foreground/80 transition-colors hover:text-accent">
+                    <Link
+                      to={l.to}
+                      onClick={() => {
+                        if (col.title === "Régions") {
+                          rememberRequestEntryAttribution();
+                          rememberContextualRequestDraft({ need: "Je cherche un service", city: l.label });
+                        }
+                      }}
+                      className="text-sm text-primary-foreground/80 transition-colors hover:text-accent"
+                    >
                       {l.label}
                     </Link>
                   </li>
