@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { Logo } from "./Header";
 import { ADDRESS, PHONE, PHONE_HREF } from "@/lib/data";
 
 const COLS: { title: string; links: { label: string; to: string }[] }[] = [
@@ -93,11 +92,9 @@ export function Footer() {
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-primary-foreground/15 pt-6 text-xs text-primary-foreground/60 md:flex-row md:items-center">
           <p>© 2026 R2F RAPIDE2FIX — r2f.ca</p>
           <div className="flex gap-5">
-            <span className="cursor-pointer hover:text-accent">Confidentialité</span>
-            <span className="cursor-pointer hover:text-accent">Conditions</span>
-            <span className="cursor-pointer hover:text-accent">Cookies</span>
+            <Link to="/contact" className="hover:text-accent">Questions sur la confidentialité ou les conditions</Link>
           </div>
-          <p className="font-semibold">FR / EN</p>
+          <p className="font-semibold">Service en français</p>
         </div>
       </div>
     </footer>
