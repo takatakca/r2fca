@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -12,9 +13,10 @@ export const Route = createFileRoute("/confirmation")({
   }),
   head: () => ({
     meta: [
-      { title: "Demande envoyée — R2F RAPIDE2FIX" },
-      { name: "description", content: "Votre demande a bien été reçue. Nous analysons votre besoin." },
-      { property: "og:title", content: "Demande envoyée — R2F RAPIDE2FIX" },
+      { title: "Confirmation de demande — R2F RAPIDE2FIX" },
+      { name: "description", content: "Confirmation d'une demande de service R2F." },
+      { name: "robots", content: "noindex, nofollow" },
+      { property: "og:title", content: "Confirmation de demande — R2F RAPIDE2FIX" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -24,15 +26,29 @@ export const Route = createFileRoute("/confirmation")({
 
 function Confirmation() {
   const { ref } = Route.useSearch();
+  const [verification, setVerification] = useState<"checking" | "verified" | "missing">("checking");
 
-  if (!ref) {
+  useEffect(() => {
+    try {
+      const stored = window.sessionStorage.getItem("r2f:accepted-reference");
+      setVerification(ref && stored === ref ? "verified" : "missing");
+    } catch {
+      setVerification("missing");
+    }
+  }, [ref]);
+
+  if (verification !== "verified") {
     return (
       <div className="min-h-screen bg-secondary/40">
         <Header />
         <main className="container-site flex flex-col items-center py-16 text-center md:py-24">
-          <h1 className="text-3xl font-extrabold tracking-tight">Aucune demande confirmée</h1>
-          <p className="mt-4 max-w-md text-lg text-muted-foreground">
-            Aucun numéro de référence n'est disponible. Remplissez le formulaire et attendez la confirmation du serveur.
+          <h1 className="text-3xl font-extrabold tracking-tight">
+            {verification === "checking" ? "Vérification de la confirmation" : "Confirmation non disponible"}
+          </h1>
+          <p role="status" className="mt-4 max-w-md text-lg text-muted-foreground">
+            {verification === "checking"
+              ? "Vérification de la référence acceptée lors de votre demande..."
+              : "Cette page ne peut pas confirmer la réception d'une demande sur cet appareil. Remplissez le formulaire et conservez la référence remise après acceptation par le serveur."}
           </p>
           <Link to="/demande" className="btn-cta mt-8">Faire une demande</Link>
         </main>
