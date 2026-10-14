@@ -1,0 +1,31 @@
+# Déploiement R2F.CA — Procédure et preuves
+
+## Situation vérifiée (2026-10-14)
+- `main` code base: `37de68645b28ef3a329444f8e201367da159dec9` avant cette branche.
+- Node 22; TanStack Start, Vite et Nitro.
+- CI `R2F CI`: TypeScript + Vitest + build de production. Workflow présent et dernière exécution `main` réussie.
+- `R2F Coolify deploy`: job ignoré (activation manquante), donc **aucun déploiement confirmé**.
+- Fichier conteneur: `Dockerfile.coolify`, port interne 3000; `GET /health` retourne `{"status":"ok","service":"r2f"}`.
+- Infrastructure cible approuvée, accès, DNS/TLS et secrets R2F : **non constatés**.
+
+## Procédure pour un responsable habilité
+
+1. Confirmer l'environnement officiel R2F (hébergeur, application, région, branche, domaine et adresse). Ne pas réutiliser automatiquement l'hébergement d'une autre propriété.
+2. Configurer dans l'hébergeur l'app GitHub R2F indépendante, branch `main`, Dockerfile `Dockerfile.coolify`, port 3000, HTTPS et health path `/health`.
+3. Réconcilier le service TAKATAK master `takatak-v1#163` (fusion autorisée, config d'intake et vérification serveur).
+4. Injecter au runtime, jamais au build/client : `TAKATAK_R2F_API_ORIGIN`, `TAKATAK_R2F_INTEGRATION_ID`, `TAKATAK_R2F_INTAKE_SECRET`. Garder la valeur secrète hors GitHub.
+5. Dans GitHub, configurer l'environnement `r2f-production`, les secrets `R2F_COOLIFY_DEPLOY_WEBHOOK`, `R2F_COOLIFY_API_TOKEN`, puis seulement la variable `R2F_COOLIFY_ENABLED=true`.
+6. Exécuter `npm install --legacy-peer-deps && npm run qa` sur un environnement non critique, ou examiner la même preuve dans GitHub Actions.
+7. Construire l'image si Docker est disponible : `docker build -f Dockerfile.coolify -t r2f:release .`. Démarrer en préproduction et tester `curl -fsS http://127.0.0.1:3000/health`.
+8. Vérifier DNS/TLS, route SSR, assets, routes publiques et formulaire réel à l'aide de données d'essai; s'assurer que la référence se retrouve dans TAKATAK et est strictement tenant-scoped.
+9. Déployer la version `main` approuvée et enregistrer SHA, identifiant du déploiement, URL, résultat du `/health`, résultat de la soumission et image précédente.
+10. En cas de panne, restaurer l'image précédente dans l'hébergeur sans forcer/modifier l'historique Git. Vérifier `/health` après retour arrière.
+
+## Signaux de succès
+Le job CI a réussi **ET** le service cible déclare la version SHA exacte **ET** la page publique répond via TLS **ET** le test d'intégration réel a une référence master. Le simple déclenchement d'un webhook ne constitue pas une réussite.
+
+## Liens
+- Configuration pratique Coolify : [COOLIFY_READINESS.md](./COOLIFY_READINESS.md)
+- Pipeline : `.github/workflows/ci.yml`, `.github/workflows/coolify-deploy.yml`
+- Restrictions/master : [TAKATAK_INTEGRATION.md](./TAKATAK_INTEGRATION.md)
+- Relève : [AGENT_HANDOFF.md](./AGENT_HANDOFF.md)
