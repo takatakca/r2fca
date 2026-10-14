@@ -27,7 +27,7 @@
 - Prévu : `npm install --legacy-peer-deps`, `npm run typecheck`, `npm test`, `npm run build` sur runner disponible; test du serveur réel en préproduction après approbation infrastructure.
 
 ## Blocages restants
-1. **CI GitHub Actions** : aucune étape exécutée sur PR #7; examiner état/actions/billing/runners; ne pas contourner la protection de `main`.
+1. **CI GitHub Actions — [issue #8](https://github.com/takatakca/r2fca/issues/8)** : aucune étape exécutée sur PR #7, y compris [run 38626911968](https://github.com/takatakca/r2fca/actions/runs/38626911968) (0 step / runner_id=0); examiner Actions/billing/runners; ne pas contourner la protection de `main`.
 2. **Backend maître** : `takatakca/takatak-v1#163` est toujours ouverte (mergeable false). L'intake R2F n'est pas prouvé en ligne.
 3. **Infrastructure R2F** : aucune app/instance spécifiquement R2F, DNS/TLS, URL de déploiement, version publiée ou health check vérifiés.
 4. **Accès secrets** : origine API TAKATAK, integration ID, secret HMAC (serveur uniquement) et webhook/token Coolify seulement une fois la cible approuvée.
@@ -37,7 +37,7 @@
 **NON DÉPLOYÉ/NOT VERIFIED** pour cette branche; les jobs `R2F Coolify deploy` de `main` sont volontairement `skipped`. Aucun statut de succès en production n'est revendiqué.
 
 ## Prochaine action exacte
-1. Vérifier si GitHub Actions peut attribuer un runner à la PR #7 (sans multiplier les relances identiques, vérifier facturation/incident/runners au besoin).
+1. Examiner l'incident [R2F #8](https://github.com/takatakca/r2fca/issues/8) : attribuer un runner à la PR #7; voir état de facturation/minutes, Settings → Actions, éventuelles restrictions ou support GitHub. Ne pas multiplier les relances identiques sans correction.
 2. Dès qu'un runner fonctionne : lancer `R2F CI`, consulter logs typecheck, Vitest, build; corriger toute erreur de code et recommencer jusqu'au vert.
 3. Fusionner uniquement lorsque les validations sont vertes, relever le SHA de merge et de `main` final; synchroniser tous les documents et `WORKLOG.md`.
 4. En parallèle, poursuivre les tâches indépendantes (accessibilité, sécurité, contrats privés) en branche séparée sans exposer PII ni utiliser une base master parallèle.
