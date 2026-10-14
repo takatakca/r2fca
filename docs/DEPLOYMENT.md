@@ -1,12 +1,12 @@
 # Déploiement R2F.CA — Procédure et preuves
 
 ## Situation vérifiée (2026-10-14)
-- `main` code base: `37de68645b28ef3a329444f8e201367da159dec9` avant cette branche.
+- Dernier commit code fusionné sur `main`: `5e50c208cd2bfc18dd2974ee4934395431076cce` (PR #4).
 - Node 22; TanStack Start, Vite et Nitro.
 - CI `R2F CI`: TypeScript + Vitest + build de production. Workflow présent et dernière exécution `main` réussie.
 - `R2F Coolify deploy`: job ignoré (activation manquante), donc **aucun déploiement confirmé**.
 - Fichier conteneur: `Dockerfile.coolify`, port interne 3000; `GET /health` retourne `{"status":"ok","service":"r2f"}`.
-- Infrastructure cible approuvée, accès, DNS/TLS et secrets R2F : **non constatés**.
+- L'écosystème TAKATAK a retenu un VPS Contabo/Coolify pour plusieurs applications; cependant **aucune application/URL/secret R2F spécifique n'est encore vérifié**. La migration d'un autre site ne prouve pas celle de R2F.
 
 ## Procédure pour un responsable habilité
 

@@ -18,8 +18,11 @@ Pas de formulaires « envoyés » qui appellent simplement `preventDefault`. Pas
 ## 2026-10-14 — Données de formulaire
 Valider côté navigateur pour l'ergonomie, côté serveur pour l'autorité. Codes postaux canadiens complets normalisés, téléphone/courriel utilisables. Conserver la provenance de campagne en session uniquement lorsque le visiteur commence une demande; ne pas utiliser ce stockage comme preuve d'authentification.
 
+## Infrastructure transversale déjà décidée
+L'écosystème TAKATAK privilégie Contabo/Coolify pour ses applications web et conserve MochaHost pour les services hérités / email et DNS selon les domaines. Ce choix global **n'établit ni une app Coolify R2F opérationnelle ni un cutover R2F autorisé** : ne pas réutiliser automatiquement les secrets ou ressources des autres produits.
+
 ## Décisions restant à approuver
-- Hébergement et espace cible R2F : **non confirmé**.
+- Espace/application/réseau cible **spécifiques à R2F** : **non confirmés** (infrastructure partagée Contabo/Coolify envisagée).
 - URL publique `www` ou sans `www`, DNS et certificats : **non confirmés**.
 - Fournisseur et stratégie de conservation des pièces jointes : **à décider**.
 - Ententes juridiques, politiques publiées et gestion des cookies : **à valider**.
