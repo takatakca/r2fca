@@ -19,6 +19,24 @@ jobs:
     environment: r2f-production
     timeout-minutes: 5
     steps:
+      - name: Checkout current main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Reject stale passing runs
+        env:
+          VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          CURRENT_SHA="$(git rev-parse HEAD)"
+          if [ "$CURRENT_SHA" != "$VERIFIED_SHA" ]; then
+            echo "Newer main commit exists; its own CI must pass before deployment."
+            exit 0
+          fi
+
       - name: Trigger authenticated Coolify deployment
         env:
           DEPLOY_WEBHOOK: ${{ secrets.R2F_COOLIFY_DEPLOY_WEBHOOK }}
