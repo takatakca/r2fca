@@ -30,6 +30,10 @@ Les catégories, exemples de problèmes et villes de la page d'accueil ainsi que
 ## 2026-10-14 — Sécurité des données entrantes et confidentialité des journaux
 Pour les données privées de demandes signées, `fetch` ne suit aucune redirection vers un domaine non prévu. Les origines de service sont HTTPS (localhost HTTP en développement seulement) sans identifiants, chemin, fragment ou query; l'identifiant d'intégration est restreint à des caractères sûrs. En cas d'erreur réseau, le message brut du transport n'est pas journalisé. Le client n'enregistre ni détails d'exception, ni pile, ni URL complète ou champs client. Les réessais réutilisent le payload initial (consentement horodaté inclus) jusqu'à modification du formulaire, conformément au contrat d'idempotence TAKATAK. PR #7 non fusionnée faute de CI exécutable : aucune prétention de mise en service.
 
+
+## 2026-10-14 — Vivacité et configuration sont des signaux différents
+`/health` vérifie seulement le fonctionnement du processus web. Le nouvel endpoint public `/health/integration` ne divulgue ni origines API ni identifiants ni secrets; il signale exclusivement si les variables server-side sont plausibles. Un `200 configured` n'affirme **pas** l'acceptation réelle des leads; seule une soumission synthétique de bout en bout le prouve.
+
 ## Décisions restant à approuver
 - Espace/application/réseau cible **spécifiques à R2F** : **non confirmés** (infrastructure partagée Contabo/Coolify envisagée).
 - URL publique `www` ou sans `www`, DNS et certificats : **non confirmés**.
