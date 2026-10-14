@@ -24,6 +24,10 @@
 ## Incident CI en cours (2026-10-14)
 Le run de PR #7 `38626042988` a échoué sur deux tentatives **sans démarrer aucune étape** (aucun runner attribué, 0 step, logs indisponibles). Ne pas interpréter l'incident comme une validation de code ni comme un déploiement. Vérifier GitHub Actions (runners, droits, compte/limites de facturation ou incident du service), puis relancer quand le job peut effectivement exécuter ses étapes. Aucune promotion `main` avant typecheck/test/build verts.
 
+
+## Contrôle d'intégration R2F en préproduction
+En plus de `GET /health` (vivacité Node), appeler `GET /health/integration`. Le service répond `503` avec `{ "service":"r2f", "integration":"unconfigured" }` si les 3 variables privées d'intégration TAKATAK sont absentes/invalides et `200` avec `integration:"configured"` si elles sont plausibles. Aucun secret n'est affiché. **Configuration ≠ connexion prouvée** : envoyer et retrouver une demande synthétique dans TAKATAK avant validation de la release.
+
 ## Signaux de succès
 Le job CI a réussi **ET** le service cible déclare la version SHA exacte **ET** la page publique répond via TLS **ET** le test d'intégration réel a une référence master. Le simple déclenchement d'un webhook ne constitue pas une réussite.
 
