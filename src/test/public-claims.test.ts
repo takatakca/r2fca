@@ -30,7 +30,7 @@ describe("R2F truthful customer journeys", () => {
     const professional = source("routes/professionnels.tsx");
     expect(professional).toContain("pas encore activées");
     const montreal = source("routes/plombier-montreal.tsx");
-    expect(montreal).toContain("Mise en relation");
+    expect(montreal).toContain("mise en relation");
     expect(montreal).toContain("ne sont pas encore activés");
   });
 });
