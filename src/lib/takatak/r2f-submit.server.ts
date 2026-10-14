@@ -16,7 +16,12 @@ function readConfig(): Config | null {
     process.env["TAKATAK_R2F_INTEGRATION_ID"]?.trim() ?? "";
   const secret = process.env["TAKATAK_R2F_INTAKE_SECRET"]?.trim() ?? "";
 
-  if (!rawOrigin || !integrationId || secret.length < 32) return null;
+  // Integration identifiers enter HTTP headers: reject control characters and whitespace.
+  if (
+    !rawOrigin ||
+    !/^[A-Za-z0-9._:-]{1,160}$/.test(integrationId) ||
+    secret.length < 32
+  ) return null;
 
   let url: URL;
   try {
@@ -30,7 +35,14 @@ function readConfig(): Config | null {
     url.hostname === "127.0.0.1" ||
     url.hostname === "::1";
 
-  if (url.protocol !== "https:" && !(local && url.protocol === "http:")) {
+  if (
+    (url.protocol !== "https:" && !(local && url.protocol === "http:")) ||
+    url.username ||
+    url.password ||
+    (url.pathname !== "/" && url.pathname !== "") ||
+    url.search ||
+    url.hash
+  ) {
     return null;
   }
 
@@ -87,12 +99,12 @@ export async function sendR2FLeadToTakatak(
       body: rawBody,
       signal: AbortSignal.timeout(10_000),
       cache: "no-store",
+      // Never forward signed customer PII or authentication headers to redirect targets.
+      redirect: "error",
     });
-  } catch (error) {
-    console.error(
-      "[r2f-takatak] transport failed",
-      error instanceof Error ? error.message : "unknown_error",
-    );
+  } catch {
+    // Error messages from fetch may include upstream URLs or proxy credentials.
+    console.error("[r2f-takatak] transport failed");
     return {
       ok: false,
       code: "temporarily_unavailable",
@@ -100,11 +112,10 @@ export async function sendR2FLeadToTakatak(
     };
   }
 
-  const body = (await response.json().catch(() => null)) as
-    | { accepted?: unknown; reference?: unknown; duplicate?: unknown }
-    | null;
-
   if (response.ok) {
+    const body = (await response.json().catch(() => null)) as
+      | { accepted?: unknown; reference?: unknown; duplicate?: unknown }
+      | null;
     if (
       body?.accepted === true &&
       typeof body.reference === "string" &&
