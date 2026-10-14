@@ -55,6 +55,7 @@ afterEach(() => {
   delete process.env["TAKATAK_R2F_API_ORIGIN"];
   delete process.env["TAKATAK_R2F_INTEGRATION_ID"];
   delete process.env["TAKATAK_R2F_INTAKE_SECRET"];
+  vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
 
@@ -181,7 +182,7 @@ describe("R2F TAKATAK contract", () => {
 
   it("rejects integration header injection before sending PII", async () => {
     process.env["TAKATAK_R2F_API_ORIGIN"] = "https://takatak.ca";
-    process.env["TAKATAK_R2F_INTEGRATION_ID"] = "r2f-production\\r\\nx-attack: yes";
+    process.env["TAKATAK_R2F_INTEGRATION_ID"] = "r2f-production\r\nx-attack: yes";
     process.env["TAKATAK_R2F_INTAKE_SECRET"] = SECRET;
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
