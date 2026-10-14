@@ -19,6 +19,13 @@ R2F RAPIDE2FIX est le site indépendant d'acquisition de demandes de services r�
 | Image Node/Coolify | Code préparé | `Dockerfile.coolify`, `GET /health`; hébergement réel non vérifié |
 | Déploiement en ligne | Non confirmé | Workflow opt-in actuellement ignoré; cible, DNS/TLS, secrets et service amont à vérifier |
 
+## Travail en cours — PR #7 (non fusionnée)
+- Contrat HTTP signant des données clients : rejet des destinations dangereuses et des redirections; retour sans divulgation de secrets.
+- Réessais du formulaire : même contenu JSON tant qu'aucune modification volontaire de l'utilisateur ne survient.
+- Diagnostics navigateur : plus d'erreurs brutes / piles / URLs susceptibles de contenir des données clients.
+- Interface : mentions FR/EN non fonctionnelles et « Ouvert 24 heures » non prouvées retirées; page d'erreur française.
+- La CI de PR #7 **n'est pas verte** : le run [38626042988](https://github.com/takatakca/r2fca/actions/runs/38626042988) a échoué deux fois avant la première étape, avec 0 runner attribué et 0 log exploitable (19:43–19:44 UTC). Ce n'est PAS une preuve d'échec de test, ni une preuve de réussite. PR ouverte tant que non vérifiée.
+
 ## Interdictions pratiques
 - Ne jamais annoncer que `r2f.ca` sert le nouveau code sans réponse `/health`, SSL, CI et identification de release.
 - Ne pas envoyer de leads de production tant que les deux côtés HMAC ne sont pas configurés, testés et autorisés.

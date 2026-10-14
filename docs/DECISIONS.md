@@ -27,6 +27,9 @@ Les catégories, exemples de problèmes et villes de la page d'accueil ainsi que
 ## 2026-10-14 — Référencement fidèle aux routes existantes
 `public/sitemap.xml` liste seulement les pages publiques actuellement implémentées, et `robots.txt` pointe vers ce sitemap. Les routes de confirmation et la connexion professionnelle inactive sont exclues du sitemap et marquées noindex. L'existence d'un sitemap ne prouve pas un DNS ni un déploiement réel.
 
+## 2026-10-14 — Sécurité des données entrantes et confidentialité des journaux
+Pour les données privées de demandes signées, `fetch` ne suit aucune redirection vers un domaine non prévu. Les origines de service sont HTTPS (localhost HTTP en développement seulement) sans identifiants, chemin, fragment ou query; l'identifiant d'intégration est restreint à des caractères sûrs. En cas d'erreur réseau, le message brut du transport n'est pas journalisé. Le client n'enregistre ni détails d'exception, ni pile, ni URL complète ou champs client. Les réessais réutilisent le payload initial (consentement horodaté inclus) jusqu'à modification du formulaire, conformément au contrat d'idempotence TAKATAK. PR #7 non fusionnée faute de CI exécutable : aucune prétention de mise en service.
+
 ## Décisions restant à approuver
 - Espace/application/réseau cible **spécifiques à R2F** : **non confirmés** (infrastructure partagée Contabo/Coolify envisagée).
 - URL publique `www` ou sans `www`, DNS et certificats : **non confirmés**.

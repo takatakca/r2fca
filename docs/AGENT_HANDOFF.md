@@ -1,59 +1,43 @@
-# AGENT_HANDOFF — R2F RAPIDE2FIX
+# Relève R2F — 2026-10-14 (mise à jour PR #7)
 
-**Mis à jour :** 2026-10-14 (America/Toronto)  
-**Dépôt :** `takatakca/r2fca` (privé), branche publication `main`  
-**Branche active :** `main` — PR #4, #5 et #6 fusionnées le 2026-10-14
+## Branche et dernière réussite
+- Dépôt : `takatakca/r2fca` (privé). Publication : `main`.
+- `main` SHA vérifié : `5620704c9406a2bbecf66f9d67dd24dd52e3b3c6`; CI `R2F CI` run `38624978335` **success**. PR #1 à #6 fusionnées.
+- Branche de travail actuelle : `feat/r2f-secure-intake-and-ux` / [PR #7](https://github.com/takatakca/r2fca/pull/7). Dernier commit de code poussé connu avant cette relève : `949688e9db1011aa6a65dec801cfcb8fa6b316d8` (les nouveaux commits de documentation changeront la tête; vérifier l'API GitHub avant de reprendre).
+- Dernière tâche terminée et sur `main` : PR #6 (sitemap/public SEO et noindex), CI verte.
 
-## Dernier état vérifié à la reprise
-- Ancien `main` SHA: `37de68645b28ef3a329444f8e201367da159dec9`.
-- Dernière fusion code sur `main` : `9d55f3fdfe2ad24e949a422a39eca2cdde899a79` (PR #6).
-- PR R2F #1, #2, #3, #4, #5 et #6 : fusionnées.
-- Dernière CI principale : succès (`R2F CI` typecheck, tests, build).
-- `R2F Coolify deploy`: ignorer/skipped, NON déployé.
-- Dépendance `takatak-v1#163`: ouverte, donc l'intake master n'est pas confirmé déployé.
+## Tâche en cours
+- R2F-015 / R2F-012 : sécuriser la transmission signée (aucune redirection; destination validée; données non loguées), fiabiliser l'idempotence des réessais et corriger les indications trompeuses. **Code poussé sur PR #7, non fusionné faute de CI disponible**.
 
-## Dernière tâche terminée et fichiers modifiés
-- **PR #6 (terminée)** : `public/sitemap.xml`, `public/robots.txt`, `src/routes/connexion.tsx`, `src/test/search-index.test.ts` pour référencement des vraies routes publiques et noindex des parcours non activés; CI PR verte.
-- **PR #5 (terminée)** : navigation des catégories/problèmes/villes et du pied de page vers le formulaire avec contexte présélectionné, récupération unique du brouillon, tests Vitest. Fichiers : `src/routes/index.tsx`, `src/components/Footer.tsx`, `src/components/LeadForm.tsx`, `src/lib/takatak/r2f-input.ts`, `src/lib/takatak/r2f-input.test.ts`.
-- Corrections terminées : validation du code postal complet + numéro utilisable dans le contrat serveur; validation côté client du code postal, téléphone et courriel; conservation de l'attribution entre la page d'accueil et la demande; confirmation de réception conditionnée à une référence acceptée par le parcours navigateur, avec affichage de secours.
-- Fichiers code : `src/lib/takatak/r2f-input.ts`, `src/lib/takatak/r2f-input.test.ts`, `src/lib/takatak/r2f-contract.ts`, `src/components/LeadForm.tsx`, `src/routes/index.tsx`, `src/routes/confirmation.tsx`.
-- Fichiers docs : `docs/PROJECT_STATUS.md`, `docs/TASK_QUEUE.md`, `docs/AGENT_HANDOFF.md`, `docs/DEPLOYMENT.md`, `docs/DECISIONS.md`; `WORKLOG.md` et README/AGENTS selon besoin.
+## Fichiers changés (PR #7)
+- `src/lib/takatak/r2f-submit.server.ts` : configuration du service validée, fetch redirect:error, suppression des messages réseau détaillés dans les logs et lecture du JSON uniquement si succès.
+- `src/lib/takatak/r2f-submit.test.ts` : tests des destinations dangereuses, headers, redirects, erreurs amont.
+- `src/components/LeadForm.tsx` : payload JSON identique sur nouvelle tentative, erreurs précises par code; reset de l'identifiant et du payload après modification de la demande.
+- `src/lib/client-error-reporting.ts`, `src/lib/client-error-reporting.test.ts`, `src/routes/__root.tsx` : diagnostics navigateur minimisant les renseignements personnels.
+- `src/components/Header.tsx`, `src/components/Footer.tsx`, `src/routes/index.tsx`, `src/lib/error-page.ts` : suppression du faux sélecteur de langue et des horaires non vérifiés, page d'erreur française.
+- `WORKLOG.md`, les 5 fichiers de relève : état technique et incidents.
+  
+## Contrôles effectués
+- Lecture du dépôt, docs d'agent, commits et PR GitHub, CI du dernier `main`, formulaire/serveur/contrat et backend `takatak-v1` PR #163.
+- CI run [38626042988](https://github.com/takatakca/r2fca/actions/runs/38626042988) : **échec infrastructure au démarrage**, tentative #1 et #2, aucun runner attribué, aucune étape install/typecheck/test/build exécutée, logs GitHub renvoient BlobNotFound. Ne pas prétendre avoir validé ce code.
+- Prévu : `npm install --legacy-peer-deps`, `npm run typecheck`, `npm test`, `npm run build` sur runner disponible; test du serveur réel en préproduction après approbation infrastructure.
 
-## Tâche actuellement en cours
-**R2F-003 et R2F-004 sont bloquées** (master TAKATAK/production). Tâche indépendante suivante : R2F-006, concevoir un accès au suivi des demandes via l'API TAKATAK autorisée et valider les entitlements, sans créer de base client R2F. Également examiner R2F-011 (accessibilité/SEO) et R2F-012 (sécurité).
+## Blocages restants
+1. **CI GitHub Actions** : aucune étape exécutée sur PR #7; examiner état/actions/billing/runners; ne pas contourner la protection de `main`.
+2. **Backend maître** : `takatakca/takatak-v1#163` est toujours ouverte (mergeable false). L'intake R2F n'est pas prouvé en ligne.
+3. **Infrastructure R2F** : aucune app/instance spécifiquement R2F, DNS/TLS, URL de déploiement, version publiée ou health check vérifiés.
+4. **Accès secrets** : origine API TAKATAK, integration ID, secret HMAC (serveur uniquement) et webhook/token Coolify seulement une fois la cible approuvée.
+5. Auth TAKATAK/professionnels, pièces jointes, suivi autorisé, QMAPS/FLEXS et conditions légales encore incomplets.
 
-## Dernier commit poussé
-- Référence de départ fiable : `main@37de68645b28ef3a329444f8e201367da159dec9`.
-- Dernier commit code fusionné : `7ef9499208c8e34b80fb4aa1b5f79458074b1f6b`. Une synchronisation documentaire ultérieure constitue un nouveau HEAD; toujours relire `main` avant de reprendre.
-- Dernière PR fusionnée : https://github.com/takatakca/r2fca/pull/6 ; tests de PR verts sur `8f464521664703ceb180f1de24a02b037f096041`.
-
-## Vérifications exécutées / à exécuter
-- Exécutées : inspection du dépôt et de son arbre, dernier HEAD, GitHub Actions, PR/Issues, AGENTS.md, WORKLOG.md, docs d'intégration, routes et formulaire; vérification que TAKATAK #163 reste ouvert.
-- GitHub CI sur PR #4, #5 et #6 : succès (typecheck, Vitest, build). CI `main` après PR #4 et synchronisation précédente : succès. Résultat `main` après PR #6 : vérifier le run correspondant avant d'affirmer la publication.
-- Ne pas présenter une vérification comme réussie tant que le job correspondant ne l'a pas confirmé.
-
-## Problèmes et blocages connus
-1. `takatak-v1#163` non fusionnée; aucune connexion réelle R2F→TAKATAK prouvée en production.
-2. Hébergement et domaine `r2f.ca` non confirmés : cible Coolify/MochaHost/autre, DNS, TLS, URL publique et permission d'exploitation manquants.
-3. Secrets runtime HMAC absents du dépôt par conception; habilitation métier requise pour configurer les deux extrémités.
-4. Connexion pro, pièces jointes, QMAPS/FLEXS, conditions légales et traduction anglaise non complétées.
-5. Une référence de session navigateur confirme seulement le parcours client local; elle ne remplace pas la vérification côté serveur pour une future page « état de demande ».
-
-## Statut réel du déploiement
-**Aucun déploiement public R2F vérifié.** Dockerfile et workflow Coolify sont préparés, mais la variable `R2F_COOLIFY_ENABLED` doit rester désactivée jusqu'à provisionnement et tests.
-
-## Accès nécessaires (ne jamais publier les valeurs)
-- Accès lecture/écriture GitHub au dépôt R2F.
-- App/serveur R2F identifié et autorisé, configuration DNS/TLS.
-- Secret et identifiant dédiés à l'intake R2F du serveur TAKATAK V1, origine HTTPS.
-- Webhook/token Coolify dédiés à R2F seulement si cet hébergeur est officiellement retenu.
-- Référence de rollback et traces de déploiement.
+## Statut réel déploiement
+**NON DÉPLOYÉ/NOT VERIFIED** pour cette branche; les jobs `R2F Coolify deploy` de `main` sont volontairement `skipped`. Aucun statut de succès en production n'est revendiqué.
 
 ## Prochaine action exacte
-1. Lire `AGENTS.md`, ce fichier, `WORKLOG.md`, `docs/TASK_QUEUE.md` et la PR ouverte s'il y en a.
-2. Vérifier le HEAD `main` et le résultat du dernier run `R2F CI` après la PR #6; corriger toute régression détectée.
-3. Continuer une tâche indépendante de la file, en priorité cadrer une API de suivi sécurisée TAKATAK ou qualité/SEO sans fabriquer de données.
-4. Ne pas forcer la dépendance TAKATAK master ni activer les secrets/déploiement sans cible R2F confirmée.
-5. Mettre à jour ce fichier, `WORKLOG.md` et les cinq documents avec les SHA/CI/URL effectivement observés.
+1. Vérifier si GitHub Actions peut attribuer un runner à la PR #7 (sans multiplier les relances identiques, vérifier facturation/incident/runners au besoin).
+2. Dès qu'un runner fonctionne : lancer `R2F CI`, consulter logs typecheck, Vitest, build; corriger toute erreur de code et recommencer jusqu'au vert.
+3. Fusionner uniquement lorsque les validations sont vertes, relever le SHA de merge et de `main` final; synchroniser tous les documents et `WORKLOG.md`.
+4. En parallèle, poursuivre les tâches indépendantes (accessibilité, sécurité, contrats privés) en branche séparée sans exposer PII ni utiliser une base master parallèle.
+5. Déploiement uniquement après validation du serveur/autorisation R2F + TAKATAK master, secrets, DNS/TLS et contrôle `/health`/référence côté serveur.
 
-**Ne pas confondre « code fusionné et CI verte » avec « site en production ».**
+## Règle permanente
+Toujours relire `AGENTS.md` puis `docs/AGENT_HANDOFF.md` avant reprise. Conserver l'intégrité `main`, ne pas force-push, ne pas inventer un déploiement.

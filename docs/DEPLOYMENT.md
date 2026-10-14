@@ -1,7 +1,7 @@
 # Déploiement R2F.CA — Procédure et preuves
 
 ## Situation vérifiée (2026-10-14)
-- Dernier commit code fusionné sur `main`: `5e50c208cd2bfc18dd2974ee4934395431076cce` (PR #4).
+- Dernier SHA `main` vérifié : `5620704c9406a2bbecf66f9d67dd24dd52e3b3c6` (CI run 38624978335 réussie). PR #7 de sécurité ouverte et non fusionnée.
 - Node 22; TanStack Start, Vite et Nitro.
 - CI `R2F CI`: TypeScript + Vitest + build de production. Workflow présent et dernière exécution `main` réussie.
 - `R2F Coolify deploy`: job ignoré (activation manquante), donc **aucun déploiement confirmé**.
@@ -20,6 +20,9 @@
 8. Vérifier DNS/TLS, route SSR, assets, routes publiques et formulaire réel à l'aide de données d'essai; s'assurer que la référence se retrouve dans TAKATAK et est strictement tenant-scoped.
 9. Déployer la version `main` approuvée et enregistrer SHA, identifiant du déploiement, URL, résultat du `/health`, résultat de la soumission et image précédente.
 10. En cas de panne, restaurer l'image précédente dans l'hébergeur sans forcer/modifier l'historique Git. Vérifier `/health` après retour arrière.
+
+## Incident CI en cours (2026-10-14)
+Le run de PR #7 `38626042988` a échoué sur deux tentatives **sans démarrer aucune étape** (aucun runner attribué, 0 step, logs indisponibles). Ne pas interpréter l'incident comme une validation de code ni comme un déploiement. Vérifier GitHub Actions (runners, droits, compte/limites de facturation ou incident du service), puis relancer quand le job peut effectivement exécuter ses étapes. Aucune promotion `main` avant typecheck/test/build verts.
 
 ## Signaux de succès
 Le job CI a réussi **ET** le service cible déclare la version SHA exacte **ET** la page publique répond via TLS **ET** le test d'intégration réel a une référence master. Le simple déclenchement d'un webhook ne constitue pas une réussite.

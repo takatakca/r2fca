@@ -15,7 +15,8 @@ Ordre : P0 (bloquant) → P1 → P2. Ne pas marquer `done` sans preuve GitHub/CI
 | R2F-009 | P1 | Non commencé | Informations de confidentialité/conditions contrôlées, droits et gestion des consentements; validation légale avant publication |
 | R2F-010 | P1 | Non commencé | Matching QMAPS et publication FLEXS uniquement à travers les APIs TAKATAK et politiques multi-tenant vérifiées |
 | R2F-011 | P2 | Non commencé | UX FR/EN réelle, vérifications responsive/accessibilité, performance, SEO/sitemap et essais E2E sur navigateur en staging |
-| R2F-012 | P2 | Non commencé | Revue de sécurité dépendances, secrets, provenance CI/CD, journalisation respectueuse des renseignements personnels |
+| R2F-012 | P2 | En cours — PR #7 | Durcissement signature/HTTP, blocage redirections et journalisation minimisant les données personnelles; revue complète des dépendances et déploiement encore nécessaires |
+| R2F-015 | P0 | En cours, CI bloquée avant exécution | PR #7: rejeter destinations dangereuses/redirects, figer le payload en réessai idempotent, messages et interface fidèles, tests sécurité; valider typecheck, tests et build avant fusion |
 | R2F-014 | P2 | Terminé — PR #6 fusionnée | Sitemap XML des routes publiques, annonce dans robots.txt, noindex de la page connexion inactive, tests CI verts |
 | R2F-013 | P2 | Terminé — PR #5 fusionnée | Corriger les liens de catégories, exemples et villes vers un formulaire prérempli; conserver l'intention et l'attribution sans créer de faux services locaux. Tests et CI de PR verts |
 
