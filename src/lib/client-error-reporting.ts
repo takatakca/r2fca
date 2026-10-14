@@ -1,3 +1,8 @@
+/**
+ * Browser-side operational signals must not capture project descriptions,
+ * email addresses, external URLs, stack traces or third-party response bodies.
+ * This intentionally reports diagnostics without visitor-provided content.
+ */
 export function reportClientError(
   error: unknown,
   context: Record<string, unknown> = {},
@@ -6,25 +11,20 @@ export function reportClientError(
 
   const normalized =
     error instanceof Response
-      ? {
-          type: "Response",
-          status: error.status,
-          url: error.url || window.location.href,
-        }
+      ? { type: "Response", status: error.status }
       : error instanceof Error
-        ? {
-            type: error.name,
-            message: error.message,
-            stack: error.stack,
-          }
-        : {
-            type: typeof error,
-            message: String(error),
-          };
+        ? { type: error.name || "Error" }
+        : { type: typeof error };
+
+  const boundary =
+    typeof context["boundary"] === "string" &&
+    /^[a-z0-9_:-]{1,64}$/i.test(context["boundary"])
+      ? context["boundary"]
+      : "unknown";
 
   console.error("[r2f-client-error]", {
     route: window.location.pathname,
-    ...context,
+    boundary,
     error: normalized,
   });
 }
