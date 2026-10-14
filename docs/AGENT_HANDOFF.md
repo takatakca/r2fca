@@ -17,6 +17,10 @@
 - `src/components/Header.tsx`, `src/components/Footer.tsx`, `src/routes/index.tsx`, `src/lib/error-page.ts` : suppression du faux sélecteur de langue et des horaires non vérifiés, page d'erreur française.
 - `WORKLOG.md`, les 5 fichiers de relève : état technique et incidents.
   
+
+### Ajout dans la même PR (contrôle de configuration)
+`src/server.ts`, `src/test/health.test.ts`, `src/lib/takatak/r2f-submit.server.ts` : `GET /health/integration` renvoie `503 unconfigured` ou `200 configured` sans secret; ce signal n'est pas une vérification de connexion au service master. Un nouveau workflow PR peut se déclencher après les commits sur ces fichiers. Contrôler sa capacité à obtenir un runner, puis les tests/build, avant fusion.
+
 ## Contrôles effectués
 - Lecture du dépôt, docs d'agent, commits et PR GitHub, CI du dernier `main`, formulaire/serveur/contrat et backend `takatak-v1` PR #163.
 - CI run [38626042988](https://github.com/takatakca/r2fca/actions/runs/38626042988) : **échec infrastructure au démarrage**, tentative #1 et #2, aucun runner attribué, aucune étape install/typecheck/test/build exécutée, logs GitHub renvoient BlobNotFound. Ne pas prétendre avoir validé ce code.
