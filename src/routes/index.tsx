@@ -186,7 +186,7 @@ function Index() {
             {[
               { n: "01", t: "Décrivez votre besoin", d: "Quelques questions simples, une décision à la fois. Aucun jargon technique requis." },
               { n: "02", t: "Nous identifions la bonne solution", d: "Votre demande est analysée et orientée vers le service approprié à votre situation." },
-              { n: "03", t: "Vous êtes mis en relation", d: "Selon votre demande, votre secteur et votre délai, on vous connecte à la bonne ressource." },
+              { n: "03", t: "Mise en relation en préparation", d: "Une fois les intégrations validées, l'orientation vers les professionnels pourra être activée selon votre secteur." },
             ].map((s) => (
               <div key={s.n} className="rounded-xl border border-primary-foreground/15 p-6">
                 <span className="font-display text-4xl font-extrabold text-accent">{s.n}</span>
