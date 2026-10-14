@@ -16,6 +16,7 @@ Ordre : P0 (bloquant) → P1 → P2. Ne pas marquer `done` sans preuve GitHub/CI
 | R2F-010 | P1 | Non commencé | Matching QMAPS et publication FLEXS uniquement à travers les APIs TAKATAK et politiques multi-tenant vérifiées |
 | R2F-011 | P2 | Non commencé | UX FR/EN réelle, vérifications responsive/accessibilité, performance, SEO/sitemap et essais E2E sur navigateur en staging |
 | R2F-012 | P2 | Non commencé | Revue de sécurité dépendances, secrets, provenance CI/CD, journalisation respectueuse des renseignements personnels |
+| R2F-013 | P2 | Terminé — PR #5 fusionnée | Corriger les liens de catégories, exemples et villes vers un formulaire prérempli; conserver l'intention et l'attribution sans créer de faux services locaux. Tests et CI de PR verts |
 
 ## Reprise
 1. Lire `AGENTS.md`, `WORKLOG.md`, `docs/AGENT_HANDOFF.md`.

@@ -7,15 +7,15 @@ R2F RAPIDE2FIX est le site indépendant d'acquisition de demandes de services r�
 ## Constat vérifié
 | Domaine | État | Preuve ou limite |
 | --- | --- | --- |
-| GitHub source de vérité | Terminé | Fusion R2F PR #1, #2, #3 et #4 le 14 octobre 2026 |
+| GitHub source de vérité | Terminé | Fusion R2F PR #1, #2, #3, #4 et #5 le 14 octobre 2026 |
 | Déconnexion Lovable | Terminé côté code | Vite standard, Nitro, Node 22; aucun service Lovable requis au démarrage |
-| Pages R2F | Présentes | Accueil, services, demande, contact, professionnels, conseils, connexion (non activée) |
+| Pages R2F | Présentes et navigation corrigée | Accueil, services, demande, contact, professionnels, conseils, connexion (non activée). PR #5 redirige services/problèmes/villes vers une demande contextuelle plutôt que vers une page sans rapport |
 | Soumission de demande | Implémentée côté R2F, non vérifiée en production | Fonction serveur signée HMAC; validation Zod; référence retournée seulement après réponse acceptée. PR #4 a durci les champs, l'attribution et la confirmation |
 | Authentification professionnelle | Non implémentée | Aucun faux formulaire d'inscription; connexion TAKATAK Auth/entitlements à construire |
 | Pièces jointes | Non implémentées | Aucune solution de stockage approuvée; interface indique honnêtement son absence |
 | TAKATAK V1 intake | Bloqué en amont | PR https://github.com/takatakca/takatak-v1/pull/163 ouverte au 14 octobre 2026 |
 | QMAPS / FLEXS | Dépendances séparées | Voir dépôts respectifs; aucun matching/distribution prétendu actif |
-| CI GitHub | Opérationnelle | `npm run typecheck`, `npm test`, `npm run build`; dernier main initial vérifié : `37de68645b28ef3a329444f8e201367da159dec9`; fusion #4 : `5e50c208cd2bfc18dd2974ee4934395431076cce` (CI principale en vérification à la rédaction) |
+| CI GitHub | Opérationnelle | `npm run typecheck`, `npm test`, `npm run build`; dernier main initial vérifié : `37de68645b28ef3a329444f8e201367da159dec9`; fusion #4 : `5e50c208cd2bfc18dd2974ee4934395431076cce` (CI verte); dernier code fusionné #5 : `7ef9499208c8e34b80fb4aa1b5f79458074b1f6b` (CI de main à vérifier) |
 | Image Node/Coolify | Code préparé | `Dockerfile.coolify`, `GET /health`; hébergement réel non vérifié |
 | Déploiement en ligne | Non confirmé | Workflow opt-in actuellement ignoré; cible, DNS/TLS, secrets et service amont à vérifier |
 
@@ -31,6 +31,7 @@ R2F RAPIDE2FIX est le site indépendant d'acquisition de demandes de services r�
 - PR principale client #2 : https://github.com/takatakca/r2fca/pull/2
 - PR base de déploiement #3 : https://github.com/takatakca/r2fca/pull/3
 - PR durcissement/relève #4 : https://github.com/takatakca/r2fca/pull/4
+- PR navigation contextuelle #5 : https://github.com/takatakca/r2fca/pull/5
 - TAKATAK intake #163 : https://github.com/takatakca/takatak-v1/pull/163
 - Tâches : [TASK_QUEUE.md](./TASK_QUEUE.md)
 - Relève : [AGENT_HANDOFF.md](./AGENT_HANDOFF.md)

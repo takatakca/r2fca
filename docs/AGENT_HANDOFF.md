@@ -2,17 +2,18 @@
 
 **Mis à jour :** 2026-10-14 (America/Toronto)  
 **Dépôt :** `takatakca/r2fca` (privé), branche publication `main`  
-**Branche active :** `main` — PR #4 fusionnée le 2026-10-14
+**Branche active :** `main` — PR #4 et #5 fusionnées le 2026-10-14
 
 ## Dernier état vérifié à la reprise
 - Ancien `main` SHA: `37de68645b28ef3a329444f8e201367da159dec9`.
-- Dernière fusion code sur `main` : `5e50c208cd2bfc18dd2974ee4934395431076cce` (PR #4).
-- PR R2F #1, #2, #3, #4 : fusionnées.
+- Dernière fusion code sur `main` : `7ef9499208c8e34b80fb4aa1b5f79458074b1f6b` (PR #5).
+- PR R2F #1, #2, #3, #4 et #5 : fusionnées.
 - Dernière CI principale : succès (`R2F CI` typecheck, tests, build).
 - `R2F Coolify deploy`: ignorer/skipped, NON déployé.
 - Dépendance `takatak-v1#163`: ouverte, donc l'intake master n'est pas confirmé déployé.
 
-## Dernière tâche terminée et fichiers modifiés (PR #4 fusionnée)
+## Dernière tâche terminée et fichiers modifiés
+- **PR #5 (terminée)** : navigation des catégories/problèmes/villes et du pied de page vers le formulaire avec contexte présélectionné, récupération unique du brouillon, tests Vitest. Fichiers : `src/routes/index.tsx`, `src/components/Footer.tsx`, `src/components/LeadForm.tsx`, `src/lib/takatak/r2f-input.ts`, `src/lib/takatak/r2f-input.test.ts`.
 - Corrections terminées : validation du code postal complet + numéro utilisable dans le contrat serveur; validation côté client du code postal, téléphone et courriel; conservation de l'attribution entre la page d'accueil et la demande; confirmation de réception conditionnée à une référence acceptée par le parcours navigateur, avec affichage de secours.
 - Fichiers code : `src/lib/takatak/r2f-input.ts`, `src/lib/takatak/r2f-input.test.ts`, `src/lib/takatak/r2f-contract.ts`, `src/components/LeadForm.tsx`, `src/routes/index.tsx`, `src/routes/confirmation.tsx`.
 - Fichiers docs : `docs/PROJECT_STATUS.md`, `docs/TASK_QUEUE.md`, `docs/AGENT_HANDOFF.md`, `docs/DEPLOYMENT.md`, `docs/DECISIONS.md`; `WORKLOG.md` et README/AGENTS selon besoin.
@@ -22,12 +23,12 @@
 
 ## Dernier commit poussé
 - Référence de départ fiable : `main@37de68645b28ef3a329444f8e201367da159dec9`.
-- Dernier commit code fusionné : `5e50c208cd2bfc18dd2974ee4934395431076cce`. Une synchronisation documentaire ultérieure constitue un nouveau HEAD; toujours relire `main` avant de reprendre.
-- Dernière PR fusionnée : https://github.com/takatakca/r2fca/pull/4 ; tests de PR verts sur `2e1acf602f5c2daf73bcba004f0a84f80af7a53a`.
+- Dernier commit code fusionné : `7ef9499208c8e34b80fb4aa1b5f79458074b1f6b`. Une synchronisation documentaire ultérieure constitue un nouveau HEAD; toujours relire `main` avant de reprendre.
+- Dernière PR fusionnée : https://github.com/takatakca/r2fca/pull/5 ; tests de PR verts sur `03839cc4ed1dfe0f1982f2783e5da9220183cde9`.
 
 ## Vérifications exécutées / à exécuter
 - Exécutées : inspection du dépôt et de son arbre, dernier HEAD, GitHub Actions, PR/Issues, AGENTS.md, WORKLOG.md, docs d'intégration, routes et formulaire; vérification que TAKATAK #163 reste ouvert.
-- GitHub CI sur PR #4 : succès (typecheck, Vitest, build). La CI de `main` après fusion est en vérification (run 38623406894) lors de cette mise à jour documentaire.
+- GitHub CI sur PR #4 et #5 : succès (typecheck, Vitest, build). CI `main` après PR #4 et synchronisation précédente : succès. Résultat `main` après PR #5 : vérifier le run correspondant avant d'affirmer la publication.
 - Ne pas présenter une vérification comme réussie tant que le job correspondant ne l'a pas confirmé.
 
 ## Problèmes et blocages connus
@@ -49,7 +50,7 @@
 
 ## Prochaine action exacte
 1. Lire `AGENTS.md`, ce fichier, `WORKLOG.md`, `docs/TASK_QUEUE.md` et la PR ouverte s'il y en a.
-2. Vérifier le HEAD `main` et le résultat du dernier run `R2F CI` après la PR #4; corriger toute régression détectée.
+2. Vérifier le HEAD `main` et le résultat du dernier run `R2F CI` après la PR #5; corriger toute régression détectée.
 3. Continuer une tâche indépendante de la file, en priorité cadrer une API de suivi sécurisée TAKATAK ou qualité/SEO sans fabriquer de données.
 4. Ne pas forcer la dépendance TAKATAK master ni activer les secrets/déploiement sans cible R2F confirmée.
 5. Mettre à jour ce fichier, `WORKLOG.md` et les cinq documents avec les SHA/CI/URL effectivement observés.

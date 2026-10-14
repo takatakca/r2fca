@@ -21,6 +21,9 @@ Valider côté navigateur pour l'ergonomie, côté serveur pour l'autorité. Cod
 ## Infrastructure transversale déjà décidée
 L'écosystème TAKATAK privilégie Contabo/Coolify pour ses applications web et conserve MochaHost pour les services hérités / email et DNS selon les domaines. Ce choix global **n'établit ni une app Coolify R2F opérationnelle ni un cutover R2F autorisé** : ne pas réutiliser automatiquement les secrets ou ressources des autres produits.
 
+## 2026-10-14 — Navigation vers des demandes contextualisées
+Les catégories, exemples de problèmes et villes de la page d'accueil ainsi que les liens de régions du pied de page ne pointent plus vers une page plomberie à Montréal non pertinente. Ils transfèrent le service, la ville ou la description vers le formulaire via `sessionStorage` une seule fois, en respectant les limites de champs. Les données ne sont pas prises pour une confirmation ou un système de suivi.
+
 ## Décisions restant à approuver
 - Espace/application/réseau cible **spécifiques à R2F** : **non confirmés** (infrastructure partagée Contabo/Coolify envisagée).
 - URL publique `www` ou sans `www`, DNS et certificats : **non confirmés**.
