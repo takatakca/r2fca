@@ -26,6 +26,7 @@ jobs:
           persist-credentials: false
 
       - name: Reject stale passing runs
+        id: revision
         env:
           VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
         shell: bash
@@ -34,10 +35,13 @@ jobs:
           CURRENT_SHA="$(git rev-parse HEAD)"
           if [ "$CURRENT_SHA" != "$VERIFIED_SHA" ]; then
             echo "Newer main commit exists; its own CI must pass before deployment."
-            exit 0
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Trigger authenticated Coolify deployment
+        if: steps.revision.outputs.ready == 'true'
         env:
           DEPLOY_WEBHOOK: ${{ secrets.R2F_COOLIFY_DEPLOY_WEBHOOK }}
           DEPLOY_TOKEN: ${{ secrets.R2F_COOLIFY_API_TOKEN }}
