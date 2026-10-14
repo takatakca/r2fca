@@ -3,7 +3,7 @@
 Newest first, one line per piece of work. Rule: `AGENTS.md` › Work log rule.
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 
-- 2026-10-14 | ChatGPT | feat/r2f-search-index-readiness → PR pending | active | Prepare public sitemap, robots discovery and prevent indexing of inactive auth | create assets and checks, CI, merge if green; production setup still gated
+- 2026-10-14 | ChatGPT | main → PR #6 | done | Added public sitemap.xml and robots discovery, excluded inactive login from indexing, verified CI tests/build | continue production dependency work only with verified R2F app and master intake; independent accessibility/SEO checks remain
 
 - 2026-10-14 | ChatGPT | main → PR #5 | done | Merged contextual city/service/problem navigation with one-use prefill and regression tests; PR CI green | check main CI; next: staging/accessibility and authorized TAKATAK tracking API; production integration remains blocked
 

@@ -24,6 +24,9 @@ L'écosystème TAKATAK privilégie Contabo/Coolify pour ses applications web et 
 ## 2026-10-14 — Navigation vers des demandes contextualisées
 Les catégories, exemples de problèmes et villes de la page d'accueil ainsi que les liens de régions du pied de page ne pointent plus vers une page plomberie à Montréal non pertinente. Ils transfèrent le service, la ville ou la description vers le formulaire via `sessionStorage` une seule fois, en respectant les limites de champs. Les données ne sont pas prises pour une confirmation ou un système de suivi.
 
+## 2026-10-14 — Référencement fidèle aux routes existantes
+`public/sitemap.xml` liste seulement les pages publiques actuellement implémentées, et `robots.txt` pointe vers ce sitemap. Les routes de confirmation et la connexion professionnelle inactive sont exclues du sitemap et marquées noindex. L'existence d'un sitemap ne prouve pas un DNS ni un déploiement réel.
+
 ## Décisions restant à approuver
 - Espace/application/réseau cible **spécifiques à R2F** : **non confirmés** (infrastructure partagée Contabo/Coolify envisagée).
 - URL publique `www` ou sans `www`, DNS et certificats : **non confirmés**.
