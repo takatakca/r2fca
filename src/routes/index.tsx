@@ -11,6 +11,7 @@ import { Section, SectionTitle } from "@/components/Blocks";
 import { CATEGORIES, CITIES, PROBLEMS, HERO_EXAMPLES, SERVICES, PHONE, PHONE_HREF } from "@/lib/data";
 import heroImg from "@/assets/hero-r2f.jpg";
 import proImg from "@/assets/pro-r2f.jpg";
+import { rememberRequestEntryAttribution } from "@/lib/takatak/r2f-input";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -40,6 +41,7 @@ function HeroForm() {
     <form
       onSubmit={(e) => {
         e.preventDefault();
+        rememberRequestEntryAttribution();
         try {
           if (value.trim()) window.sessionStorage.setItem("r2f:lead-draft", value.trim().slice(0, 4000));
         } catch {
