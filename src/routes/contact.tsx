@@ -19,8 +19,6 @@ export const Route = createFileRoute("/contact")({
   component: Contact,
 });
 
-const inputCls = "w-full rounded-lg border-2 border-input bg-card px-4 py-3.5 text-base placeholder:text-muted-foreground focus:border-accent focus:outline-none";
-
 function Contact() {
   return (
     <div className="min-h-screen bg-background">
@@ -49,16 +47,17 @@ function Contact() {
               <Link to="/demande" className="font-semibold text-accent hover:underline">formulaire en ligne</Link>.
             </p>
           </div>
-          <form onSubmit={(e) => e.preventDefault()} className="space-y-4 rounded-xl border border-border bg-card p-6 sm:p-8">
-            <h2 className="text-xl font-bold">Nous écrire</h2>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <input placeholder="Prénom" className={inputCls} aria-label="Prénom" />
-              <input placeholder="Nom" className={inputCls} aria-label="Nom" />
-            </div>
-            <input type="email" placeholder="Courriel" className={inputCls} aria-label="Courriel" />
-            <textarea rows={4} placeholder="Votre message..." className={inputCls} aria-label="Votre message" />
-            <button type="submit" className="btn-cta w-full">Envoyer le message</button>
-          </form>
+          <div className="space-y-5 rounded-xl border border-border bg-card p-6 sm:p-8">
+            <h2 className="text-xl font-bold">Faire une demande en ligne</h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Pour toute demande liée à vos travaux, utilisez le formulaire de service sécurisé.
+              Il vous donnera une référence seulement si l'envoi est accepté.
+            </p>
+            <Link to="/demande" className="btn-cta w-full">Décrire mon besoin</Link>
+            <p className="text-sm text-muted-foreground">
+              Pour une urgence, appelez directement le <a href={PHONE_HREF} className="font-semibold text-accent hover:underline">{PHONE}</a>.
+            </p>
+          </div>
         </div>
         <div className="mt-16">
           <h2 className="mb-6 text-2xl font-extrabold tracking-tight">Questions fréquentes</h2>
