@@ -35,6 +35,11 @@ R2F RAPIDE2FIX est le site indépendant d'acquisition de demandes de services r�
 - Exécution [38628224826](https://github.com/takatakca/r2fca/actions/runs/38628224826) : échec avant la première étape, `runner_id=0`, aucun log de compilation. GitHub indique publiquement Actions opérationnel le 14 octobre; cause exacte interne au compte/dépôt ou ciblée non démontrée.
 - TAKATAK V1 [PR #163](https://github.com/takatakca/takatak-v1/pull/163) reste ouverte et divergente de la branche main (42 commits de retard au moment de la vérification); ne pas écraser les changements d'autres agents; la fusion TAKATAK V1 est réservée au coordonnateur de release selon `takatak-v1/WORKLOG.md` du 2026-10-10.
 
+## Développements indépendants supplémentaires en PR #7 — non encore validés en CI
+- Les pages Contact, Catalogue de services, Plomberie, Plombier Montréal, Fuite d'eau et Professionnels ont été harmonisées: suppression des fausses promesses « 24 h » et d'un jumelage supposé actif, préremplissage du service/ville/problème dans le vrai formulaire.
+- Tests de non-régression `src/test/public-claims.test.ts` ajoutés. Ni ces tests, ni la nouvelle version de la PR n'ont pu tourner faute de runner.
+- Dernier code sur la PR avant relève : `b906ba1d8ae7b355397ec955936863fc3f2f2b53`, [CI 38629010303](https://github.com/takatakca/r2fca/actions/runs/38629010303) = échec infrastructure avant toutes étapes (`runner_id=0`). `main` inchangé.
+
 ## Interdictions pratiques
 - Ne jamais annoncer que `r2f.ca` sert le nouveau code sans réponse `/health`, SSL, CI et identification de release.
 - Ne pas envoyer de leads de production tant que les deux côtés HMAC ne sont pas configurés, testés et autorisés.

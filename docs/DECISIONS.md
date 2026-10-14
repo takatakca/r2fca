@@ -40,6 +40,9 @@ Les tests de soumission réinitialisent les globales Vitest après chaque cas (`
 ## 2026-10-14 — Respect du contrôle de release TAKATAK V1
 Le WORKLOG du dépôt `takatakca/takatak-v1` contient une règle de release control (2026-10-10) : le coordonnateur TAKATAK V1 désigné est seul habilité à fusionner sur `main` ou déclencher staging/production. Ne pas réconcilier par écrasement ni fusionner `takatak-v1#163` depuis une session R2F; préparer uniquement l'analyse et remettre la PR au coordonnateur.
 
+## 2026-10-14 — Ne pas annoncer des opérations non activées
+La navigation des catégories, des problèmes et des villes du catalogue doit préremplir `/demande` sans prétendre que les professionnels y sont déjà disponibles. Les mentions 24 heures/7 jours sont retirées tant qu'aucun horaire réel n'est approuvé. La page professionnelle précise que l'inscription, le jumelage TAKATAK/FLEXS et la distribution des occasions sont encore en préparation. Tests de régression ajoutés en PR #7, en attente de CI (issue #8).
+
 ## Décisions restant à approuver
 - Espace/application/réseau cible **spécifiques à R2F** : **non confirmés** (infrastructure partagée Contabo/Coolify envisagée).
 - URL publique `www` ou sans `www`, DNS et certificats : **non confirmés**.

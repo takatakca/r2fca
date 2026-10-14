@@ -15,6 +15,7 @@ Ordre : P0 (bloquant) → P1 → P2. Ne pas marquer `done` sans preuve GitHub/CI
 | R2F-009 | P1 | Non commencé | Informations de confidentialité/conditions contrôlées, droits et gestion des consentements; validation légale avant publication |
 | R2F-010 | P1 | Non commencé | Matching QMAPS et publication FLEXS uniquement à travers les APIs TAKATAK et politiques multi-tenant vérifiées |
 | R2F-011 | P2 | Non commencé | UX FR/EN réelle, vérifications responsive/accessibilité, performance, SEO/sitemap et essais E2E sur navigateur en staging |
+| R2F-017 | P1 | Code prêt sur PR #7, CI bloquée | Corriger services/plomberie/Montréal/fuite eau/contact/pros, préserver ville/catégorie, enlever fausses promesses 24 h/jumelage, tests statiques, puis valider typecheck/test/build |
 | R2F-012 | P2 | En cours — PR #7 | Durcissement signature/HTTP, blocage redirections et journalisation minimisant les données personnelles; revue complète des dépendances et déploiement encore nécessaires |
 | R2F-016 | P0 | Bloqué — [issue #8](https://github.com/takatakca/r2fca/issues/8) | Rétablir l'allocation des runners GitHub Actions pour PR #7 : run 38628224826 = zéro étape et runner_id=0; contrôler restrictions/billing, relancer après correction, puis vérifier typecheck/test/build |
 | R2F-015 | P0 | En cours, CI bloquée avant exécution | PR #7: rejeter destinations dangereuses/redirects, figer le payload en réessai idempotent, réduire PII en logs, aligner validation du téléphone, tests d'interface en 8 étapes; vérifier typecheck/tests/build avant fusion |
