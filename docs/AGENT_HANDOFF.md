@@ -1,47 +1,59 @@
-# Relève R2F — 2026-10-14 (mise à jour PR #7)
+# R2F.CA — Agent handoff / relève
 
-## Branche et dernière réussite
-- Dépôt : `takatakca/r2fca` (privé). Publication : `main`.
-- `main` SHA vérifié : `5620704c9406a2bbecf66f9d67dd24dd52e3b3c6`; CI `R2F CI` run `38624978335` **success**. PR #1 à #6 fusionnées.
-- Branche de travail actuelle : `feat/r2f-secure-intake-and-ux` / [PR #7](https://github.com/takatakca/r2fca/pull/7). Dernier commit de code poussé connu avant cette relève : `949688e9db1011aa6a65dec801cfcb8fa6b316d8` (les nouveaux commits de documentation changeront la tête; vérifier l'API GitHub avant de reprendre).
-- Dernière tâche terminée et sur `main` : PR #6 (sitemap/public SEO et noindex), CI verte.
+**Vérifié le 2026-10-14 (America/Toronto)**
 
-## Tâche en cours
-- R2F-015 / R2F-012 : sécuriser la transmission signée (aucune redirection; destination validée; données non loguées), fiabiliser l'idempotence des réessais et corriger les indications trompeuses. **Code poussé sur PR #7, non fusionné faute de CI disponible**.
+## Dépôt et derniers états réels
+- Dépôt privé: `takatakca/r2fca`. Branche de publication : `main`.
+- `main` SHA : `5620704c9406a2bbecf66f9d67dd24dd52e3b3c6` ; workflow CI [38624978335](https://github.com/takatakca/r2fca/actions/runs/38624978335) a réussi (install / typecheck / tests / build). PR #1 à #6 fusionnées.
+- Branche active : `feat/r2f-secure-intake-and-ux`, [PR #7](https://github.com/takatakca/r2fca/pull/7) **ouverte et non fusionnée**.
+- Dernier commit code poussé de cette session avant synchronisation documentaire : `2f2c62cb8a6d558b1a1bfcb1d848d1d33d27c005`. Vérifier le nouveau SHA HEAD après les commits docs, plutôt que présumer une version.
+- Aucune autre PR R2F ouverte à la reprise ; [issue #8](https://github.com/takatakca/r2fca/issues/8) signale une panne de lancement des runners GitHub Actions.
 
-## Fichiers changés (PR #7)
-- `src/lib/takatak/r2f-submit.server.ts` : configuration du service validée, fetch redirect:error, suppression des messages réseau détaillés dans les logs et lecture du JSON uniquement si succès.
-- `src/lib/takatak/r2f-submit.test.ts` : tests des destinations dangereuses, headers, redirects, erreurs amont.
-- `src/components/LeadForm.tsx` : payload JSON identique sur nouvelle tentative, erreurs précises par code; reset de l'identifiant et du payload après modification de la demande.
-- `src/lib/client-error-reporting.ts`, `src/lib/client-error-reporting.test.ts`, `src/routes/__root.tsx` : diagnostics navigateur minimisant les renseignements personnels.
-- `src/components/Header.tsx`, `src/components/Footer.tsx`, `src/routes/index.tsx`, `src/lib/error-page.ts` : suppression du faux sélecteur de langue et des horaires non vérifiés, page d'erreur française.
-- `WORKLOG.md`, les 5 fichiers de relève : état technique et incidents.
-  
+## Dernière tâche terminée sur main
+- PR #6 : sitemap et règles d'indexation fidèles aux routes existantes, tests et CI réussis.
 
-### Ajout dans la même PR (contrôle de configuration)
-`src/server.ts`, `src/test/health.test.ts`, `src/lib/takatak/r2f-submit.server.ts` : `GET /health/integration` renvoie `503 unconfigured` ou `200 configured` sans secret; ce signal n'est pas une vérification de connexion au service master. Un nouveau workflow PR peut se déclencher après les commits sur ces fichiers. Contrôler sa capacité à obtenir un runner, puis les tests/build, avant fusion.
+## Tâche actuellement en cours
+- R2F-015/R2F-012 : durcir la création des leads et la confidentialité du système de logs, assurer la stabilité des nouvelles tentatives, améliorer l'accessibilité/les messages de l'interface. Code en PR #7. **Pas encore validé par CI**.
+- R2F-016 : diagnostiquer le job CI qui échoue avant attribution de runner ; intervention sur les paramètres GitHub potentiellement nécessaire.
 
-## Contrôles effectués
-- Lecture du dépôt, docs d'agent, commits et PR GitHub, CI du dernier `main`, formulaire/serveur/contrat et backend `takatak-v1` PR #163.
-- CI run [38626042988](https://github.com/takatakca/r2fca/actions/runs/38626042988) : **échec infrastructure au démarrage**, tentative #1 et #2, aucun runner attribué, aucune étape install/typecheck/test/build exécutée, logs GitHub renvoient BlobNotFound. Ne pas prétendre avoir validé ce code.
-- Prévu : `npm install --legacy-peer-deps`, `npm run typecheck`, `npm test`, `npm run build` sur runner disponible; test du serveur réel en préproduction après approbation infrastructure.
+## Modifications apportées en PR #7
+- `src/lib/takatak/r2f-submit.server.ts`: refus des origines HTTPS non sûres et redirections, ID d'intégration validé, réduction des logs de transport, `isR2FIntegrationConfigured()`.
+- `src/lib/takatak/r2f-submit.test.ts`: tests des redirections/destinations dangereuses, restauration de `fetch` après chaque cas pour isolation Vitest.
+- `src/components/LeadForm.tsx`: réemploi exact du payload lors des réessais, y compris identifiant et horodatage; feedback adapté aux codes d'échec.
+- `src/components/LeadForm.test.tsx`: parcours complet du formulaire et vérification de deux envois identiques après erreur réseau.
+- `src/lib/takatak/r2f-input.ts`, `src/lib/takatak/r2f-input.test.ts`: téléphone vérifié sans texte alphabétique ou caractères de contrôle, en cohérence avec le master.
+- `src/lib/client-error-reporting.ts`, `src/lib/client-error-reporting.test.ts`, `src/routes/__root.tsx`: logs navigateur sans messages d'exception, URL de query ou détails clients.
+- `src/lib/error-capture.ts`, `src/lib/error-capture.test.ts`: diagnostic serveur réduit au type d'erreur et statut numérique, sans message/stack/cause pouvant inclure de la PII.
+- `src/server.ts`, `src/test/health.test.ts`: `GET /health/integration` est un indicateur de configuration et **pas** un test de réception réelle TAKATAK.
+- `src/components/Header.tsx`, `src/components/Footer.tsx`, `src/routes/index.tsx`, `src/lib/error-page.ts`: retrait de FR/EN fictif / « Ouvert 24 heures » non prouvé et erreur française.
+- `WORKLOG.md` et les cinq docs sont synchronisés ici.
 
-## Blocages restants
-1. **CI GitHub Actions — [issue #8](https://github.com/takatakca/r2fca/issues/8)** : aucune étape exécutée sur PR #7, y compris [run 38626911968](https://github.com/takatakca/r2fca/actions/runs/38626911968) (0 step / runner_id=0); examiner Actions/billing/runners; ne pas contourner la protection de `main`.
-2. **Backend maître** : `takatakca/takatak-v1#163` est toujours ouverte (mergeable false). L'intake R2F n'est pas prouvé en ligne.
-3. **Infrastructure R2F** : aucune app/instance spécifiquement R2F, DNS/TLS, URL de déploiement, version publiée ou health check vérifiés.
-4. **Accès secrets** : origine API TAKATAK, integration ID, secret HMAC (serveur uniquement) et webhook/token Coolify seulement une fois la cible approuvée.
-5. Auth TAKATAK/professionnels, pièces jointes, suivi autorisé, QMAPS/FLEXS et conditions légales encore incomplets.
+## Vérifications et incidents
+- Lecture `AGENTS.md`, `WORKLOG.md`, les cinq docs, code et workflows, dernier SHA main, PR/issue R2F et dépendance master.
+- Plusieurs runs de PR #7 ont échoué **avant le démarrage** : [38626042988](https://github.com/takatakca/r2fca/actions/runs/38626042988) (2 tentatives), [38627205921](https://github.com/takatakca/r2fca/actions/runs/38627205921), [38628224826](https://github.com/takatakca/r2fca/actions/runs/38628224826). Dernière vérification : `0` étapes, `runner_id=0`, aucun log exploitable; cela ne valide ni n'invalide le code TypeScript.
+- Pas de `npm install`, `npm run typecheck`, `npm test`, `npm run build` exécutés **sur les changements de PR #7** à cause de l'absence de runner. Aucun contournement autorisé.
+- Vérification DNS depuis l'environnement de diagnostic : `r2f.ca` ne se résout pas; aucune disponibilité publique vérifiée.
+- GitHub Status affichait Actions opérationnel le 14 octobre 2026; cela n'exclut pas un incident local ni un quota privé.
+- La PR `takatakca/takatak-v1#163` (intake signé) reste ouverte et non fusionnable sans réconciliation ; divergence de 42 commits derrière main, 15 devant ; ne pas fusionner à l'aveugle.
 
-## Statut réel déploiement
-**NON DÉPLOYÉ/NOT VERIFIED** pour cette branche; les jobs `R2F Coolify deploy` de `main` sont volontairement `skipped`. Aucun statut de succès en production n'est revendiqué.
+## Bloquants et accès nécessaires
+1. **GitHub Actions / issue #8** : vérifier facturation/quota Actions pour repo privé, Settings → Actions → runners et éventuelle restriction du compte, ou GitHub Support. Aucun droit outil actuel pour effectuer ces contrôles internes.
+2. **TAKATAK V1** : réconcilier sa PR #163 et activer l'intake en staging ; serveur seul propriétaire du master lead et des entitlements.
+3. **Infrastructure R2F** : application Contabo/Coolify ou autre cible **spécifiquement R2F** à identifier, approuver et vérifier. DNS/TLS, instance, branche, santé, accès et rollback absents.
+4. **Secrets** (valeurs à ne jamais mettre dans git) : `TAKATAK_R2F_API_ORIGIN`, `TAKATAK_R2F_INTEGRATION_ID`, `TAKATAK_R2F_INTAKE_SECRET`, et éventuel webhook/token Coolify dédié.
+5. Auth TAKATAK/professionnels, suivi avec autorisation tenant côté serveur, attachements et intégrations QMAPS/FLEXS toujours inachevés.
+
+## État réel du déploiement
+- `main` : **dernier build CI vérifié**, pas de preuve de mise en ligne de R2F.
+- `R2F Coolify deploy` : jobs `skipped`, activation désactivée, aucune URL/instance/commit réellement déployé(e) contrôlé(e).
+- PR #7 : code poussé seulement, ni fusionné, ni déployé.
 
 ## Prochaine action exacte
-1. Examiner l'incident [R2F #8](https://github.com/takatakca/r2fca/issues/8) : attribuer un runner à la PR #7; voir état de facturation/minutes, Settings → Actions, éventuelles restrictions ou support GitHub. Ne pas multiplier les relances identiques sans correction.
-2. Dès qu'un runner fonctionne : lancer `R2F CI`, consulter logs typecheck, Vitest, build; corriger toute erreur de code et recommencer jusqu'au vert.
-3. Fusionner uniquement lorsque les validations sont vertes, relever le SHA de merge et de `main` final; synchroniser tous les documents et `WORKLOG.md`.
-4. En parallèle, poursuivre les tâches indépendantes (accessibilité, sécurité, contrats privés) en branche séparée sans exposer PII ni utiliser une base master parallèle.
-5. Déploiement uniquement après validation du serveur/autorisation R2F + TAKATAK master, secrets, DNS/TLS et contrôle `/health`/référence côté serveur.
+1. Lire `AGENTS.md`, `WORKLOG.md`, ce document et la [PR #7](https://github.com/takatakca/r2fca/pull/7).
+2. Vérifier si GitHub Actions peut à nouveau attribuer un runner. Examiner l'[issue #8](https://github.com/takatakca/r2fca/issues/8), quota/facturation/configuration, ne pas répéter le même run sans correction.
+3. Quand un runner est disponible, exécuter `npm install --legacy-peer-deps`, `npm run typecheck`, `npm test`, `npm run build` ; corriger les erreurs révélées et fusionner PR #7 uniquement après contrôles verts.
+4. Reprendre les tâches indépendantes R2F en parallèle et réconcilier proprement TAKATAK master PR #163, avec protections et coordination multi-agent.
+5. Une fois target R2F approuvée et secrets en place, déployer puis vérifier HTTPS, `/health`, `/health/integration`, SHA effectif et **réception réelle** d'un lead synthétique dans TAKATAK. Documenter rollback.
+6. Actualiser les cinq documents et `WORKLOG.md` avec le HEAD SHA réel avant toute sortie.
 
-## Règle permanente
-Toujours relire `AGENTS.md` puis `docs/AGENT_HANDOFF.md` avant reprise. Conserver l'intégrité `main`, ne pas force-push, ne pas inventer un déploiement.
+Aucune affirmation de production ni d'intégration master avant preuve réelle.

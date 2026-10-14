@@ -34,6 +34,9 @@ Pour les données privées de demandes signées, `fetch` ne suit aucune redirect
 ## 2026-10-14 — Vivacité et configuration sont des signaux différents
 `/health` vérifie seulement le fonctionnement du processus web. Le nouvel endpoint public `/health/integration` ne divulgue ni origines API ni identifiants ni secrets; il signale exclusivement si les variables server-side sont plausibles. Un `200 configured` n'affirme **pas** l'acceptation réelle des leads; seule une soumission synthétique de bout en bout le prouve.
 
+## 2026-10-14 — Isolation des tests et diagnostic PII réduit
+Les tests de soumission réinitialisent les globales Vitest après chaque cas (`vi.unstubAllGlobals()`), ce qui évite un faux résultat dû à un faux `fetch` précédent. Nouveau test UI du formulaire en 8 étapes vérifiant l'identité exacte de deux réessais. `describeError()` réduit désormais les diagnostics serveur au nom de la classe et à un statut HTTP sûr; ne jamais journaliser les messages/stack/cause pouvant contenir du contact utilisateur. Le numéro de téléphone rejette les lettres et caractères interdits avant arrivée au master.
+
 ## Décisions restant à approuver
 - Espace/application/réseau cible **spécifiques à R2F** : **non confirmés** (infrastructure partagée Contabo/Coolify envisagée).
 - URL publique `www` ou sans `www`, DNS et certificats : **non confirmés**.

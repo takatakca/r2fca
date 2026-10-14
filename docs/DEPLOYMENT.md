@@ -28,6 +28,12 @@ Le run de PR #7 `38626042988` a échoué sur deux tentatives **sans démarrer au
 ## Contrôle d'intégration R2F en préproduction
 En plus de `GET /health` (vivacité Node), appeler `GET /health/integration`. Le service répond `503` avec `{ "service":"r2f", "integration":"unconfigured" }` si les 3 variables privées d'intégration TAKATAK sont absentes/invalides et `200` avec `integration:"configured"` si elles sont plausibles. Aucun secret n'est affiché. **Configuration ≠ connexion prouvée** : envoyer et retrouver une demande synthétique dans TAKATAK avant validation de la release.
 
+## État Actions et domaine au 2026-10-14
+- La PR #7 échoue avant toute exécution (run 38628224826 : aucune étape, pas de runner assigné). La limitation de quota / facturation ou restriction de runner est **à examiner**, pas encore établie; incident GitHub [R2F #8](https://github.com/takatakca/r2fca/issues/8).
+- `r2f.ca` ne pouvait pas être résolu depuis l'environnement de diagnostic : impossible de vérifier page, TLS ou en-têtes HTTP. Ne pas activer `R2F_COOLIFY_ENABLED`.
+- En staging, contrôler séparément `/health` (liveness), `/health/integration` (configuration seulement), puis une véritable soumission signée avec référence consultable côté TAKATAK maître.
+- Backend `takatak-v1#163` : branche divergente de main avec 42 commits de retard au dernier examen, ne pas fusionner par écrasement.
+
 ## Signaux de succès
 Le job CI a réussi **ET** le service cible déclare la version SHA exacte **ET** la page publique répond via TLS **ET** le test d'intégration réel a une référence master. Le simple déclenchement d'un webhook ne constitue pas une réussite.
 
