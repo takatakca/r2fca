@@ -8,6 +8,9 @@ import {
   readRequestEntryAttribution,
   rememberRequestEntryAttribution,
   ATTRIBUTION_KEY,
+  CONTEXT_DRAFT_KEY,
+  rememberContextualRequestDraft,
+  consumeContextualRequestDraft,
 } from "./r2f-input";
 
 afterEach(() => {
@@ -66,5 +69,31 @@ describe("R2F intent-scoped attribution", () => {
     );
     expect(readRequestEntryAttribution()).toBeNull();
     expect(window.sessionStorage.getItem(ATTRIBUTION_KEY)).toBeNull();
+  });
+});
+
+describe("contextual navigation", () => {
+  it("consumes a selected city, service and problem exactly once", () => {
+    rememberContextualRequestDraft({
+      need: "J'ai un problème",
+      service: "Plomberie",
+      description: "Ma toilette déborde",
+      city: "Laval",
+    });
+    expect(consumeContextualRequestDraft()).toEqual({
+      need: "J'ai un problème",
+      service: "Plomberie",
+      description: "Ma toilette déborde",
+      city: "Laval",
+    });
+    expect(consumeContextualRequestDraft()).toBeNull();
+    expect(window.sessionStorage.getItem(CONTEXT_DRAFT_KEY)).toBeNull();
+  });
+
+  it("caps selected text to the submission contract limits", () => {
+    rememberContextualRequestDraft({ description: "x".repeat(8000), city: "M".repeat(300) });
+    const draft = consumeContextualRequestDraft();
+    expect(draft?.description).toHaveLength(4000);
+    expect(draft?.city).toHaveLength(120);
   });
 });

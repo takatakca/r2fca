@@ -81,3 +81,49 @@ export function readRequestEntryAttribution(): EntryAttribution | null {
     return null;
   }
 }
+
+export const CONTEXT_DRAFT_KEY = "r2f:contextual-request-draft";
+
+export type ContextualRequestDraft = {
+  need?: string;
+  service?: string;
+  description?: string;
+  city?: string;
+};
+
+/** Keeps public browsing context only until the next request page mounts. */
+export function rememberContextualRequestDraft(draft: ContextualRequestDraft): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(
+      CONTEXT_DRAFT_KEY,
+      JSON.stringify({
+        need: draft.need?.slice(0, 80),
+        service: draft.service?.slice(0, 120),
+        description: draft.description?.slice(0, 4000),
+        city: draft.city?.slice(0, 120),
+      }),
+    );
+  } catch {
+    // Navigation still works without session storage.
+  }
+}
+
+export function consumeContextualRequestDraft(): ContextualRequestDraft | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(CONTEXT_DRAFT_KEY);
+    if (!raw) return null;
+    window.sessionStorage.removeItem(CONTEXT_DRAFT_KEY);
+    const value: unknown = JSON.parse(raw);
+    if (!value || typeof value !== "object") return null;
+    const parsed = value as Record<string, unknown>;
+    const result: ContextualRequestDraft = {};
+    for (const key of ["need", "service", "description", "city"] as const) {
+      if (typeof parsed[key] === "string") result[key] = parsed[key].slice(0, key === "description" ? 4000 : 120);
+    }
+    return result;
+  } catch {
+    return null;
+  }
+}
