@@ -26,6 +26,9 @@ R2F RAPIDE2FIX est le site indépendant d'acquisition de demandes de services r�
 - Interface : mentions FR/EN non fonctionnelles et « Ouvert 24 heures » non prouvées retirées; page d'erreur française.
 - La CI de PR #7 **n'est pas verte** : le run [38626042988](https://github.com/takatakca/r2fca/actions/runs/38626042988) a échoué deux fois avant la première étape, avec 0 runner attribué et 0 log exploitable (19:43–19:44 UTC). Ce n'est PAS une preuve d'échec de test, ni une preuve de réussite. PR ouverte tant que non vérifiée.
 
+
+- La PR #7 ajoute aussi `GET /health/integration` pour vérifier la configuration serveur R2F sans afficher les secrets. La réponse `configured` ne confirme pas la disponibilité du backend TAKATAK.
+
 ## Interdictions pratiques
 - Ne jamais annoncer que `r2f.ca` sert le nouveau code sans réponse `/health`, SSL, CI et identification de release.
 - Ne pas envoyer de leads de production tant que les deux côtés HMAC ne sont pas configurés, testés et autorisés.
