@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isCanadianPostalCode, isValidR2FPhone, normalizeCanadianPostalCode } from "./r2f-input";
 
 export const r2fSubmissionSchema = z.object({
   requestId: z.string().min(8).max(160).regex(/^[A-Za-z0-9._:-]+$/),
@@ -6,7 +7,10 @@ export const r2fSubmissionSchema = z.object({
     firstName: z.string().trim().min(1).max(80),
     lastName: z.string().trim().min(1).max(80),
     email: z.string().trim().email().max(254).nullable(),
-    phone: z.string().trim().min(7).max(40).nullable(),
+    phone: z.string().trim().min(7).max(40).nullable().refine(
+      (value) => value === null || isValidR2FPhone(value),
+      { message: "Enter a valid phone number." },
+    ),
     preferredLanguage: z.enum(["fr", "en"]),
   }).refine((value) => Boolean(value.email || value.phone), {
     message: "Email or phone is required.",
@@ -27,7 +31,10 @@ export const r2fSubmissionSchema = z.object({
     ]),
     urgency: z.enum(["urgent", "days", "weeks", "planning"]),
     city: z.string().trim().min(2).max(120),
-    postalCode: z.string().trim().min(3).max(12),
+    postalCode: z.string().trim().max(12).transform(normalizeCanadianPostalCode).refine(
+      isCanadianPostalCode,
+      { message: "Enter a complete Canadian postal code." },
+    ),
     description: z.string().trim().min(4).max(4000),
     budgetCents: z.number().int().min(0).max(1_000_000_000).nullable(),
   }),
