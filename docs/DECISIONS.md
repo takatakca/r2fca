@@ -37,6 +37,9 @@ Pour les données privées de demandes signées, `fetch` ne suit aucune redirect
 ## 2026-10-14 — Isolation des tests et diagnostic PII réduit
 Les tests de soumission réinitialisent les globales Vitest après chaque cas (`vi.unstubAllGlobals()`), ce qui évite un faux résultat dû à un faux `fetch` précédent. Nouveau test UI du formulaire en 8 étapes vérifiant l'identité exacte de deux réessais. `describeError()` réduit désormais les diagnostics serveur au nom de la classe et à un statut HTTP sûr; ne jamais journaliser les messages/stack/cause pouvant contenir du contact utilisateur. Le numéro de téléphone rejette les lettres et caractères interdits avant arrivée au master.
 
+## 2026-10-14 — Respect du contrôle de release TAKATAK V1
+Le WORKLOG du dépôt `takatakca/takatak-v1` contient une règle de release control (2026-10-10) : le coordonnateur TAKATAK V1 désigné est seul habilité à fusionner sur `main` ou déclencher staging/production. Ne pas réconcilier par écrasement ni fusionner `takatak-v1#163` depuis une session R2F; préparer uniquement l'analyse et remettre la PR au coordonnateur.
+
 ## Décisions restant à approuver
 - Espace/application/réseau cible **spécifiques à R2F** : **non confirmés** (infrastructure partagée Contabo/Coolify envisagée).
 - URL publique `www` ou sans `www`, DNS et certificats : **non confirmés**.

@@ -33,7 +33,7 @@ R2F RAPIDE2FIX est le site indépendant d'acquisition de demandes de services r�
 - Main toujours `5620704c9406a2bbecf66f9d67dd24dd52e3b3c6`, CI principale `38624978335` réussie; PR #7 toujours ouverte.
 - PR #7 ajoute un test du parcours réel en 8 étapes et un test d'idempotence du payload, ainsi que la suppression des piles d'erreurs serveur et des contrôles renforcés sur les numéros de téléphone; **les nouveaux tests n'ont pas encore été exécutés** faute de runner.
 - Exécution [38628224826](https://github.com/takatakca/r2fca/actions/runs/38628224826) : échec avant la première étape, `runner_id=0`, aucun log de compilation. GitHub indique publiquement Actions opérationnel le 14 octobre; cause exacte interne au compte/dépôt ou ciblée non démontrée.
-- TAKATAK V1 [PR #163](https://github.com/takatakca/takatak-v1/pull/163) reste ouverte et divergente de la branche main (42 commits de retard au moment de la vérification); ne pas écraser les changements d'autres agents pour la fusion.
+- TAKATAK V1 [PR #163](https://github.com/takatakca/takatak-v1/pull/163) reste ouverte et divergente de la branche main (42 commits de retard au moment de la vérification); ne pas écraser les changements d'autres agents; la fusion TAKATAK V1 est réservée au coordonnateur de release selon `takatak-v1/WORKLOG.md` du 2026-10-10.
 
 ## Interdictions pratiques
 - Ne jamais annoncer que `r2f.ca` sert le nouveau code sans réponse `/health`, SSL, CI et identification de release.

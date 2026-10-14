@@ -48,6 +48,9 @@
 - `R2F Coolify deploy` : jobs `skipped`, activation désactivée, aucune URL/instance/commit réellement déployé(e) contrôlé(e).
 - PR #7 : code poussé seulement, ni fusionné, ni déployé.
 
+## Protection inter-projets documentée
+Le WORKLOG du dépôt `takatakca/takatak-v1` contient une règle de release control (2026-10-10) : le coordonnateur TAKATAK V1 désigné est seul habilité à fusionner sur `main` ou déclencher staging/production. Ne pas réconcilier par écrasement ni fusionner `takatak-v1#163` depuis une session R2F; préparer uniquement l'analyse et remettre la PR au coordonnateur.
+
 ## Prochaine action exacte
 1. Lire `AGENTS.md`, `WORKLOG.md`, ce document et la [PR #7](https://github.com/takatakca/r2fca/pull/7).
 2. Vérifier si GitHub Actions peut à nouveau attribuer un runner. Examiner l'[issue #8](https://github.com/takatakca/r2fca/issues/8), quota/facturation/configuration, ne pas répéter le même run sans correction.

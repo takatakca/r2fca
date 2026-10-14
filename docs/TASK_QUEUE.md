@@ -6,7 +6,7 @@ Ordre : P0 (bloquant) → P1 → P2. Ne pas marquer `done` sans preuve GitHub/CI
 | --- | --- | --- | --- |
 | R2F-001 | P0 | Terminé — PR #4 fusionnée | Validation complète des contacts/codes postaux, attribution conservée après navigation, confirmation impossible par URL seule; tests + CI vert |
 | R2F-002 | P0 | Terminé — PR #4 fusionnée | Maintenir les 5 documents d'état, décisions, relève, tâches et déploiement, et les indexer dans AGENTS/README |
-| R2F-003 | P0 | Bloqué sur TAKATAK | Réconcilier et fusionner la PR master `takatak-v1#163` après résolution de ses protections/conflits et validations CI; aucun contournement |
+| R2F-003 | P0 | Bloqué sur TAKATAK | Préparer la réconciliation de `takatak-v1#163` et transmettre au coordonnateur TAKATAK V1 seul autorisé à fusionner selon `takatak-v1/WORKLOG.md` (release control 2026-10-10); aucun contournement |
 | R2F-004 | P0 | Bloqué sur infrastructure | Provisionner app R2F distincte (Coolify si choisi), vérifier DNS/TLS de `r2f.ca`, déployer l'image construite et vérifier `/health`, version de commit et rollback |
 | R2F-005 | P0 | Bloqué sur identifiants | Activer côté R2F + TAKATAK les 3 secrets signés serveur; requête synthétique acceptée et référence retrouvable côté TAKATAK; échec amont visible |
 | R2F-006 | P1 | Non commencé | Exposer le statut de suivi d'une demande via API autorisée TAKATAK avec autorisations utilisateur/tenant serveur; ne pas stocker de CRM autonome |

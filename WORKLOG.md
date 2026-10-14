@@ -3,7 +3,7 @@
 Newest first, one line per piece of work. Rule: `AGENTS.md` › Work log rule.
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 
-- 2026-10-14 | ChatGPT | feat/r2f-secure-intake-and-ux → PR #7 | active: CI runner blocked | Prevent signed customer payload/HMAC redirects, reject unsafe origins and IDs, preserve identical retries, redact client diagnostics, remove unsupported UI claims, add security tests | PR CI through run 38628224826 still fails with 0 steps and runner_id=0; tracked in issue #8. Cannot verify code or merge; inspect account Actions/billing/runners and retry only after remediation
+- 2026-10-14 | ChatGPT | feat/r2f-secure-intake-and-ux → PR #7 | active: CI runner blocked | Prevent signed customer payload/HMAC redirects, reject unsafe origins and IDs, preserve identical retries, redact client diagnostics, remove unsupported UI claims, add security tests | PR CI through run 38628224826 still fails with 0 steps and runner_id=0; tracked in issue #8. Cannot verify code or merge; inspect account Actions/billing/runners and retry only after remediation; backend V1 release coordinator must handle PR #163
 
 - 2026-10-14 | ChatGPT | main → PR #6 | done | Added public sitemap.xml and robots discovery, excluded inactive login from indexing, verified CI tests/build | continue production dependency work only with verified R2F app and master intake; independent accessibility/SEO checks remain
 
