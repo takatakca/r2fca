@@ -10,6 +10,7 @@ import {
   isValidR2FPhone,
   normalizeCanadianPostalCode,
   readRequestEntryAttribution,
+  consumeContextualRequestDraft,
 } from "@/lib/takatak/r2f-input";
 
 const NEEDS = ["J'ai un problème", "J'ai une urgence", "J'ai un projet", "J'ai besoin d'entretien", "Je cherche un service"];
@@ -150,10 +151,17 @@ export function LeadForm() {
   useEffect(() => {
     // Restore the visitor's homepage description in this actual service request.
     try {
-      const draft = window.sessionStorage.getItem("r2f:lead-draft");
-      if (draft?.trim()) {
-        setData((current) => ({ ...current, description: draft.trim().slice(0, 4000) }));
-        window.sessionStorage.removeItem("r2f:lead-draft");
+      const description = window.sessionStorage.getItem("r2f:lead-draft");
+      window.sessionStorage.removeItem("r2f:lead-draft");
+      const contextual = consumeContextualRequestDraft();
+      if (description?.trim() || contextual) {
+        setData((current) => ({
+          ...current,
+          need: contextual?.need || current.need,
+          service: contextual?.service || current.service,
+          description: description?.trim().slice(0, 4000) || contextual?.description || current.description,
+          city: contextual?.city || current.city,
+        }));
       }
     } catch {
       // Disabled browser storage must not prevent a request.
