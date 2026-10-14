@@ -3,6 +3,8 @@
 Newest first, one line per piece of work. Rule: `AGENTS.md` › Work log rule.
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 
+- 2026-10-14 | ChatGPT | feat/r2f-lead-hardening-handoff → PR pending | active | Harden lead form validation, attribution and confirmation; create five mandatory agent handoff documents | implement, verify CI, merge to main; production credentials and infrastructure remain blocked
+
 - 2026-10-14 | ChatGPT | feat/r2f-production-readiness → PR #3 | done | Added Coolify-ready Node 22 container, liveness endpoint/test, gated GitHub→Coolify workflow, fixed no-op contact/login/pro paths, preserved homepage draft, and guarded empty confirmation; code CI passed | merge PR #3 to main; production blocked on approved target, DNS/TLS and server-only TAKATAK credentials
 - 2026-10-14 | ChatGPT | feat/takatak-r2f-lead-submit → PR #2 | done | Merged signed server-only TAKATAK intake, consent/attribution and resilient lead submission into main; typecheck, tests and build passed | activate TAKATAK parent endpoint and credentials before processing real leads
 - 2026-10-14 | ChatGPT | main → PR #1 | done | Merged GitHub-native foundation after successful R2F CI | signed intake and deployment-readiness follow-up

@@ -62,6 +62,11 @@ See:
 - `docs/TAKATAK_INTEGRATION.md`
 - `docs/TAKATAK_INTEGRATION_STATUS.md`
 - `docs/TAKATAK_DEPLOYMENT.md`
-- `docs/TAKATAK_AGENT_HANDOFF.md`
+- `docs/TAKATAK_AGENT_HANDOFF.md` (historical migration record)
+- **`docs/PROJECT_STATUS.md`** (live project status)
+- **`docs/TASK_QUEUE.md`** (priority implementation backlog)
+- **`docs/AGENT_HANDOFF.md`** (agent continuity/restart state)
+- **`docs/DEPLOYMENT.md`** (production release gates and steps)
+- **`docs/DECISIONS.md`** (accepted architecture and technical decisions)
 
 Parent TAKATAK work: `takatakca/takatak-v1#160`.

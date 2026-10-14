@@ -1,0 +1,25 @@
+# R2F.CA — File d'exécution
+
+Ordre : P0 (bloquant) → P1 → P2. Ne pas marquer `done` sans preuve GitHub/CI et, pour la production, preuve serveur.
+
+| ID | Prio | État | Tâche et critère d'acceptation |
+| --- | --- | --- | --- |
+| R2F-001 | P0 | En cours sur `feat/r2f-lead-hardening-handoff` | Validation complète des contacts/codes postaux, attribution conservée après navigation, confirmation impossible par URL seule; tests + CI vert |
+| R2F-002 | P0 | En cours | Maintenir les 5 documents d'état, décisions, relève, tâches et déploiement, et les indexer dans AGENTS/README |
+| R2F-003 | P0 | Bloqué sur TAKATAK | Réconcilier et fusionner la PR master `takatak-v1#163` après résolution de ses protections/conflits et validations CI; aucun contournement |
+| R2F-004 | P0 | Bloqué sur infrastructure | Provisionner app R2F distincte (Coolify si choisi), vérifier DNS/TLS de `r2f.ca`, déployer l'image construite et vérifier `/health`, version de commit et rollback |
+| R2F-005 | P0 | Bloqué sur identifiants | Activer côté R2F + TAKATAK les 3 secrets signés serveur; requête synthétique acceptée et référence retrouvable côté TAKATAK; échec amont visible |
+| R2F-006 | P1 | Non commencé | Exposer le statut de suivi d'une demande via API autorisée TAKATAK avec autorisations utilisateur/tenant serveur; ne pas stocker de CRM autonome |
+| R2F-007 | P1 | Non commencé | Intégrer la connexion TAKATAK Auth/OAuth/OTP et les droits d'accès pour pros; garder la page en état « préparation » avant validation |
+| R2F-008 | P1 | Non commencé | Attachements : stockage sécurisé approuvé, vérification fichier/taille/type, scan si requis, données référencées côté TAKATAK; ne pas exposer de fichiers publics |
+| R2F-009 | P1 | Non commencé | Informations de confidentialité/conditions contrôlées, droits et gestion des consentements; validation légale avant publication |
+| R2F-010 | P1 | Non commencé | Matching QMAPS et publication FLEXS uniquement à travers les APIs TAKATAK et politiques multi-tenant vérifiées |
+| R2F-011 | P2 | Non commencé | UX FR/EN réelle, vérifications responsive/accessibilité, performance, SEO/sitemap et essais E2E sur navigateur en staging |
+| R2F-012 | P2 | Non commencé | Revue de sécurité dépendances, secrets, provenance CI/CD, journalisation respectueuse des renseignements personnels |
+
+## Reprise
+1. Lire `AGENTS.md`, `WORKLOG.md`, `docs/AGENT_HANDOFF.md`.
+2. Comparer la branche `main` à la dernière référence documentée et l'état des PR/CI.
+3. Poursuivre la première tâche marquée en cours, sinon choisir la première P0 non bloquée.
+4. Modifier, vérifier, commit, pousser; mettre à jour cette file et `AGENT_HANDOFF.md`.
+5. Pour les opérations bloquées, documenter les prérequis réels et continuer les tâches indépendantes.

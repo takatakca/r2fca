@@ -1,0 +1,35 @@
+# R2F.CA — État réel du projet
+Dernière révision : 2026-10-14 | Source de vérité : `takatakca/r2fca` (`main`)
+
+## Mission et frontières
+R2F RAPIDE2FIX est le site indépendant d'acquisition de demandes de services résidentiels/commerciaux. TAKATAK V1 contrôle la création des leads, l'identité et l'orchestration. QMAPS et FLEXS demeurent des produits distincts accessibles uniquement via les contrats autorisés de TAKATAK; aucune base de données client partagée directement.
+
+## Constat vérifié
+| Domaine | État | Preuve ou limite |
+| --- | --- | --- |
+| GitHub source de vérité | Terminé | Fusion R2F PR #1, #2, #3 le 14 octobre 2026 |
+| Déconnexion Lovable | Terminé côté code | Vite standard, Nitro, Node 22; aucun service Lovable requis au démarrage |
+| Pages R2F | Présentes | Accueil, services, demande, contact, professionnels, conseils, connexion (non activée) |
+| Soumission de demande | Implémentée côté R2F, non vérifiée en production | Fonction serveur signée HMAC; validation Zod; référence retournée seulement après réponse acceptée. Cette branche durcit les champs, l'attribution et la confirmation |
+| Authentification professionnelle | Non implémentée | Aucun faux formulaire d'inscription; connexion TAKATAK Auth/entitlements à construire |
+| Pièces jointes | Non implémentées | Aucune solution de stockage approuvée; interface indique honnêtement son absence |
+| TAKATAK V1 intake | Bloqué en amont | PR https://github.com/takatakca/takatak-v1/pull/163 ouverte au 14 octobre 2026 |
+| QMAPS / FLEXS | Dépendances séparées | Voir dépôts respectifs; aucun matching/distribution prétendu actif |
+| CI GitHub | Opérationnelle | `npm run typecheck`, `npm test`, `npm run build`; dernier main vérifié : `37de68645b28ef3a329444f8e201367da159dec9` |
+| Image Node/Coolify | Code préparé | `Dockerfile.coolify`, `GET /health`; hébergement réel non vérifié |
+| Déploiement en ligne | Non confirmé | Workflow opt-in actuellement ignoré; cible, DNS/TLS, secrets et service amont à vérifier |
+
+## Interdictions pratiques
+- Ne jamais annoncer que `r2f.ca` sert le nouveau code sans réponse `/health`, SSL, CI et identification de release.
+- Ne pas envoyer de leads de production tant que les deux côtés HMAC ne sont pas configurés, testés et autorisés.
+- Ne jamais exposer `TAKATAK_R2F_INTAKE_SECRET` via `VITE_`, les logs, captures ou le navigateur.
+- Ne pas inventer de frais, d'ententes juridiques, de couverture en temps réel ou de statistiques.
+- Maintenir le cloisonnement R2F/TAKATAK/QMAPS/FLEXS.
+
+## Liens
+- GitHub R2F : https://github.com/takatakca/r2fca
+- PR principale client #2 : https://github.com/takatakca/r2fca/pull/2
+- PR base de déploiement #3 : https://github.com/takatakca/r2fca/pull/3
+- TAKATAK intake #163 : https://github.com/takatakca/takatak-v1/pull/163
+- Tâches : [TASK_QUEUE.md](./TASK_QUEUE.md)
+- Relève : [AGENT_HANDOFF.md](./AGENT_HANDOFF.md)
