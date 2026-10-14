@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { isR2FIntegrationConfigured } from "./lib/takatak/r2f-submit.server";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -52,6 +53,15 @@ export default {
         return Response.json(
           { status: "ok", service: "r2f" },
           { headers: { "cache-control": "no-store" } },
+        );
+      }
+      // Configuration-only readiness: do not leak endpoint identity or secrets.
+      // A synthetic master lead is still mandatory to prove end-to-end readiness.
+      if (request.method === "GET" && new URL(request.url).pathname === "/health/integration") {
+        const configured = isR2FIntegrationConfigured();
+        return Response.json(
+          { service: "r2f", integration: configured ? "configured" : "unconfigured" },
+          { status: configured ? 200 : 503, headers: { "cache-control": "no-store" } },
         );
       }
       const handler = await getServerEntry();
