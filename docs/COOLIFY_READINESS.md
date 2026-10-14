@@ -34,3 +34,19 @@ Add them to Coolify runtime environment, not build args, source control or `VITE
 7. Record deployment IDs, health checks, and rollback commands in `WORKLOG.md`.
 
 Do not invent a server destination, webhook token, production result or DNS value.
+
+## Optional automatic GitHub → Coolify deployments
+
+The repository ships `.github/workflows/coolify-deploy.yml`. It listens for completion of `R2F CI`, and it can trigger **only when main passes and the deployment is explicitly enabled**.
+
+After provisioning an approved Coolify application backed by this GitHub repository and configuring the Dockerfile:
+
+1. Create the GitHub repository variable `R2F_COOLIFY_ENABLED` = `true`.
+2. Create repository secrets `R2F_COOLIFY_DEPLOY_WEBHOOK` (the authenticated deploy webhook for **R2F only**) and `R2F_COOLIFY_API_TOKEN` (a deploy-scoped Coolify API token).
+3. Configure the `r2f-production` GitHub environment with production approval requirements if desired.
+4. Push an approved commit to `main`, review the `R2F CI` workflow, then `R2F Coolify deploy`.
+5. Inspect the Coolify deployment until it is complete; check `/health`, SSR, TLS and backend lead submission. A webhook-accepted response **does not** prove that deployment is live.
+
+With `R2F_COOLIFY_ENABLED` unset/false, the deployment job is skipped. Missing secrets cause a clear failure when enabled. Never point R2F's webhook to another TAKATAK app.
+
+Source: https://coolify.io/docs/core/automation/deploy-webhooks
