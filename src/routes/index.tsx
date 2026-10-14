@@ -11,7 +11,7 @@ import { Section, SectionTitle } from "@/components/Blocks";
 import { CATEGORIES, CITIES, PROBLEMS, HERO_EXAMPLES, SERVICES, PHONE, PHONE_HREF } from "@/lib/data";
 import heroImg from "@/assets/hero-r2f.jpg";
 import proImg from "@/assets/pro-r2f.jpg";
-import { rememberRequestEntryAttribution } from "@/lib/takatak/r2f-input";
+import { rememberRequestEntryAttribution, rememberContextualRequestDraft } from "@/lib/takatak/r2f-input";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -132,6 +132,13 @@ function Index() {
               <Link
                 key={c.label}
                 to="/demande"
+                onClick={() => {
+                  rememberRequestEntryAttribution();
+                  rememberContextualRequestDraft({
+                    need: c.label === "Urgence" ? "J'ai une urgence" : "Je cherche un service",
+                    service: c.label,
+                  });
+                }}
                 className="group flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-accent"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
@@ -217,7 +224,11 @@ function Index() {
           {PROBLEMS.map((p) => (
             <Link
               key={p}
-              to="/problemes/fuite-eau"
+              to="/demande"
+              onClick={() => {
+                rememberRequestEntryAttribution();
+                rememberContextualRequestDraft({ need: "J'ai un problème", description: p });
+              }}
               className="rounded-xl border border-border bg-card p-4 text-sm font-semibold leading-snug transition-colors hover:border-accent"
             >
               « {p} »
@@ -254,7 +265,11 @@ function Index() {
           {CITIES.map((c) => (
             <Link
               key={c}
-              to="/plombier-montreal"
+              to="/demande"
+              onClick={() => {
+                rememberRequestEntryAttribution();
+                rememberContextualRequestDraft({ need: "Je cherche un service", city: c });
+              }}
               className="flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-3.5 text-sm font-semibold transition-colors hover:border-accent"
             >
               <MapPin className="h-4 w-4 text-accent" /> {c}
