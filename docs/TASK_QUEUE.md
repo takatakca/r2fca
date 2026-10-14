@@ -20,6 +20,9 @@ Ordre : P0 (bloquant) → P1 → P2. Ne pas marquer `done` sans preuve GitHub/CI
 | R2F-014 | P2 | Terminé — PR #6 fusionnée | Sitemap XML des routes publiques, annonce dans robots.txt, noindex de la page connexion inactive, tests CI verts |
 | R2F-013 | P2 | Terminé — PR #5 fusionnée | Corriger les liens de catégories, exemples et villes vers un formulaire prérempli; conserver l'intention et l'attribution sans créer de faux services locaux. Tests et CI de PR verts |
 
+
+- **Note R2F-015 :** contrôle `GET /health/integration` implémenté sur PR #7; une vérification de bout en bout avec une référence master reste bloquée sur TAKATAK V1 et sur l'hébergement R2F.
+
 ## Reprise
 1. Lire `AGENTS.md`, `WORKLOG.md`, `docs/AGENT_HANDOFF.md`.
 2. Comparer la branche `main` à la dernière référence documentée et l'état des PR/CI.
