@@ -1,0 +1,43 @@
+name: R2F Coolify deploy
+
+on:
+  workflow_run:
+    workflows: ["R2F CI"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    # Deployment is explicitly opt-in and only follows green main CI.
+    if: >-
+      ${{ github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.head_branch == 'main' &&
+          vars.R2F_COOLIFY_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    environment: r2f-production
+    timeout-minutes: 5
+    steps:
+      - name: Trigger authenticated Coolify deployment
+        env:
+          DEPLOY_WEBHOOK: ${{ secrets.R2F_COOLIFY_DEPLOY_WEBHOOK }}
+          DEPLOY_TOKEN: ${{ secrets.R2F_COOLIFY_API_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          : "${DEPLOY_WEBHOOK:?Set R2F_COOLIFY_DEPLOY_WEBHOOK in GitHub Secrets}"
+          : "${DEPLOY_TOKEN:?Set R2F_COOLIFY_API_TOKEN in GitHub Secrets}"
+
+          case "$DEPLOY_WEBHOOK" in
+            https://*) ;;
+            *) echo "Coolify webhook must use HTTPS" >&2; exit 1 ;;
+          esac
+
+          # An accepted deploy request queues a Coolify release; inspect the
+          # application's deployment/health before calling it live.
+          curl --fail-with-body --silent --show-error \
+            --max-time 45 --retry 2 --retry-delay 3 \
+            --request POST "$DEPLOY_WEBHOOK" \
+            --header "Authorization: Bearer $DEPLOY_TOKEN"
