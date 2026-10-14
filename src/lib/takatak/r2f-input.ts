@@ -21,6 +21,9 @@ export function isValidR2FEmail(value: string): boolean {
 }
 
 export function isValidR2FPhone(value: string): boolean {
+  // Align the client and R2F server rules with TAKATAK master intake:
+  // do not accept letters or control characters just because 10 digits exist.
+  if (!/^[+()0-9 .-]{7,40}$/.test(value.trim())) return false;
   const digits = value.replace(/\D/g, "");
   return digits.length >= 10 && digits.length <= 15;
 }
