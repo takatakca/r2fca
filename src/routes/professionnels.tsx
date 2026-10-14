@@ -1,9 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Section, SectionTitle } from "@/components/Blocks";
 import proImg from "@/assets/pro-r2f.jpg";
+import { PHONE_HREF } from "@/lib/data";
 
 export const Route = createFileRoute("/professionnels")({
   head: () => ({
@@ -34,7 +35,7 @@ function Professionnels() {
               Des demandes correspondant à vos services et à votre territoire. Simple, direct, sans paperasse.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link to="/demande" className="btn-cta">Je veux rejoindre R2F <ArrowRight className="h-4 w-4" /></Link>
+              <a href={PHONE_HREF} className="btn-cta">Parler à l'équipe R2F <ArrowRight className="h-4 w-4" /></a>
             </div>
           </div>
           <img
@@ -50,6 +51,7 @@ function Professionnels() {
 
       <Section>
         <SectionTitle title="Comment ça fonctionne" />
+        <p className="mb-6 text-sm text-muted-foreground">L'inscription autonome est en préparation. Pour devenir partenaire, communiquez avec notre équipe par téléphone.</p>
         <div className="grid gap-6 md:grid-cols-3">
           {[
             { n: "01", t: "Choisissez vos services", d: "Indiquez les types de travaux que vous offrez : plomberie, électricité, ménage, toiture, HVAC et plus." },
@@ -75,7 +77,7 @@ function Professionnels() {
           ))}
         </div>
         <div className="mt-8">
-          <Link to="/demande" className="btn-cta">Rejoindre R2F <ArrowRight className="h-4 w-4" /></Link>
+          <a href={PHONE_HREF} className="btn-cta">Nous contacter <ArrowRight className="h-4 w-4" /></a>
         </div>
       </Section>
       <Footer />

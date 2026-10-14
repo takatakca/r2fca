@@ -1,6 +1,6 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Camera, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { CATEGORIES } from "@/lib/data";
 import { submitR2FLead } from "@/lib/takatak/r2f-submit.functions";
 import type { R2FSubmission } from "@/lib/takatak/r2f-contract";
@@ -137,6 +137,19 @@ export function LeadForm() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const requestIdRef = useRef<string | null>(null);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    // Restore the visitor's homepage description in this actual service request.
+    try {
+      const draft = window.sessionStorage.getItem("r2f:lead-draft");
+      if (draft?.trim()) {
+        setData((current) => ({ ...current, description: draft.trim().slice(0, 4000) }));
+        window.sessionStorage.removeItem("r2f:lead-draft");
+      }
+    } catch {
+      // Disabled browser storage must not prevent a request.
+    }
+  }, []);
 
   const invalidatePendingRequest = () => {
     requestIdRef.current = null;
@@ -297,13 +310,9 @@ export function LeadForm() {
               placeholder="Ex. : Ma toilette est bouchée depuis ce matin..."
               className={inputCls}
             />
-            <button
-              type="button"
-              className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-dashed border-input px-4 py-6 text-sm font-semibold text-muted-foreground transition-colors hover:border-accent hover:text-foreground"
-            >
-              <Camera className="h-5 w-5" />
-              Ajouter des photos (optionnel)
-            </button>
+            <p className="rounded-lg border border-border bg-secondary/40 px-4 py-3 text-sm text-muted-foreground">
+              L'ajout de photos n'est pas encore disponible. Décrivez le problème; notre équipe pourra demander des images au besoin.
+            </p>
           </div>
         )}
 

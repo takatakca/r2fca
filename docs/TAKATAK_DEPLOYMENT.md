@@ -2,52 +2,44 @@
 
 ## Current direction
 
-R2F is now GitHub-native. The build must not depend on Lovable services.
+R2F is GitHub-native, independent from the Lovable build runtime. It uses TanStack Start, Vite, Nitro, and Node.js 22. Production hosting for `r2f.ca` remains **unverified / not configured here**.
 
-The application is TanStack Start + Vite + Nitro and is prepared for a standard Node.js deployment.
-
-## Build
+## Quality and build
 
 ```sh
-npm install
+npm install --legacy-peer-deps
 npm run qa
 ```
 
-Production build output is expected under `.output/`.
+Expected output: `.output/`. Direct Node startup after building: `npm start` (`.output/server/index.mjs`).
 
-## Run
+## Docker / Coolify
 
-```sh
-npm start
-```
+A portable image is prepared in `Dockerfile.coolify`. See [COOLIFY_READINESS.md](./COOLIFY_READINESS.md) for setup, port `3000`, health URL `GET /health`, deployment and rollback gates. Building the image alone does not publish the site.
 
-Expected server entry:
+## R2F signed TAKATAK intake
 
-```text
-.output/server/index.mjs
-```
+Set these **server-side runtime secrets** only after verifying the corresponding TAKATAK V1 signed intake service:
 
-## Environment
+- `TAKATAK_R2F_API_ORIGIN`
+- `TAKATAK_R2F_INTEGRATION_ID`
+- `TAKATAK_R2F_INTAKE_SECRET` (at least 32 characters)
 
-Use Node.js 22.
-
-Secrets must be injected by the deployment environment. Do not commit credentials.
-
-Future server-only TAKATAK integration configuration will be documented only after the TAKATAK V1 contract is implemented and approved.
+Never expose them to client JavaScript or GitHub. The R2F form must fail closed when the upstream service or configuration is unavailable; do not invent a success reference.
 
 ## Release gate
 
-A production promotion is blocked until all of the following are known and configured:
+Before promoting to production, verify:
 
-1. approved hosting target;
-2. production domain/DNS ownership;
-3. TLS;
-4. server environment/secrets;
-5. persistent runtime requirements;
-6. health-check URL;
-7. rollback strategy;
-8. GitHub deployment workflow or hosting-provider Git integration;
-9. staging/preview acceptance;
-10. owner production approval.
+1. approved R2F server/Coolify target with access and IP;
+2. ownership, apex and optional `www` DNS records;
+3. valid HTTPS/TLS;
+4. runtime secrets and activated master TAKATAK intake;
+5. health check `/health` and SSR app availability;
+6. test request with accepted backend reference;
+7. rollback procedure;
+8. GitHub -> Coolify deployment webhook/automatic release;
+9. staging smoke checks and production verification;
+10. documented environment and owner production approval.
 
-Do not call a preview or build artifact "production".
+Track exact evidence and changes in `WORKLOG.md`. Do not call a passing CI build a production deployment.

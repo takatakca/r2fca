@@ -38,7 +38,15 @@ function HeroForm() {
   const navigate = useNavigate();
   return (
     <form
-      onSubmit={(e) => { e.preventDefault(); navigate({ to: "/demande" }); }}
+      onSubmit={(e) => {
+        e.preventDefault();
+        try {
+          if (value.trim()) window.sessionStorage.setItem("r2f:lead-draft", value.trim().slice(0, 4000));
+        } catch {
+          // Request flow remains usable if session storage is disabled.
+        }
+        navigate({ to: "/demande" });
+      }}
       className="rounded-xl border border-border bg-card p-4 shadow-sm sm:p-5"
     >
       <label htmlFor="hero-need" className="sr-only">Décrivez votre problème ou votre projet</label>

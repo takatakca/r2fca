@@ -47,6 +47,13 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      // Liveness check for deployment; never expose configuration.
+      if (request.method === "GET" && new URL(request.url).pathname === "/health") {
+        return Response.json(
+          { status: "ok", service: "r2f" },
+          { headers: { "cache-control": "no-store" } },
+        );
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);
