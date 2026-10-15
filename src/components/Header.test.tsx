@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ReactNode } from "react";
 import { Header } from "./Header";
@@ -45,7 +45,7 @@ describe("R2F mobile navigation accessibility", () => {
     render(<Header />);
     fireEvent.click(screen.getByRole("button", { name: "Ouvrir le menu" }));
     const menu = screen.getByRole("navigation", { name: "Menu mobile" });
-    fireEvent.click(screen.getByRole("link", { name: "Conseils" }));
+    fireEvent.click(within(menu).getByRole("link", { name: "Conseils" }));
     expect(menu).toHaveAttribute("hidden");
     expect(screen.getByRole("button", { name: "Ouvrir le menu" })).toHaveAttribute("aria-expanded", "false");
   });
