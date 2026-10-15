@@ -43,6 +43,9 @@ Le WORKLOG du dépôt `takatakca/takatak-v1` contient une règle de release cont
 ## 2026-10-14 — Ne pas annoncer des opérations non activées
 La navigation des catégories, des problèmes et des villes du catalogue doit préremplir `/demande` sans prétendre que les professionnels y sont déjà disponibles. Les mentions 24 heures/7 jours sont retirées tant qu'aucun horaire réel n'est approuvé. La page professionnelle précise que l'inscription, le jumelage TAKATAK/FLEXS et la distribution des occasions sont encore en préparation. Tests de régression ajoutés en PR #7, en attente de CI (issue #8).
 
+## 2026-10-15 — Diagnostics SSR minimisés et navigation accessible
+La gestion des erreurs SSR doit enregistrer exclusivement un type d'erreur sûr et un statut HTTP, sans corps de réponse ni chaînes arbitraires susceptibles de divulguer une demande client. Le menu mobile R2F doit exposer son état d'ouverture aux lecteurs d'écran, se fermer à Échap et replacer le focus sur son déclencheur. Modifications et tests ajoutés dans la PR #7; CI impossible faute de runner (issue #8), donc absence de validation de compilation et de tests.
+
 ## Décisions restant à approuver
 - Espace/application/réseau cible **spécifiques à R2F** : **non confirmés** (infrastructure partagée Contabo/Coolify envisagée).
 - URL publique `www` ou sans `www`, DNS et certificats : **non confirmés**.

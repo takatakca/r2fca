@@ -34,6 +34,9 @@ En plus de `GET /health` (vivacité Node), appeler `GET /health/integration`. Le
 - En staging, contrôler séparément `/health` (liveness), `/health/integration` (configuration seulement), puis une véritable soumission signée avec référence consultable côté TAKATAK maître.
 - Backend `takatak-v1#163` : branche divergente de main avec 42 commits de retard au dernier examen; sa fusion/déploiement sont **réservés au coordonnateur de release TAKATAK V1**, selon le `WORKLOG.md` du dépôt maître. Ne pas fusionner par écrasement.
 
+## Mise à jour 2026-10-15 — preuve CI non disponible pour PR #7
+[Workflow #38733994639](https://github.com/takatakca/r2fca/actions/runs/38733994639) sur `5da41369800f54e2061a80a41fad9c409b642a7e` : `failure` avant la première étape, `runner_id=0`. Aucun test/build de cette branche n'a été effectué par GitHub Actions. Le dernier `main` vérifié reste `5620704c9406a2bbecf66f9d67dd24dd52e3b3c6`. Ne pas activer Coolify ni déclarer de publication réussie avant reprise du runner, CI verte, paramètres serveur et vérification de release réelle. Incident #8 inchangé.
+
 ## Signaux de succès
 Le job CI a réussi **ET** le service cible déclare la version SHA exacte **ET** la page publique répond via TLS **ET** le test d'intégration réel a une référence master. Le simple déclenchement d'un webhook ne constitue pas une réussite.
 

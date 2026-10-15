@@ -1,5 +1,17 @@
 # R2F.CA — Agent handoff / relève
 
+## Mise à jour 2026-10-15 — Sécurité SSR et accessibilité du menu
+- PR [#7](https://github.com/takatakca/r2fca/pull/7), dernier **SHA code** `5da41369800f54e2061a80a41fad9c409b642a7e`; nouveau HEAD après ce commit documentaire à relire via GitHub.
+- Fichiers code modifiés durant cette session : `src/server.ts`, `src/components/Header.tsx`, `src/components/Header.test.tsx`; `WORKLOG.md` et les cinq docs de relève.
+- `src/server.ts` ne journalise plus des objets/chaînes SSR bruts ; il convertit les exceptions en diagnostic minimal avec `describeError`.
+- Menu mobile : `aria-expanded` / `aria-controls`, `hidden` quand fermé, touche Échap, retour du focus. Tests Vitest ajoutés, **non exécutés**.
+- GitHub Actions [38733994639](https://github.com/takatakca/r2fca/actions/runs/38733994639) : `failure`, aucune étape exécutée, `runner_id=0` ; incident [#8](https://github.com/takatakca/r2fca/issues/8). La cause exacte (facturation, restrictions, service) reste inconnue ; pas de fusion en `main`.
+- `main` vérifié : `5620704c9406a2bbecf66f9d67dd24dd52e3b3c6`, dernier CI principal vert `38624978335`. `R2F Coolify deploy` reste `skipped` ; aucune version R2F déployée vérifiée.
+- Dépendance `takatak-v1#163` ouverte/non fusionnable ; le contrôle de publication du dépôt TAKATAK réserve la fusion à son coordonnateur.
+- **Accès nécessaires** : diagnostic GitHub Actions (billing, quota, runners), application de déploiement R2F/DNS/TLS, secret HMAC + intégration TAKATAK côté serveur.
+- **Prochaine action exacte** : rétablir un runner, lancer `npm install --legacy-peer-deps && npm run typecheck && npm test && npm run build` pour le SHA de PR #7, corriger les éventuels échecs et fusionner seulement après CI verte. Ensuite préparer le vrai déploiement R2F et vérifier `/health`, `/health/integration` et une référence master acceptée par TAKATAK.
+
+
 **Vérifié le 2026-10-14 (America/Toronto)**
 
 ## Dépôt et derniers états réels

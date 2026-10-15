@@ -1,5 +1,5 @@
 # R2F.CA — État réel du projet
-Dernière révision : 2026-10-14 | Source de vérité : `takatakca/r2fca` (`main`)
+Dernière révision : 2026-10-15 | Source de vérité : `takatakca/r2fca` (`main`)
 
 ## Mission et frontières
 R2F RAPIDE2FIX est le site indépendant d'acquisition de demandes de services résidentiels/commerciaux. TAKATAK V1 contrôle la création des leads, l'identité et l'orchestration. QMAPS et FLEXS demeurent des produits distincts accessibles uniquement via les contrats autorisés de TAKATAK; aucune base de données client partagée directement.
@@ -15,7 +15,7 @@ R2F RAPIDE2FIX est le site indépendant d'acquisition de demandes de services r�
 | Pièces jointes | Non implémentées | Aucune solution de stockage approuvée; interface indique honnêtement son absence |
 | TAKATAK V1 intake | Bloqué en amont | PR https://github.com/takatakca/takatak-v1/pull/163 ouverte au 14 octobre 2026 |
 | QMAPS / FLEXS | Dépendances séparées | Voir dépôts respectifs; aucun matching/distribution prétendu actif |
-| CI GitHub | Opérationnelle | `npm run typecheck`, `npm test`, `npm run build`; dernier main initial vérifié : `37de68645b28ef3a329444f8e201367da159dec9`; fusion #4 : `5e50c208cd2bfc18dd2974ee4934395431076cce` (CI verte); fusion #5 : `7ef9499208c8e34b80fb4aa1b5f79458074b1f6b`; code le plus récent fusionné #6 : `9d55f3fdfe2ad24e949a422a39eca2cdde899a79` (CI main à vérifier) |
+| CI GitHub | Dernier main vert; PR #7 bloquée avant runner | `npm run typecheck`, `npm test`, `npm run build`; dernier main initial vérifié : `37de68645b28ef3a329444f8e201367da159dec9`; fusion #4 : `5e50c208cd2bfc18dd2974ee4934395431076cce` (CI verte); fusion #5 : `7ef9499208c8e34b80fb4aa1b5f79458074b1f6b`; code le plus récent fusionné #6 : `9d55f3fdfe2ad24e949a422a39eca2cdde899a79` (CI main à vérifier) |
 | Image Node/Coolify | Code préparé | `Dockerfile.coolify`, `GET /health`; hébergement réel non vérifié |
 | Déploiement en ligne | Non confirmé | Workflow opt-in actuellement ignoré; cible, DNS/TLS, secrets et service amont à vérifier |
 
@@ -39,6 +39,17 @@ R2F RAPIDE2FIX est le site indépendant d'acquisition de demandes de services r�
 - Les pages Contact, Catalogue de services, Plomberie, Plombier Montréal, Fuite d'eau et Professionnels ont été harmonisées: suppression des fausses promesses « 24 h » et d'un jumelage supposé actif, préremplissage du service/ville/problème dans le vrai formulaire.
 - Tests de non-régression `src/test/public-claims.test.ts` ajoutés. Ni ces tests, ni la nouvelle version de la PR n'ont pu tourner faute de runner.
 - Dernier code sur la PR avant relève : `b906ba1d8ae7b355397ec955936863fc3f2f2b53`, [CI 38629010303](https://github.com/takatakca/r2fca/actions/runs/38629010303) = échec infrastructure avant toutes étapes (`runner_id=0`). `main` inchangé.
+
+## Mise à jour 2026-10-15 — Sécurité SSR et accessibilité du menu
+- PR [#7](https://github.com/takatakca/r2fca/pull/7), dernier **SHA code** `5da41369800f54e2061a80a41fad9c409b642a7e`; nouveau HEAD après ce commit documentaire à relire via GitHub.
+- Fichiers code modifiés durant cette session : `src/server.ts`, `src/components/Header.tsx`, `src/components/Header.test.tsx`; `WORKLOG.md` et les cinq docs de relève.
+- `src/server.ts` ne journalise plus des objets/chaînes SSR bruts ; il convertit les exceptions en diagnostic minimal avec `describeError`.
+- Menu mobile : `aria-expanded` / `aria-controls`, `hidden` quand fermé, touche Échap, retour du focus. Tests Vitest ajoutés, **non exécutés**.
+- GitHub Actions [38733994639](https://github.com/takatakca/r2fca/actions/runs/38733994639) : `failure`, aucune étape exécutée, `runner_id=0` ; incident [#8](https://github.com/takatakca/r2fca/issues/8). La cause exacte (facturation, restrictions, service) reste inconnue ; pas de fusion en `main`.
+- `main` vérifié : `5620704c9406a2bbecf66f9d67dd24dd52e3b3c6`, dernier CI principal vert `38624978335`. `R2F Coolify deploy` reste `skipped` ; aucune version R2F déployée vérifiée.
+- Dépendance `takatak-v1#163` ouverte/non fusionnable ; le contrôle de publication du dépôt TAKATAK réserve la fusion à son coordonnateur.
+- **Accès nécessaires** : diagnostic GitHub Actions (billing, quota, runners), application de déploiement R2F/DNS/TLS, secret HMAC + intégration TAKATAK côté serveur.
+- **Prochaine action exacte** : rétablir un runner, lancer `npm install --legacy-peer-deps && npm run typecheck && npm test && npm run build` pour le SHA de PR #7, corriger les éventuels échecs et fusionner seulement après CI verte. Ensuite préparer le vrai déploiement R2F et vérifier `/health`, `/health/integration` et une référence master acceptée par TAKATAK.
 
 ## Interdictions pratiques
 - Ne jamais annoncer que `r2f.ca` sert le nouveau code sans réponse `/health`, SSL, CI et identification de release.
