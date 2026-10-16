@@ -28,6 +28,42 @@ export function isValidR2FPhone(value: string): boolean {
   return digits.length >= 10 && digits.length <= 15;
 }
 
+const MARKETING_PARAM_LIMITS = {
+  utm_source: 160,
+  utm_medium: 160,
+  utm_campaign: 200,
+  utm_term: 200,
+  utm_content: 200,
+  gclid: 300,
+  fbclid: 300,
+  ttclid: 300,
+} as const;
+
+/**
+ * Allowlist campaign parameters rather than persisting the entire incoming URL.
+ * URLs may contain login codes, email addresses or other private query values.
+ */
+export function sanitizeAttributionSearch(search: string): string {
+  const input = new URLSearchParams(search.slice(0, 8192));
+  const result = new URLSearchParams();
+  for (const [name, limit] of Object.entries(MARKETING_PARAM_LIMITS)) {
+    const value = input.get(name)?.trim();
+    if (value) result.set(name, value.slice(0, limit));
+  }
+  const serialized = result.toString();
+  return serialized ? `?${serialized}` : "";
+}
+
+/** Never retain a referring URL's path, query string or fragment. */
+export function sanitizeReferrerOrigin(referrer: string): string {
+  try {
+    const url = new URL(referrer);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.origin : "";
+  } catch {
+    return "";
+  }
+}
+
 export const ATTRIBUTION_KEY = "r2f:request-attribution";
 const ATTRIBUTION_TTL_MS = 24 * 60 * 60 * 1000;
 
@@ -43,9 +79,9 @@ export function rememberRequestEntryAttribution(): void {
   if (typeof window === "undefined") return;
   try {
     const value: EntryAttribution = {
-      search: window.location.search.slice(0, 2000),
+      search: sanitizeAttributionSearch(window.location.search),
       sourcePage: window.location.pathname.slice(0, 300),
-      referrer: document.referrer.slice(0, 500),
+      referrer: sanitizeReferrerOrigin(document.referrer),
       capturedAt: Date.now(),
     };
     window.sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(value));
@@ -75,9 +111,9 @@ export function readRequestEntryAttribution(): EntryAttribution | null {
       return null;
     }
     return {
-      search: candidate.search.slice(0, 2000),
+      search: sanitizeAttributionSearch(candidate.search),
       sourcePage: candidate.sourcePage.slice(0, 300),
-      referrer: candidate.referrer.slice(0, 500),
+      referrer: sanitizeReferrerOrigin(candidate.referrer),
       capturedAt: candidate.capturedAt,
     };
   } catch {
