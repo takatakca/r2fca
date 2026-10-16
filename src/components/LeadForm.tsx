@@ -10,6 +10,8 @@ import {
   isValidR2FPhone,
   normalizeCanadianPostalCode,
   readRequestEntryAttribution,
+  sanitizeAttributionSearch,
+  sanitizeReferrerOrigin,
   consumeContextualRequestDraft,
 } from "@/lib/takatak/r2f-input";
 
@@ -105,7 +107,8 @@ function campaignAttribution(): R2FSubmission["attribution"] {
   }
 
   const entry = readRequestEntryAttribution();
-  const params = new URLSearchParams(entry?.search || window.location.search);
+  const params = new URLSearchParams(entry?.search ?? sanitizeAttributionSearch(window.location.search));
+  const referrerOrigin = entry?.referrer || sanitizeReferrerOrigin(document.referrer);
   const take = (key: string, max: number) => {
     const value = params.get(key)?.trim();
     return value ? value.slice(0, max) : null;
@@ -116,9 +119,9 @@ function campaignAttribution(): R2FSubmission["attribution"] {
 
   return {
     sourcePage: (entry?.sourcePage || window.location.pathname).slice(0, 300),
-    referrer: entry?.referrer || (document.referrer ? document.referrer.slice(0, 500) : null),
+    referrer: referrerOrigin || null,
     channel:
-      (utmMedium ?? utmSource ?? (entry?.referrer || document.referrer ? "referral" : "direct")).slice(
+      (utmMedium ?? utmSource ?? (referrerOrigin ? "referral" : "direct")).slice(
         0,
         100,
       ),
