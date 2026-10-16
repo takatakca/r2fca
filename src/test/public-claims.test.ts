@@ -26,6 +26,13 @@ describe("R2F truthful customer journeys", () => {
     expect(plumbing).not.toContain('to="/plombier-montreal"');
   });
 
+  it("does not claim a local receipt proves professional matching or case status", () => {
+    const confirmation = source("routes/confirmation.tsx");
+    expect(confirmation).toContain("recorded_locally");
+    expect(confirmation).toContain("ne constitue pas un accès au dossier");
+    expect(confirmation).not.toContain("Nous analysons votre besoin et nous vous recontactons");
+  });
+
   it("does not present future automated matching as already activated", () => {
     const professional = source("routes/professionnels.tsx");
     expect(professional).toContain("pas encore activées");
