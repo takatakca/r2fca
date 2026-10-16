@@ -7,6 +7,8 @@ import {
   normalizeCanadianPostalCode,
   readRequestEntryAttribution,
   rememberRequestEntryAttribution,
+  sanitizeAttributionSearch,
+  sanitizeReferrerOrigin,
   ATTRIBUTION_KEY,
   CONTEXT_DRAFT_KEY,
   rememberContextualRequestDraft,
@@ -57,6 +59,55 @@ describe("R2F intent-scoped attribution", () => {
       sourcePage: "/",
       search: "?utm_source=google&utm_campaign=autumn&gclid=123",
     });
+  });
+
+  it("drops private query values and preserves only allowlisted campaign fields", () => {
+    window.history.replaceState(
+      {},
+      "",
+      "/?utm_source=google&email=private%40example.ca&code=secret-value&gclid=G123&utm_campaign=autumn",
+    );
+    rememberRequestEntryAttribution();
+
+    const stored = window.sessionStorage.getItem(ATTRIBUTION_KEY) ?? "";
+    expect(stored).not.toContain("private");
+    expect(stored).not.toContain("secret-value");
+    expect(readRequestEntryAttribution()?.search).toBe(
+      "?utm_source=google&utm_campaign=autumn&gclid=G123",
+    );
+  });
+
+  it("redacts referrer paths, passwords, fragments and query parameters", () => {
+    expect(sanitizeReferrerOrigin("https://other.example/private?email=m%40example.ca#token"))
+      .toBe("https://other.example");
+    expect(sanitizeReferrerOrigin("data:text/plain,secret")).toBe("");
+    expect(sanitizeReferrerOrigin("not a url")).toBe("");
+  });
+
+  it("cleans attribution stored by older versions without silently dropping campaigns", () => {
+    window.sessionStorage.setItem(
+      ATTRIBUTION_KEY,
+      JSON.stringify({
+        search: "?utm_medium=cpc&access_token=very-secret&email=private%40example.ca",
+        sourcePage: "/",
+        referrer: "https://partner.example/private?code=very-secret",
+        capturedAt: Date.now() - 1_000,
+      }),
+    );
+    const entry = readRequestEntryAttribution();
+    expect(entry?.search).toBe("?utm_medium=cpc");
+    expect(entry?.referrer).toBe("https://partner.example");
+    expect(JSON.stringify(entry)).not.toContain("very-secret");
+  });
+
+  it("limits marketing fields and accepts only known parameter names", () => {
+    const clean = sanitizeAttributionSearch(
+      "?custom=sensitive&utm_source=" + "x".repeat(190) + "&utm_content=launch",
+    );
+    const parsed = new URLSearchParams(clean);
+    expect(parsed.get("utm_source")).toHaveLength(160);
+    expect(parsed.get("utm_content")).toBe("launch");
+    expect(parsed.has("custom")).toBe(false);
   });
 
   it("discards stale campaign data", () => {
