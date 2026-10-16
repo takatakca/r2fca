@@ -46,6 +46,9 @@ La navigation des catégories, des problèmes et des villes du catalogue doit pr
 ## 2026-10-15 — Diagnostics SSR minimisés et navigation accessible
 La gestion des erreurs SSR doit enregistrer exclusivement un type d'erreur sûr et un statut HTTP, sans corps de réponse ni chaînes arbitraires susceptibles de divulguer une demande client. Le menu mobile R2F doit exposer son état d'ouverture aux lecteurs d'écran, se fermer à Échap et replacer le focus sur son déclencheur. Modifications et tests ajoutés dans la PR #7; CI impossible faute de runner (issue #8), donc absence de validation de compilation et de tests.
 
+## 2026-10-16 — Minimiser l'attribution publicitaire et éviter un faux statut de dossier
+Le parcours conserve seulement les noms explicitement utiles de campagne (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `gclid`, `fbclid`, `ttclid`) et l'origine HTTP(S) du référent, jamais les paramètres `email`, `code`, `access_token` ou des chemins sensibles. Les valeurs déjà stockées localement sont nettoyées au prochain accès, les champs marketing plafonnés. Une référence en `sessionStorage` représente uniquement un reçu local après acceptation; la page de confirmation ne doit pas affirmer un suivi authentifié ni un jumelage actif. Code et tests en PR #7, pas encore validés CI (issue #8).
+
 ## Décisions restant à approuver
 - Espace/application/réseau cible **spécifiques à R2F** : **non confirmés** (infrastructure partagée Contabo/Coolify envisagée).
 - URL publique `www` ou sans `www`, DNS et certificats : **non confirmés**.

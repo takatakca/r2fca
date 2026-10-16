@@ -4,6 +4,8 @@ Ordre : P0 (bloquant) → P1 → P2. Ne pas marquer `done` sans preuve GitHub/CI
 
 | ID | Prio | État | Tâche et critère d'acceptation |
 | --- | --- | --- | --- |
+| R2F-018 | P1 | Code poussé sur PR #7 — CI non exécutée | Minimiser attribution marketing et référent (allowlist UTM/click IDs, filtrage anciennes sessions, aucun paramètre secret), tester, valider typecheck/Vitest/build |
+| R2F-019 | P1 | Code poussé sur PR #7 — CI non exécutée | Clarifier confirmation locale vs statut master authentifié et jumelage professionnel; tests UX et intégration master attendus |
 | R2F-001 | P0 | Terminé — PR #4 fusionnée | Validation complète des contacts/codes postaux, attribution conservée après navigation, confirmation impossible par URL seule; tests + CI vert |
 | R2F-002 | P0 | Terminé — PR #4 fusionnée | Maintenir les 5 documents d'état, décisions, relève, tâches et déploiement, et les indexer dans AGENTS/README |
 | R2F-003 | P0 | Bloqué sur TAKATAK | Préparer la réconciliation de `takatak-v1#163` et transmettre au coordonnateur TAKATAK V1 seul autorisé à fusionner selon `takatak-v1/WORKLOG.md` (release control 2026-10-10); aucun contournement |
@@ -17,7 +19,7 @@ Ordre : P0 (bloquant) → P1 → P2. Ne pas marquer `done` sans preuve GitHub/CI
 | R2F-011 | P2 | Accessibilité menu codée en PR #7, CI bloquée | UX FR/EN réelle, vérifications responsive/accessibilité, performance, SEO/sitemap et essais E2E sur navigateur en staging |
 | R2F-017 | P1 | Code prêt sur PR #7, CI bloquée | Corriger services/plomberie/Montréal/fuite eau/contact/pros, préserver ville/catégorie, enlever fausses promesses 24 h/jumelage, tests statiques, puis valider typecheck/test/build |
 | R2F-012 | P2 | En cours — PR #7 | Durcissement signature/HTTP, blocage redirections et journalisation minimisant les données personnelles; revue complète des dépendances et déploiement encore nécessaires |
-| R2F-016 | P0 | Bloqué — [issue #8](https://github.com/takatakca/r2fca/issues/8) | Rétablir l'allocation des runners GitHub Actions pour PR #7 : run 38733994639 (2026-10-15) = zéro étape et runner_id=0; contrôler restrictions/billing, relancer après correction, puis vérifier typecheck/test/build |
+| R2F-016 | P0 | Bloqué — [issue #8](https://github.com/takatakca/r2fca/issues/8) | Rétablir l'allocation des runners GitHub Actions pour PR #7 : run 38953920976 (2026-10-16) = zéro étape et runner_id=0; contrôler restrictions/billing, relancer après correction, puis vérifier typecheck/test/build |
 | R2F-015 | P0 | En cours, CI bloquée avant exécution | PR #7: rejeter destinations dangereuses/redirects, figer le payload en réessai idempotent, réduire PII en logs, aligner validation du téléphone, tests d'interface en 8 étapes; vérifier typecheck/tests/build avant fusion |
 | R2F-014 | P2 | Terminé — PR #6 fusionnée | Sitemap XML des routes publiques, annonce dans robots.txt, noindex de la page connexion inactive, tests CI verts |
 | R2F-013 | P2 | Terminé — PR #5 fusionnée | Corriger les liens de catégories, exemples et villes vers un formulaire prérempli; conserver l'intention et l'attribution sans créer de faux services locaux. Tests et CI de PR verts |

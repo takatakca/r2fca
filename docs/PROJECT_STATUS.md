@@ -1,5 +1,17 @@
 # R2F.CA — État réel du projet
-Dernière révision : 2026-10-15 | Source de vérité : `takatakca/r2fca` (`main`)
+Dernière révision : 2026-10-16 | Source de vérité : `takatakca/r2fca` (`main`)
+
+## Vérification du 16 octobre 2026 — confidentialité et preuve CI
+- Dépôt `takatakca/r2fca`, `main` SHA `5620704c9406a2bbecf66f9d67dd24dd52e3b3c6` (CI verte connue `38624978335`); PR [#7](https://github.com/takatakca/r2fca/pull/7) ouverte.
+- Dernier **code poussé avant cette synchronisation documentaire** : `9b5220f47254be53495c8b563f01a97681c04a02` sur `feat/r2f-secure-intake-and-ux`; relire la branche distante pour le SHA documentaire final.
+- `src/lib/takatak/r2f-input.ts`: `sanitizeAttributionSearch` n'autorise que `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `gclid`, `fbclid` et `ttclid` avec plafonds, sans conserver les autres paramètres personnels ou jetons. `sanitizeReferrerOrigin` réduit le référent à l'origine HTTPS/HTTP.
+- `src/components/LeadForm.tsx`: les données d'attribution transmises au master TAKATAK suivent le même assainissement, y compris le référent direct sans session.
+- `src/lib/takatak/r2f-input.test.ts`: tests de filtrage des paramètres, protection des tokens/courriels, anciennes sessions, limites et référent.
+- `src/routes/confirmation.tsx` et `src/test/public-claims.test.ts`: affichage honnête d'une référence locale sans la présenter comme suivi authentifié ni preuve de jumelage. Tests ajoutés mais non exécutés.
+- CI observée sur le code [#38953920976](https://github.com/takatakca/r2fca/actions/runs/38953920976): `failure`, `runner_id=0`, `steps=[]`; code pas encore validé par `npm run typecheck`, Vitest ni `npm run build`. Issue [#8](https://github.com/takatakca/r2fca/issues/8) toujours active.
+- Tentative de clone GitHub et interrogation DNS/HTTPS `r2f.ca` dans le conteneur de diagnostic : résolution DNS impossible (`Could not resolve host`). Cela **ne démontre pas** une panne Internet généralisée du domaine; aucune preuve de déploiement R2F.
+- Backend maître `takatak-v1#163` ouvert / non fusionnable; fusion et déploiement réservés au coordonnateur de release TAKATAK V1.
+- **Aucune fusion, aucun déploiement R2F validé**. Cible Coolify R2F, DNS/TLS, secrets runtime et référence lead de bout en bout restent non vérifiés.
 
 ## Mission et frontières
 R2F RAPIDE2FIX est le site indépendant d'acquisition de demandes de services résidentiels/commerciaux. TAKATAK V1 contrôle la création des leads, l'identité et l'orchestration. QMAPS et FLEXS demeurent des produits distincts accessibles uniquement via les contrats autorisés de TAKATAK; aucune base de données client partagée directement.
