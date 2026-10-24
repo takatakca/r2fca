@@ -1,5 +1,5 @@
 # R2F.CA — État réel du projet
-Dernière révision : 2026-10-16 | Source de vérité : `takatakca/r2fca` (`main`)
+Dernière révision : 2026-10-24 | Source de vérité : `takatakca/r2fca` (`main`)
 
 ## Vérification du 16 octobre 2026 — confidentialité et preuve CI
 - Dépôt `takatakca/r2fca`, `main` SHA `5620704c9406a2bbecf66f9d67dd24dd52e3b3c6` (CI verte connue `38624978335`); PR [#7](https://github.com/takatakca/r2fca/pull/7) ouverte.
@@ -12,6 +12,14 @@ Dernière révision : 2026-10-16 | Source de vérité : `takatakca/r2fca` (`main
 - Tentative de clone GitHub et interrogation DNS/HTTPS `r2f.ca` dans le conteneur de diagnostic : résolution DNS impossible (`Could not resolve host`). Cela **ne démontre pas** une panne Internet généralisée du domaine; aucune preuve de déploiement R2F.
 - Backend maître `takatak-v1#163` ouvert / non fusionnable; fusion et déploiement réservés au coordonnateur de release TAKATAK V1.
 - **Aucune fusion, aucun déploiement R2F validé**. Cible Coolify R2F, DNS/TLS, secrets runtime et référence lead de bout en bout restent non vérifiés.
+
+## Registre et passation — 24 octobre 2026
+- Nouveaux documents de travail sur PR #7 : [registre des agents](./AGENT_NOTES/README.md), [note signée du 24 octobre](./AGENT_NOTES/2026-10-24_CHATGPT_GPT6.md), [financement et transmission du client](./INVESTMENT_AND_CLIENT_HANDOVER.md), [reprise OneDrive en attente](./ONEDRIVE_SYNC_PENDING.md).
+- Compte OneDrive demandé : `takatak.ca@gmail.com`, **non connecté et non audité**. Connexion Microsoft SharePoint proposée; ne pas affirmer de synchronisation ni de transfert.
+- Vérification GitHub 2026-10-24 : `main` SHA `5620704c9406a2bbecf66f9d67dd24dd52e3b3c6`; PR #7 ouverte avec dernier SHA code/documentation du 16 octobre `9c6820e238434a77f0dbd2dc67a8e3dae64ad6ae`. CI #38954161556: 0 étape, pas de runner. TAKATAK #163 reste ouverte / non fusionnable.
+- Aucune preuve de production R2F, de transfert de propriété du dossier client, de validation juridique ou financière. Ces sujets sont expressément listés pour les vérifications préalables.
+
+**Agent : ChatGPT (GPT-6) — 2026-10-24.** Note documentaire; aucune attestation juridique ou déploiement OneDrive revendiqué.
 
 ## Mission et frontières
 R2F RAPIDE2FIX est le site indépendant d'acquisition de demandes de services résidentiels/commerciaux. TAKATAK V1 contrôle la création des leads, l'identité et l'orchestration. QMAPS et FLEXS demeurent des produits distincts accessibles uniquement via les contrats autorisés de TAKATAK; aucune base de données client partagée directement.
