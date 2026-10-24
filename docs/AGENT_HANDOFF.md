@@ -1,4 +1,19 @@
-# R2F.CA — AGENT HANDOFF / Relève (2026-10-16)
+# R2F.CA — AGENT HANDOFF / Relève (2026-10-24)
+
+## Relève de la session 2026-10-24
+- **Dernière tâche documentée accomplie:** création du registre d'agents signés, note du 2026-10-24, inventaire de financement/transmission et protocole OneDrive (sur branche PR #7 uniquement).
+- **Tâche en cours:** intégrer les notes **déjà présentes** sur OneDrive demandé (`takatak.ca@gmail.com`) **après connexion autorisée**; aucun fichier cloud lu ni modifié actuellement.
+- **Fichiers nouveaux:** `docs/AGENT_NOTES/README.md`, `docs/AGENT_NOTES/2026-10-24_CHATGPT_GPT6.md`, `docs/INVESTMENT_AND_CLIENT_HANDOVER.md`, `docs/ONEDRIVE_SYNC_PENDING.md`.
+- **Fichiers actualisés:** les cinq documents d'état/relève/décisions/déploiement et `WORKLOG.md`.
+- **Dernier commit avant ces mises à jour:** `0137d114840760c19136814b2483a71370d1dcfa` ; lire le SHA final de PR #7 à GitHub après les commits, un fichier ne peut pas contenir son propre SHA final.
+- **Vérifications exécutées:** interrogation dépôt/PR/issues/runs GitHub, relecture des docs et de `AGENTS.md`, recherche d'outil OneDrive (absent) et proposition de SharePoint (connexion non confirmée), lecture d'une note TAKATAK dans Library (pas OneDrive).
+- **Tests/build:** aucun test ajouté dans cette session; aucun nouveau build ni déploiement. Le dernier run CI vérifié PR #7 `38954161556` a échoué avant le premier step (`runner_id=0`).
+- **Bloquants:** OneDrive absent, runner GitHub #8, backend maître TAKATAK V1 PR #163 non fusionnable et réservé au coordinateur, infrastructure et secrets R2F non vérifiés.
+- **Statut réel:** docs poussés GitHub PR #7, `main` inchangé; aucun fichier OneDrive transféré, aucun déploiement R2F prouvé.
+- **Prochaine action exacte:** connecter le bon OneDrive, lire l'arborescence et les notes existantes, comparer avec `docs/AGENT_NOTES` avant toute modification; en parallèle débloquer GitHub Actions, vérifier typecheck/test/build, obtenir autorisations/backend et preuve de service R2F avant fusion/déploiement. Ne jamais divulguer de secrets.
+- **Signature:** ChatGPT (GPT-6), 2026-10-24. Note documentaire, pas approbation d'investissement ni attestation légale.
+
+## Relève historique, toujours pertinente
 
 ## Dernière tâche terminée et dernière tâche en cours
 - Dernière tâche fusionnée et prouvée sur `main` : PR #6, sitemap/indexation. `main` SHA : `5620704c9406a2bbecf66f9d67dd24dd52e3b3c6`. CI verte `38624978335`.
