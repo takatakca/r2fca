@@ -4,6 +4,8 @@ Ordre : P0 (bloquant) → P1 → P2. Ne pas marquer `done` sans preuve GitHub/CI
 
 | ID | Prio | État | Tâche et critère d'acceptation |
 | --- | --- | --- | --- |
+| R2F-020 | P1 | Notes GitHub créées; OneDrive bloqué | Connecter l'espace OneDrive correct, lire les notes existantes et établir correspondance/version avant toute écriture ou partage; aucune synchronisation revendiquée |
+| R2F-021 | P1 | Dossier de préparation ajouté, preuves requises | Préparer le contrôle dossier client et pièces investisseur, vérifier droits de données tenant, actifs, accès, contrats, états financiers et conformité sans hypothèses présentées comme faits |
 | R2F-018 | P1 | Code poussé sur PR #7 — CI non exécutée | Minimiser attribution marketing et référent (allowlist UTM/click IDs, filtrage anciennes sessions, aucun paramètre secret), tester, valider typecheck/Vitest/build |
 | R2F-019 | P1 | Code poussé sur PR #7 — CI non exécutée | Clarifier confirmation locale vs statut master authentifié et jumelage professionnel; tests UX et intégration master attendus |
 | R2F-001 | P0 | Terminé — PR #4 fusionnée | Validation complète des contacts/codes postaux, attribution conservée après navigation, confirmation impossible par URL seule; tests + CI vert |
@@ -26,6 +28,8 @@ Ordre : P0 (bloquant) → P1 → P2. Ne pas marquer `done` sans preuve GitHub/CI
 
 
 - **Note R2F-015 :** contrôle `GET /health/integration` implémenté sur PR #7; une vérification de bout en bout avec une référence master reste bloquée sur TAKATAK V1 et sur l'hébergement R2F.
+
+**Agent : ChatGPT (GPT-6) — 2026-10-24.** Note documentaire; aucune attestation juridique ou déploiement OneDrive revendiqué.
 
 ## Reprise
 1. Lire `AGENTS.md`, `WORKLOG.md`, `docs/AGENT_HANDOFF.md`.
