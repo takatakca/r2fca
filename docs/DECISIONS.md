@@ -1,5 +1,10 @@
 # R2F.CA — Journal des décisions
 
+## 2026-10-24 — Organisation des preuves et contrôle du dossier
+Le propriétaire demande de réutiliser les notes d'agent déjà conservées sur le OneDrive du compte `takatak.ca@gmail.com`, de signer les nouveaux textes d'agent et de préparer les dossiers pour financement et reprise du contrôle client. L'accès OneDrive n'est pas encore connecté: nous ne créons pas de nouvelle arborescence cloud avant d'avoir lu et respecté l'existant, et nous ne revendiquons aucun déploiement OneDrive. Un registre de contribution est ouvert sous `docs/AGENT_NOTES/`, un dossier de vérification préalable dans `docs/INVESTMENT_AND_CLIENT_HANDOVER.md` et un protocole de synchronisation bloquée dans `docs/ONEDRIVE_SYNC_PENDING.md`. Ces textes ne donnent aucun droit nouveau à l'investisseur ou au client sur l'identité centrale ou les données d'autres tenants. Les signatures d'agent sont descriptives et non légales. **Agent: ChatGPT (GPT-6) · 2026-10-24.**
+
+
+
 ## 2026-10-14 — GitHub est maître
 L'application R2F maintient son code et son historique dans `takatakca/r2fca`. La migration hors runtime/outil Lovable est fusionnée (PR #1). Ne pas introduire un fournisseur de génération comme dépendance de build.
 
