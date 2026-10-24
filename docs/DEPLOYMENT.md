@@ -1,5 +1,14 @@
 # Déploiement R2F.CA — Procédure et preuves
 
+## Notes d'agent et OneDrive — 2026-10-24
+- Une note ou un dossier stocké dans OneDrive ne constitue **pas** un déploiement de R2F.
+- Nouveaux documents PR #7: [note signée](./AGENT_NOTES/2026-10-24_CHATGPT_GPT6.md), [financement/passation](./INVESTMENT_AND_CLIENT_HANDOVER.md), [OneDrive non connecté](./ONEDRIVE_SYNC_PENDING.md).
+- Dernière CI R2F PR #7 vérifiée: [38954161556](https://github.com/takatakca/r2fca/actions/runs/38954161556), échec sans runner (`steps=[]`, `runner_id=0`). Aucune fusion PR #7 ni version publiée vérifiée.
+- L'activation du workflow Coolify reste conditionnée à cible approuvée, CI effective, secrets côté serveur, DNS/TLS et vérification du SHA/health/intake. Ne pas déclencher une publication uniquement pour archiver des notes.
+- **Signature d'agent: ChatGPT (GPT-6), 2026-10-24.** Documentation uniquement.
+
+
+
 ## Vérification du 16 octobre 2026 — confidentialité et preuve CI
 - Dépôt `takatakca/r2fca`, `main` SHA `5620704c9406a2bbecf66f9d67dd24dd52e3b3c6` (CI verte connue `38624978335`); PR [#7](https://github.com/takatakca/r2fca/pull/7) ouverte.
 - Dernier **code poussé avant cette synchronisation documentaire** : `9b5220f47254be53495c8b563f01a97681c04a02` sur `feat/r2f-secure-intake-and-ux`; relire la branche distante pour le SHA documentaire final.
