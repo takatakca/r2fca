@@ -10,6 +10,8 @@ import {
   isValidR2FPhone,
   normalizeCanadianPostalCode,
   readRequestEntryAttribution,
+  sanitizeAttributionSearch,
+  sanitizeReferrerOrigin,
   consumeContextualRequestDraft,
 } from "@/lib/takatak/r2f-input";
 
@@ -105,7 +107,8 @@ function campaignAttribution(): R2FSubmission["attribution"] {
   }
 
   const entry = readRequestEntryAttribution();
-  const params = new URLSearchParams(entry?.search || window.location.search);
+  const params = new URLSearchParams(entry?.search ?? sanitizeAttributionSearch(window.location.search));
+  const referrerOrigin = entry?.referrer || sanitizeReferrerOrigin(document.referrer);
   const take = (key: string, max: number) => {
     const value = params.get(key)?.trim();
     return value ? value.slice(0, max) : null;
@@ -116,9 +119,9 @@ function campaignAttribution(): R2FSubmission["attribution"] {
 
   return {
     sourcePage: (entry?.sourcePage || window.location.pathname).slice(0, 300),
-    referrer: entry?.referrer || (document.referrer ? document.referrer.slice(0, 500) : null),
+    referrer: referrerOrigin || null,
     channel:
-      (utmMedium ?? utmSource ?? (entry?.referrer || document.referrer ? "referral" : "direct")).slice(
+      (utmMedium ?? utmSource ?? (referrerOrigin ? "referral" : "direct")).slice(
         0,
         100,
       ),
@@ -146,6 +149,8 @@ export function LeadForm() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [acceptedReference, setAcceptedReference] = useState<string | null>(null);
   const requestIdRef = useRef<string | null>(null);
+  // Keep the exact JSON payload stable across retries for TAKATAK idempotency.
+  const requestPayloadRef = useRef<R2FSubmission | null>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -170,6 +175,7 @@ export function LeadForm() {
 
   const invalidatePendingRequest = () => {
     requestIdRef.current = null;
+    requestPayloadRef.current = null;
     setSubmitError(null);
   };
 
@@ -221,8 +227,7 @@ export function LeadForm() {
     setSubmitting(true);
     setSubmitError(null);
 
-    const result = await submitR2FLead({
-      data: {
+    const payload: R2FSubmission = requestPayloadRef.current ?? {
         requestId,
         contact: {
           firstName: data.firstName.trim(),
@@ -250,8 +255,10 @@ export function LeadForm() {
           marketing: data.marketingConsent,
           capturedAt: new Date().toISOString(),
         },
-      },
-    }).catch(() => ({
+      };
+    requestPayloadRef.current = payload;
+
+    const result = await submitR2FLead({ data: payload }).catch(() => ({
       ok: false as const,
       code: "temporarily_unavailable" as const,
       retryable: true,
@@ -261,9 +268,15 @@ export function LeadForm() {
 
     if (!result.ok) {
       setSubmitError(
-        result.retryable
-          ? "L'envoi n'a pas fonctionné pour le moment. Réessayez dans quelques instants."
-          : "La demande n'a pas pu être envoyée. Vérifiez vos informations et réessayez.",
+        result.code === "not_configured"
+          ? "Le service de réception des demandes n'est pas encore disponible. Votre demande n'a pas été transmise. Vous pouvez nous contacter par téléphone."
+          : result.code === "conflict"
+            ? "Cette demande a changé durant l'envoi. Revenez à une étape précédente, vérifiez vos informations, puis réessayez."
+            : result.code === "rate_limited"
+              ? "Le service reçoit trop de demandes pour le moment. Réessayez plus tard."
+              : result.retryable
+                ? "Le serveur n'a pas confirmé la réception. Réessayez sans modifier votre demande pour éviter les doublons."
+                : "La demande a été refusée. Vérifiez vos informations et réessayez.",
       );
       return;
     }

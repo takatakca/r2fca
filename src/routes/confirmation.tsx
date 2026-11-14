@@ -26,18 +26,18 @@ export const Route = createFileRoute("/confirmation")({
 
 function Confirmation() {
   const { ref } = Route.useSearch();
-  const [verification, setVerification] = useState<"checking" | "verified" | "missing">("checking");
+  const [verification, setVerification] = useState<"checking" | "recorded_locally" | "missing">("checking");
 
   useEffect(() => {
     try {
       const stored = window.sessionStorage.getItem("r2f:accepted-reference");
-      setVerification(ref && stored === ref ? "verified" : "missing");
+      setVerification(ref && stored === ref ? "recorded_locally" : "missing");
     } catch {
       setVerification("missing");
     }
   }, [ref]);
 
-  if (verification !== "verified") {
+  if (verification !== "recorded_locally") {
     return (
       <div className="min-h-screen bg-secondary/40">
         <Header />
@@ -47,7 +47,7 @@ function Confirmation() {
           </h1>
           <p role="status" className="mt-4 max-w-md text-lg text-muted-foreground">
             {verification === "checking"
-              ? "Vérification de la référence acceptée lors de votre demande..."
+              ? "Recherche de la référence conservée dans ce navigateur..."
               : "Cette page ne peut pas confirmer la réception d'une demande sur cet appareil. Remplissez le formulaire et conservez la référence remise après acceptation par le serveur."}
           </p>
           <Link to="/demande" className="btn-cta mt-8">Faire une demande</Link>
@@ -64,9 +64,9 @@ function Confirmation() {
         <span className="flex h-20 w-20 items-center justify-center rounded-full bg-accent/10">
           <CheckCircle2 className="h-10 w-10 text-accent" />
         </span>
-        <h1 className="mt-6 text-3xl font-extrabold tracking-tight sm:text-4xl">Votre demande est envoyée.</h1>
+        <h1 className="mt-6 text-3xl font-extrabold tracking-tight sm:text-4xl">Référence de réception enregistrée</h1>
         <p className="mt-4 max-w-md text-lg text-muted-foreground">
-          Merci! Nous analysons votre besoin et nous vous recontactons selon les coordonnées fournies.
+          Cette référence a été enregistrée sur cet appareil après une réponse positive du service de réception. Elle ne constitue pas un accès au dossier ni une confirmation de jumelage avec un professionnel.
         </p>
         {ref && (
           <p className="mt-4 rounded-lg border border-border bg-card px-4 py-3 text-sm font-semibold text-foreground">

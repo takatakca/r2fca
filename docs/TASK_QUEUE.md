@@ -4,9 +4,13 @@ Ordre : P0 (bloquant) → P1 → P2. Ne pas marquer `done` sans preuve GitHub/CI
 
 | ID | Prio | État | Tâche et critère d'acceptation |
 | --- | --- | --- | --- |
+| R2F-020 | P1 | Notes GitHub créées; OneDrive bloqué | Connecter l'espace OneDrive correct, lire les notes existantes et établir correspondance/version avant toute écriture ou partage; aucune synchronisation revendiquée |
+| R2F-021 | P1 | Dossier de préparation ajouté, preuves requises | Préparer le contrôle dossier client et pièces investisseur, vérifier droits de données tenant, actifs, accès, contrats, états financiers et conformité sans hypothèses présentées comme faits |
+| R2F-018 | P1 | Code poussé sur PR #7 — CI non exécutée | Minimiser attribution marketing et référent (allowlist UTM/click IDs, filtrage anciennes sessions, aucun paramètre secret), tester, valider typecheck/Vitest/build |
+| R2F-019 | P1 | Code poussé sur PR #7 — CI non exécutée | Clarifier confirmation locale vs statut master authentifié et jumelage professionnel; tests UX et intégration master attendus |
 | R2F-001 | P0 | Terminé — PR #4 fusionnée | Validation complète des contacts/codes postaux, attribution conservée après navigation, confirmation impossible par URL seule; tests + CI vert |
 | R2F-002 | P0 | Terminé — PR #4 fusionnée | Maintenir les 5 documents d'état, décisions, relève, tâches et déploiement, et les indexer dans AGENTS/README |
-| R2F-003 | P0 | Bloqué sur TAKATAK | Réconcilier et fusionner la PR master `takatak-v1#163` après résolution de ses protections/conflits et validations CI; aucun contournement |
+| R2F-003 | P0 | Bloqué sur TAKATAK | Préparer la réconciliation de `takatak-v1#163` et transmettre au coordonnateur TAKATAK V1 seul autorisé à fusionner selon `takatak-v1/WORKLOG.md` (release control 2026-10-10); aucun contournement |
 | R2F-004 | P0 | Bloqué sur infrastructure | Provisionner app R2F distincte (Coolify si choisi), vérifier DNS/TLS de `r2f.ca`, déployer l'image construite et vérifier `/health`, version de commit et rollback |
 | R2F-005 | P0 | Bloqué sur identifiants | Activer côté R2F + TAKATAK les 3 secrets signés serveur; requête synthétique acceptée et référence retrouvable côté TAKATAK; échec amont visible |
 | R2F-006 | P1 | Non commencé | Exposer le statut de suivi d'une demande via API autorisée TAKATAK avec autorisations utilisateur/tenant serveur; ne pas stocker de CRM autonome |
@@ -14,10 +18,18 @@ Ordre : P0 (bloquant) → P1 → P2. Ne pas marquer `done` sans preuve GitHub/CI
 | R2F-008 | P1 | Non commencé | Attachements : stockage sécurisé approuvé, vérification fichier/taille/type, scan si requis, données référencées côté TAKATAK; ne pas exposer de fichiers publics |
 | R2F-009 | P1 | Non commencé | Informations de confidentialité/conditions contrôlées, droits et gestion des consentements; validation légale avant publication |
 | R2F-010 | P1 | Non commencé | Matching QMAPS et publication FLEXS uniquement à travers les APIs TAKATAK et politiques multi-tenant vérifiées |
-| R2F-011 | P2 | Non commencé | UX FR/EN réelle, vérifications responsive/accessibilité, performance, SEO/sitemap et essais E2E sur navigateur en staging |
-| R2F-012 | P2 | Non commencé | Revue de sécurité dépendances, secrets, provenance CI/CD, journalisation respectueuse des renseignements personnels |
+| R2F-011 | P2 | Accessibilité menu codée en PR #7, CI bloquée | UX FR/EN réelle, vérifications responsive/accessibilité, performance, SEO/sitemap et essais E2E sur navigateur en staging |
+| R2F-017 | P1 | Code prêt sur PR #7, CI bloquée | Corriger services/plomberie/Montréal/fuite eau/contact/pros, préserver ville/catégorie, enlever fausses promesses 24 h/jumelage, tests statiques, puis valider typecheck/test/build |
+| R2F-012 | P2 | En cours — PR #7 | Durcissement signature/HTTP, blocage redirections et journalisation minimisant les données personnelles; revue complète des dépendances et déploiement encore nécessaires |
+| R2F-016 | P0 | Bloqué — [issue #8](https://github.com/takatakca/r2fca/issues/8) | Rétablir l'allocation des runners GitHub Actions pour PR #7 : run 38953920976 (2026-10-16) = zéro étape et runner_id=0; contrôler restrictions/billing, relancer après correction, puis vérifier typecheck/test/build |
+| R2F-015 | P0 | En cours, CI bloquée avant exécution | PR #7: rejeter destinations dangereuses/redirects, figer le payload en réessai idempotent, réduire PII en logs, aligner validation du téléphone, tests d'interface en 8 étapes; vérifier typecheck/tests/build avant fusion |
 | R2F-014 | P2 | Terminé — PR #6 fusionnée | Sitemap XML des routes publiques, annonce dans robots.txt, noindex de la page connexion inactive, tests CI verts |
 | R2F-013 | P2 | Terminé — PR #5 fusionnée | Corriger les liens de catégories, exemples et villes vers un formulaire prérempli; conserver l'intention et l'attribution sans créer de faux services locaux. Tests et CI de PR verts |
+
+
+- **Note R2F-015 :** contrôle `GET /health/integration` implémenté sur PR #7; une vérification de bout en bout avec une référence master reste bloquée sur TAKATAK V1 et sur l'hébergement R2F.
+
+**Agent : ChatGPT (GPT-6) — 2026-10-24.** Note documentaire; aucune attestation juridique ou déploiement OneDrive revendiqué.
 
 ## Reprise
 1. Lire `AGENTS.md`, `WORKLOG.md`, `docs/AGENT_HANDOFF.md`.

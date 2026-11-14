@@ -1,5 +1,25 @@
 # R2F.CA — État réel du projet
-Dernière révision : 2026-10-14 | Source de vérité : `takatakca/r2fca` (`main`)
+Dernière révision : 2026-10-24 | Source de vérité : `takatakca/r2fca` (`main`)
+
+## Vérification du 16 octobre 2026 — confidentialité et preuve CI
+- Dépôt `takatakca/r2fca`, `main` SHA `5620704c9406a2bbecf66f9d67dd24dd52e3b3c6` (CI verte connue `38624978335`); PR [#7](https://github.com/takatakca/r2fca/pull/7) ouverte.
+- Dernier **code poussé avant cette synchronisation documentaire** : `9b5220f47254be53495c8b563f01a97681c04a02` sur `feat/r2f-secure-intake-and-ux`; relire la branche distante pour le SHA documentaire final.
+- `src/lib/takatak/r2f-input.ts`: `sanitizeAttributionSearch` n'autorise que `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `gclid`, `fbclid` et `ttclid` avec plafonds, sans conserver les autres paramètres personnels ou jetons. `sanitizeReferrerOrigin` réduit le référent à l'origine HTTPS/HTTP.
+- `src/components/LeadForm.tsx`: les données d'attribution transmises au master TAKATAK suivent le même assainissement, y compris le référent direct sans session.
+- `src/lib/takatak/r2f-input.test.ts`: tests de filtrage des paramètres, protection des tokens/courriels, anciennes sessions, limites et référent.
+- `src/routes/confirmation.tsx` et `src/test/public-claims.test.ts`: affichage honnête d'une référence locale sans la présenter comme suivi authentifié ni preuve de jumelage. Tests ajoutés mais non exécutés.
+- CI observée sur le code [#38953920976](https://github.com/takatakca/r2fca/actions/runs/38953920976): `failure`, `runner_id=0`, `steps=[]`; code pas encore validé par `npm run typecheck`, Vitest ni `npm run build`. Issue [#8](https://github.com/takatakca/r2fca/issues/8) toujours active.
+- Tentative de clone GitHub et interrogation DNS/HTTPS `r2f.ca` dans le conteneur de diagnostic : résolution DNS impossible (`Could not resolve host`). Cela **ne démontre pas** une panne Internet généralisée du domaine; aucune preuve de déploiement R2F.
+- Backend maître `takatak-v1#163` ouvert / non fusionnable; fusion et déploiement réservés au coordonnateur de release TAKATAK V1.
+- **Aucune fusion, aucun déploiement R2F validé**. Cible Coolify R2F, DNS/TLS, secrets runtime et référence lead de bout en bout restent non vérifiés.
+
+## Registre et passation — 24 octobre 2026
+- Nouveaux documents de travail sur PR #7 : [registre des agents](./AGENT_NOTES/README.md), [note signée du 24 octobre](./AGENT_NOTES/2026-10-24_CHATGPT_GPT6.md), [financement et transmission du client](./INVESTMENT_AND_CLIENT_HANDOVER.md), [reprise OneDrive en attente](./ONEDRIVE_SYNC_PENDING.md).
+- Compte OneDrive demandé : `takatak.ca@gmail.com`, **non connecté et non audité**. Connexion Microsoft SharePoint proposée; ne pas affirmer de synchronisation ni de transfert.
+- Vérification GitHub 2026-10-24 : `main` SHA `5620704c9406a2bbecf66f9d67dd24dd52e3b3c6`; PR #7 ouverte avec dernier SHA code/documentation du 16 octobre `9c6820e238434a77f0dbd2dc67a8e3dae64ad6ae`. CI #38954161556: 0 étape, pas de runner. TAKATAK #163 reste ouverte / non fusionnable.
+- Aucune preuve de production R2F, de transfert de propriété du dossier client, de validation juridique ou financière. Ces sujets sont expressément listés pour les vérifications préalables.
+
+**Agent : ChatGPT (GPT-6) — 2026-10-24.** Note documentaire; aucune attestation juridique ou déploiement OneDrive revendiqué.
 
 ## Mission et frontières
 R2F RAPIDE2FIX est le site indépendant d'acquisition de demandes de services résidentiels/commerciaux. TAKATAK V1 contrôle la création des leads, l'identité et l'orchestration. QMAPS et FLEXS demeurent des produits distincts accessibles uniquement via les contrats autorisés de TAKATAK; aucune base de données client partagée directement.
@@ -15,9 +35,41 @@ R2F RAPIDE2FIX est le site indépendant d'acquisition de demandes de services r�
 | Pièces jointes | Non implémentées | Aucune solution de stockage approuvée; interface indique honnêtement son absence |
 | TAKATAK V1 intake | Bloqué en amont | PR https://github.com/takatakca/takatak-v1/pull/163 ouverte au 14 octobre 2026 |
 | QMAPS / FLEXS | Dépendances séparées | Voir dépôts respectifs; aucun matching/distribution prétendu actif |
-| CI GitHub | Opérationnelle | `npm run typecheck`, `npm test`, `npm run build`; dernier main initial vérifié : `37de68645b28ef3a329444f8e201367da159dec9`; fusion #4 : `5e50c208cd2bfc18dd2974ee4934395431076cce` (CI verte); fusion #5 : `7ef9499208c8e34b80fb4aa1b5f79458074b1f6b`; code le plus récent fusionné #6 : `9d55f3fdfe2ad24e949a422a39eca2cdde899a79` (CI main à vérifier) |
+| CI GitHub | Dernier main vert; PR #7 bloquée avant runner | `npm run typecheck`, `npm test`, `npm run build`; dernier main initial vérifié : `37de68645b28ef3a329444f8e201367da159dec9`; fusion #4 : `5e50c208cd2bfc18dd2974ee4934395431076cce` (CI verte); fusion #5 : `7ef9499208c8e34b80fb4aa1b5f79458074b1f6b`; code le plus récent fusionné #6 : `9d55f3fdfe2ad24e949a422a39eca2cdde899a79` (CI main à vérifier) |
 | Image Node/Coolify | Code préparé | `Dockerfile.coolify`, `GET /health`; hébergement réel non vérifié |
 | Déploiement en ligne | Non confirmé | Workflow opt-in actuellement ignoré; cible, DNS/TLS, secrets et service amont à vérifier |
+
+## Travail en cours — PR #7 (non fusionnée)
+- Contrat HTTP signant des données clients : rejet des destinations dangereuses et des redirections; retour sans divulgation de secrets.
+- Réessais du formulaire : même contenu JSON tant qu'aucune modification volontaire de l'utilisateur ne survient.
+- Diagnostics navigateur : plus d'erreurs brutes / piles / URLs susceptibles de contenir des données clients.
+- Interface : mentions FR/EN non fonctionnelles et « Ouvert 24 heures » non prouvées retirées; page d'erreur française.
+- La CI de PR #7 **n'est pas verte** : le run [38626042988](https://github.com/takatakca/r2fca/actions/runs/38626042988) a échoué deux fois avant la première étape, avec 0 runner attribué et 0 log exploitable (19:43–19:44 UTC). Ce n'est PAS une preuve d'échec de test, ni une preuve de réussite. PR ouverte tant que non vérifiée.
+
+
+- La PR #7 ajoute aussi `GET /health/integration` pour vérifier la configuration serveur R2F sans afficher les secrets. La réponse `configured` ne confirme pas la disponibilité du backend TAKATAK.
+
+## Dernière vérification GitHub supplémentaire (2026-10-14)
+- Main toujours `5620704c9406a2bbecf66f9d67dd24dd52e3b3c6`, CI principale `38624978335` réussie; PR #7 toujours ouverte.
+- PR #7 ajoute un test du parcours réel en 8 étapes et un test d'idempotence du payload, ainsi que la suppression des piles d'erreurs serveur et des contrôles renforcés sur les numéros de téléphone; **les nouveaux tests n'ont pas encore été exécutés** faute de runner.
+- Exécution [38628224826](https://github.com/takatakca/r2fca/actions/runs/38628224826) : échec avant la première étape, `runner_id=0`, aucun log de compilation. GitHub indique publiquement Actions opérationnel le 14 octobre; cause exacte interne au compte/dépôt ou ciblée non démontrée.
+- TAKATAK V1 [PR #163](https://github.com/takatakca/takatak-v1/pull/163) reste ouverte et divergente de la branche main (42 commits de retard au moment de la vérification); ne pas écraser les changements d'autres agents; la fusion TAKATAK V1 est réservée au coordonnateur de release selon `takatak-v1/WORKLOG.md` du 2026-10-10.
+
+## Développements indépendants supplémentaires en PR #7 — non encore validés en CI
+- Les pages Contact, Catalogue de services, Plomberie, Plombier Montréal, Fuite d'eau et Professionnels ont été harmonisées: suppression des fausses promesses « 24 h » et d'un jumelage supposé actif, préremplissage du service/ville/problème dans le vrai formulaire.
+- Tests de non-régression `src/test/public-claims.test.ts` ajoutés. Ni ces tests, ni la nouvelle version de la PR n'ont pu tourner faute de runner.
+- Dernier code sur la PR avant relève : `b906ba1d8ae7b355397ec955936863fc3f2f2b53`, [CI 38629010303](https://github.com/takatakca/r2fca/actions/runs/38629010303) = échec infrastructure avant toutes étapes (`runner_id=0`). `main` inchangé.
+
+## Mise à jour 2026-10-15 — Sécurité SSR et accessibilité du menu
+- PR [#7](https://github.com/takatakca/r2fca/pull/7), dernier **SHA code** `5da41369800f54e2061a80a41fad9c409b642a7e`; nouveau HEAD après ce commit documentaire à relire via GitHub.
+- Fichiers code modifiés durant cette session : `src/server.ts`, `src/components/Header.tsx`, `src/components/Header.test.tsx`; `WORKLOG.md` et les cinq docs de relève.
+- `src/server.ts` ne journalise plus des objets/chaînes SSR bruts ; il convertit les exceptions en diagnostic minimal avec `describeError`.
+- Menu mobile : `aria-expanded` / `aria-controls`, `hidden` quand fermé, touche Échap, retour du focus. Tests Vitest ajoutés, **non exécutés**.
+- GitHub Actions [38733994639](https://github.com/takatakca/r2fca/actions/runs/38733994639) : `failure`, aucune étape exécutée, `runner_id=0` ; incident [#8](https://github.com/takatakca/r2fca/issues/8). La cause exacte (facturation, restrictions, service) reste inconnue ; pas de fusion en `main`.
+- `main` vérifié : `5620704c9406a2bbecf66f9d67dd24dd52e3b3c6`, dernier CI principal vert `38624978335`. `R2F Coolify deploy` reste `skipped` ; aucune version R2F déployée vérifiée.
+- Dépendance `takatak-v1#163` ouverte/non fusionnable ; le contrôle de publication du dépôt TAKATAK réserve la fusion à son coordonnateur.
+- **Accès nécessaires** : diagnostic GitHub Actions (billing, quota, runners), application de déploiement R2F/DNS/TLS, secret HMAC + intégration TAKATAK côté serveur.
+- **Prochaine action exacte** : rétablir un runner, lancer `npm install --legacy-peer-deps && npm run typecheck && npm test && npm run build` pour le SHA de PR #7, corriger les éventuels échecs et fusionner seulement après CI verte. Ensuite préparer le vrai déploiement R2F et vérifier `/health`, `/health/integration` et une référence master acceptée par TAKATAK.
 
 ## Interdictions pratiques
 - Ne jamais annoncer que `r2f.ca` sert le nouveau code sans réponse `/health`, SSL, CI et identification de release.

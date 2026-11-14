@@ -3,6 +3,7 @@ import { ArrowRight, MapPin } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Section, SectionTitle, Faq, CtaBlock } from "@/components/Blocks";
+import { rememberContextualRequestDraft, rememberRequestEntryAttribution } from "@/lib/takatak/r2f-input";
 
 export const Route = createFileRoute("/plombier-montreal")({
   head: () => ({
@@ -31,7 +32,10 @@ function PlombierMontreal() {
           Urgence ou projet planifié — décrivez votre situation et on vous oriente vers la bonne solution dans votre secteur.
         </p>
         <div className="mt-6">
-          <Link to="/demande" className="btn-cta">Décrire mon besoin <ArrowRight className="h-4 w-4" /></Link>
+          <Link to="/demande" onClick={() => {
+            rememberRequestEntryAttribution();
+            rememberContextualRequestDraft({ need: "Je cherche un service", service: "Plomberie", city: "Montréal" });
+          }} className="btn-cta">Décrire mon besoin <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </Section>
 
@@ -39,13 +43,16 @@ function PlombierMontreal() {
         <SectionTitle title="Besoins fréquents à Montréal" sub="Duplex, triplex et condos ont leurs particularités — surtout en hiver." />
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {["Tuyaux gelés en hiver", "Fuite dans un duplex ou triplex", "Chauffe-eau à remplacer", "Drain bloqué", "Toilette bouchée", "Travaux avant ou après un déménagement"].map((p) => (
-            <Link key={p} to="/demande" className="rounded-xl border border-border bg-card px-5 py-4 text-sm font-semibold transition-colors hover:border-accent">{p}</Link>
+            <Link key={p} to="/demande" onClick={() => {
+              rememberRequestEntryAttribution();
+              rememberContextualRequestDraft({ need: "J'ai un problème", service: "Plomberie", description: p, city: "Montréal" });
+            }} className="rounded-xl border border-border bg-card px-5 py-4 text-sm font-semibold transition-colors hover:border-accent">{p}</Link>
           ))}
         </div>
       </Section>
 
       <Section className="bg-secondary/40">
-        <SectionTitle title="Secteurs desservis" />
+        <SectionTitle title="Secteurs de Montréal" />
         <div className="flex flex-wrap gap-2.5">
           {AREAS.map((a) => (
             <span key={a} className="rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold">{a}</span>
@@ -58,8 +65,8 @@ function PlombierMontreal() {
         <div className="grid gap-6 md:grid-cols-3">
           {[
             { n: "01", t: "Décrivez votre besoin", d: "Quelques questions simples, une décision à la fois." },
-            { n: "02", t: "Nous identifions la bonne solution", d: "Votre demande est orientée selon votre situation et votre secteur de Montréal." },
-            { n: "03", t: "Vous êtes mis en relation", d: "Selon votre demande et votre délai, on vous connecte à la bonne ressource." },
+            { n: "02", t: "Une référence réelle", d: "Votre demande reçoit une référence seulement après acceptation par le service de réception TAKATAK." },
+            { n: "03", t: "Suivi en préparation", d: "Le jumelage automatisé avec les professionnels et le suivi des dossiers ne sont pas encore activés." },
           ].map((s) => (
             <div key={s.n} className="rounded-xl border border-border bg-card p-6">
               <span className="font-display text-3xl font-extrabold text-accent">{s.n}</span>
@@ -73,8 +80,8 @@ function PlombierMontreal() {
       <Section className="bg-secondary/40">
         <SectionTitle title="Questions fréquentes" />
         <Faq items={[
-          { q: "Desservez-vous tout l'île de Montréal?", a: "Oui, les demandes sont acceptées dans tous les arrondissements de Montréal, ainsi qu'à Laval, Longueuil, Brossard et les environs." },
-          { q: "Et en dehors de Montréal?", a: "R2F accepte aussi les demandes dans plusieurs autres régions du Québec, dont Québec, Gatineau, Sherbrooke et Trois-Rivières." },
+          { q: "Desservez-vous tout l'île de Montréal?", a: "Vous pouvez décrire votre besoin et indiquer votre secteur; la disponibilité des professionnels n'est pas confirmée tant que les intégrations ne sont pas activées." },
+          { q: "Et en dehors de Montréal?", a: "Le formulaire permet de préciser votre ville au Québec. La couverture réelle sera confirmée une fois le service de mise en relation opérationnel." },
           { q: "Que faire en urgence de plomberie?", a: "Fermez l'arrivée d'eau si possible, puis soumettez votre demande en choisissant « J'ai une urgence »." },
         ]} />
       </Section>

@@ -55,6 +55,7 @@ afterEach(() => {
   delete process.env["TAKATAK_R2F_API_ORIGIN"];
   delete process.env["TAKATAK_R2F_INTEGRATION_ID"];
   delete process.env["TAKATAK_R2F_INTAKE_SECRET"];
+  vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
 
@@ -130,6 +131,8 @@ describe("R2F TAKATAK contract", () => {
       .update(`${timestamp}.${eventId}.${rawBody}`, "utf8")
       .digest("hex");
     expect(headers.get("x-signature")).toBe(`sha256=${expected}`);
+    expect(request.init.redirect).toBe("error");
+    expect(request.init.cache).toBe("no-store");
 
     const decoded = JSON.parse(rawBody);
     expect(decoded.version).toBe(1);
@@ -157,4 +160,77 @@ describe("R2F TAKATAK contract", () => {
       retryable: true,
     });
   });
+  it.each([
+    "https://example.test/base-path",
+    "https://example.test/?token=query",
+    "https://user:password@example.test",
+    "http://example.test",
+  ])("rejects malformed or unsafe upstream origins (%s)", async (origin) => {
+    process.env["TAKATAK_R2F_API_ORIGIN"] = origin;
+    process.env["TAKATAK_R2F_INTEGRATION_ID"] = "r2f-production";
+    process.env["TAKATAK_R2F_INTAKE_SECRET"] = SECRET;
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(sendR2FLeadToTakatak(submission())).resolves.toEqual({
+      ok: false,
+      code: "not_configured",
+      retryable: false,
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("rejects integration header injection before sending PII", async () => {
+    process.env["TAKATAK_R2F_API_ORIGIN"] = "https://takatak.ca";
+    process.env["TAKATAK_R2F_INTEGRATION_ID"] = "r2f-production\r\nx-attack: yes";
+    process.env["TAKATAK_R2F_INTAKE_SECRET"] = SECRET;
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(sendR2FLeadToTakatak(submission())).resolves.toMatchObject({
+      ok: false,
+      code: "not_configured",
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("fails closed on redirect instead of forwarding HMAC and customer data", async () => {
+    process.env["TAKATAK_R2F_API_ORIGIN"] = "https://takatak.ca";
+    process.env["TAKATAK_R2F_INTEGRATION_ID"] = "r2f-production";
+    process.env["TAKATAK_R2F_INTAKE_SECRET"] = SECRET;
+
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const fetchMock = vi.fn(async (_url: URL, init: RequestInit) => {
+      expect(init.redirect).toBe("error");
+      throw new Error("Redirect rejected: contains sensitive upstream URL");
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(sendR2FLeadToTakatak(submission())).resolves.toEqual({
+      ok: false,
+      code: "temporarily_unavailable",
+      retryable: true,
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(errorSpy).toHaveBeenCalledWith("[r2f-takatak] transport failed");
+  });
+
+  it("does not attempt to parse or expose upstream 4xx response details", async () => {
+    process.env["TAKATAK_R2F_API_ORIGIN"] = "https://takatak.ca";
+    process.env["TAKATAK_R2F_INTEGRATION_ID"] = "r2f-production";
+    process.env["TAKATAK_R2F_INTAKE_SECRET"] = SECRET;
+    let parsed = false;
+    const response = new Response("private invalid customer data", { status: 422 });
+    Object.defineProperty(response, "json", { value: async () => {
+      parsed = true;
+      throw new Error("should never parse");
+    } });
+    vi.stubGlobal("fetch", vi.fn(async () => response));
+    await expect(sendR2FLeadToTakatak(submission())).resolves.toEqual({
+      ok: false,
+      code: "rejected",
+      retryable: false,
+    });
+    expect(parsed).toBe(false);
+  });
+
 });

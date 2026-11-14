@@ -1,7 +1,28 @@
 # Déploiement R2F.CA — Procédure et preuves
 
+## Notes d'agent et OneDrive — 2026-10-24
+- Une note ou un dossier stocké dans OneDrive ne constitue **pas** un déploiement de R2F.
+- Nouveaux documents PR #7: [note signée](./AGENT_NOTES/2026-10-24_CHATGPT_GPT6.md), [financement/passation](./INVESTMENT_AND_CLIENT_HANDOVER.md), [OneDrive non connecté](./ONEDRIVE_SYNC_PENDING.md).
+- Dernière CI R2F PR #7 vérifiée: [38954161556](https://github.com/takatakca/r2fca/actions/runs/38954161556), échec sans runner (`steps=[]`, `runner_id=0`). Aucune fusion PR #7 ni version publiée vérifiée.
+- L'activation du workflow Coolify reste conditionnée à cible approuvée, CI effective, secrets côté serveur, DNS/TLS et vérification du SHA/health/intake. Ne pas déclencher une publication uniquement pour archiver des notes.
+- **Signature d'agent: ChatGPT (GPT-6), 2026-10-24.** Documentation uniquement.
+
+
+
+## Vérification du 16 octobre 2026 — confidentialité et preuve CI
+- Dépôt `takatakca/r2fca`, `main` SHA `5620704c9406a2bbecf66f9d67dd24dd52e3b3c6` (CI verte connue `38624978335`); PR [#7](https://github.com/takatakca/r2fca/pull/7) ouverte.
+- Dernier **code poussé avant cette synchronisation documentaire** : `9b5220f47254be53495c8b563f01a97681c04a02` sur `feat/r2f-secure-intake-and-ux`; relire la branche distante pour le SHA documentaire final.
+- `src/lib/takatak/r2f-input.ts`: `sanitizeAttributionSearch` n'autorise que `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `gclid`, `fbclid` et `ttclid` avec plafonds, sans conserver les autres paramètres personnels ou jetons. `sanitizeReferrerOrigin` réduit le référent à l'origine HTTPS/HTTP.
+- `src/components/LeadForm.tsx`: les données d'attribution transmises au master TAKATAK suivent le même assainissement, y compris le référent direct sans session.
+- `src/lib/takatak/r2f-input.test.ts`: tests de filtrage des paramètres, protection des tokens/courriels, anciennes sessions, limites et référent.
+- `src/routes/confirmation.tsx` et `src/test/public-claims.test.ts`: affichage honnête d'une référence locale sans la présenter comme suivi authentifié ni preuve de jumelage. Tests ajoutés mais non exécutés.
+- CI observée sur le code [#38953920976](https://github.com/takatakca/r2fca/actions/runs/38953920976): `failure`, `runner_id=0`, `steps=[]`; code pas encore validé par `npm run typecheck`, Vitest ni `npm run build`. Issue [#8](https://github.com/takatakca/r2fca/issues/8) toujours active.
+- Tentative de clone GitHub et interrogation DNS/HTTPS `r2f.ca` dans le conteneur de diagnostic : résolution DNS impossible (`Could not resolve host`). Cela **ne démontre pas** une panne Internet généralisée du domaine; aucune preuve de déploiement R2F.
+- Backend maître `takatak-v1#163` ouvert / non fusionnable; fusion et déploiement réservés au coordonnateur de release TAKATAK V1.
+- **Aucune fusion, aucun déploiement R2F validé**. Cible Coolify R2F, DNS/TLS, secrets runtime et référence lead de bout en bout restent non vérifiés.
+
 ## Situation vérifiée (2026-10-14)
-- Dernier commit code fusionné sur `main`: `5e50c208cd2bfc18dd2974ee4934395431076cce` (PR #4).
+- Dernier SHA `main` vérifié : `5620704c9406a2bbecf66f9d67dd24dd52e3b3c6` (CI run 38624978335 réussie). PR #7 de sécurité ouverte et non fusionnée.
 - Node 22; TanStack Start, Vite et Nitro.
 - CI `R2F CI`: TypeScript + Vitest + build de production. Workflow présent et dernière exécution `main` réussie.
 - `R2F Coolify deploy`: job ignoré (activation manquante), donc **aucun déploiement confirmé**.
@@ -20,6 +41,22 @@
 8. Vérifier DNS/TLS, route SSR, assets, routes publiques et formulaire réel à l'aide de données d'essai; s'assurer que la référence se retrouve dans TAKATAK et est strictement tenant-scoped.
 9. Déployer la version `main` approuvée et enregistrer SHA, identifiant du déploiement, URL, résultat du `/health`, résultat de la soumission et image précédente.
 10. En cas de panne, restaurer l'image précédente dans l'hébergeur sans forcer/modifier l'historique Git. Vérifier `/health` après retour arrière.
+
+## Incident CI en cours (2026-10-14)
+Le run de PR #7 `38626042988` a échoué sur deux tentatives **sans démarrer aucune étape** (aucun runner attribué, 0 step, logs indisponibles). Ne pas interpréter l'incident comme une validation de code ni comme un déploiement. Vérifier GitHub Actions (runners, droits, compte/limites de facturation ou incident du service), puis relancer quand le job peut effectivement exécuter ses étapes. Aucune promotion `main` avant typecheck/test/build verts.
+
+
+## Contrôle d'intégration R2F en préproduction
+En plus de `GET /health` (vivacité Node), appeler `GET /health/integration`. Le service répond `503` avec `{ "service":"r2f", "integration":"unconfigured" }` si les 3 variables privées d'intégration TAKATAK sont absentes/invalides et `200` avec `integration:"configured"` si elles sont plausibles. Aucun secret n'est affiché. **Configuration ≠ connexion prouvée** : envoyer et retrouver une demande synthétique dans TAKATAK avant validation de la release.
+
+## État Actions et domaine au 2026-10-14
+- La PR #7 échoue avant toute exécution (dernier run contrôlé 38629010303 : aucune étape, pas de runner assigné). La limitation de quota / facturation ou restriction de runner est **à examiner**, pas encore établie; incident GitHub [R2F #8](https://github.com/takatakca/r2fca/issues/8).
+- `r2f.ca` ne pouvait pas être résolu depuis l'environnement de diagnostic : impossible de vérifier page, TLS ou en-têtes HTTP. Ne pas activer `R2F_COOLIFY_ENABLED`.
+- En staging, contrôler séparément `/health` (liveness), `/health/integration` (configuration seulement), puis une véritable soumission signée avec référence consultable côté TAKATAK maître.
+- Backend `takatak-v1#163` : branche divergente de main avec 42 commits de retard au dernier examen; sa fusion/déploiement sont **réservés au coordonnateur de release TAKATAK V1**, selon le `WORKLOG.md` du dépôt maître. Ne pas fusionner par écrasement.
+
+## Mise à jour 2026-10-15 — preuve CI non disponible pour PR #7
+[Workflow #38733994639](https://github.com/takatakca/r2fca/actions/runs/38733994639) sur `5da41369800f54e2061a80a41fad9c409b642a7e` : `failure` avant la première étape, `runner_id=0`. Aucun test/build de cette branche n'a été effectué par GitHub Actions. Le dernier `main` vérifié reste `5620704c9406a2bbecf66f9d67dd24dd52e3b3c6`. Ne pas activer Coolify ni déclarer de publication réussie avant reprise du runner, CI verte, paramètres serveur et vérification de release réelle. Incident #8 inchangé.
 
 ## Signaux de succès
 Le job CI a réussi **ET** le service cible déclare la version SHA exacte **ET** la page publique répond via TLS **ET** le test d'intégration réel a une référence master. Le simple déclenchement d'un webhook ne constitue pas une réussite.

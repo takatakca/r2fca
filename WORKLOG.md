@@ -3,6 +3,14 @@
 Newest first, one line per piece of work. Rule: `AGENTS.md` › Work log rule.
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 
+- 2026-10-24 | ChatGPT (GPT-6) | feat/r2f-secure-intake-and-ux → PR #7 | docs poussés; OneDrive non accessible | Création notes d'agents signées, dossier financement/prise de contrôle client, protocole OneDrive et actualisation des cinq docs | vérifier l'accès réel OneDrive puis lire notes préexistantes avant écriture; PR #7 encore sans CI exécutée, aucun déploiement vérifié
+
+- 2026-10-16 | ChatGPT | feat/r2f-secure-intake-and-ux → PR #7 | code pushed; validation CI bloquée | Attribution marketing strictement allowlistée, référent réduit à son origine, anciennes sessions nettoyées, reçu local sans promesse de jumelage, tests ajoutés | CI 38953920976 sans runner ni étapes, issue #8; valider typecheck/Vitest/build puis fusionner uniquement après succès; cible R2F et TAKATAK #163 à vérifier
+
+- 2026-10-15 | ChatGPT | feat/r2f-secure-intake-and-ux → PR #7 | PR #7 — code pushed, CI runner blocked | Sanitized remaining SSR error logs; accessible mobile menu with aria-expanded/Escape/focus and tests; reviewed real GitHub status | CI run 38733994639 failed before any step (runner_id=0); tracked in #8, investigate Actions eligibility before merge; production target and TAKATAK #163 still blocked
+
+- 2026-10-14 | ChatGPT | feat/r2f-secure-intake-and-ux → PR #7 | active: CI runner blocked | Prevent signed customer payload/HMAC redirects, reject unsafe origins and IDs, preserve identical retries, redact client diagnostics, remove unsupported UI claims, add security tests | PR CI through run 38629010303 still fails with 0 steps and runner_id=0; tracked in issue #8. Cannot verify code or merge; inspect account Actions/billing/runners and retry only after remediation; backend V1 release coordinator must handle PR #163
+
 - 2026-10-14 | ChatGPT | main → PR #6 | done | Added public sitemap.xml and robots discovery, excluded inactive login from indexing, verified CI tests/build | continue production dependency work only with verified R2F app and master intake; independent accessibility/SEO checks remain
 
 - 2026-10-14 | ChatGPT | main → PR #5 | done | Merged contextual city/service/problem navigation with one-use prefill and regression tests; PR CI green | check main CI; next: staging/accessibility and authorized TAKATAK tracking API; production integration remains blocked

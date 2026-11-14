@@ -3,6 +3,7 @@ import { ArrowRight, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Section, SectionTitle, CtaBlock } from "@/components/Blocks";
+import { rememberContextualRequestDraft, rememberRequestEntryAttribution } from "@/lib/takatak/r2f-input";
 
 export const Route = createFileRoute("/problemes/fuite-eau")({
   head: () => ({
@@ -26,10 +27,13 @@ function FuiteEau() {
         <p className="eyebrow mb-3">Problème courant</p>
         <h1 className="max-w-2xl text-4xl font-extrabold tracking-tight sm:text-5xl">Vous avez une fuite d'eau?</h1>
         <p className="mt-4 max-w-xl text-lg text-muted-foreground">
-          Agissez vite pour limiter les dégâts, puis décrivez votre situation — on vous oriente vers la bonne solution.
+          Agissez vite pour limiter les dégâts, puis décrivez votre situation — vous pourrez préciser le problème dans le formulaire.
         </p>
         <div className="mt-6">
-          <Link to="/demande" className="btn-cta">Décrire ma situation <ArrowRight className="h-4 w-4" /></Link>
+          <Link to="/demande" onClick={() => {
+            rememberRequestEntryAttribution();
+            rememberContextualRequestDraft({ need: "J'ai une urgence", service: "Plomberie", description: "Fuite d'eau active" });
+          }} className="btn-cta">Décrire ma situation <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </Section>
 
@@ -38,7 +42,7 @@ function FuiteEau() {
         <div className="grid gap-4 md:grid-cols-3">
           {[
             { t: "Fermez l'arrivée d'eau", d: "Localisez la valve principale (souvent au sous-sol) et fermez-la pour stopper la fuite." },
-            { t: "Protégez vos biens", d: "Éloignez meubles et appareils de l'eau. Épongez ce que vous pouvez." },
+            { t: "Protégez vos biens", d: "Éloignez-vous des équipements électriques mouillés. Déplacez les objets seulement si cela peut se faire sans danger." },
             { t: "Documentez", d: "Prenez des photos des dégâts — utiles pour votre assurance et pour décrire le problème." },
           ].map((s, i) => (
             <div key={s.t} className="rounded-xl border border-border bg-card p-6">
@@ -67,11 +71,14 @@ function FuiteEau() {
                 <li key={i} className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />{i}</li>
               ))}
             </ul>
-            <p className="mt-4 text-sm text-muted-foreground">Pas sûr? Décrivez simplement ce que vous voyez — on s'occupe de l'orientation.</p>
+            <p className="mt-4 text-sm text-muted-foreground">Pas sûr? Décrivez ce que vous voyez. La mise en relation automatique avec un professionnel n'est pas encore activée.</p>
           </div>
         </div>
         <div className="mt-8">
-          <Link to="/demande" className="btn-cta">Commencer ma demande <ArrowRight className="h-4 w-4" /></Link>
+          <Link to="/demande" onClick={() => {
+            rememberRequestEntryAttribution();
+            rememberContextualRequestDraft({ need: "J'ai une urgence", service: "Plomberie", description: "Fuite d'eau active" });
+          }} className="btn-cta">Commencer ma demande <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </Section>
 

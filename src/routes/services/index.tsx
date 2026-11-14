@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Section, SectionTitle, CtaBlock } from "@/components/Blocks";
 import { SERVICES } from "@/lib/data";
+import { rememberContextualRequestDraft, rememberRequestEntryAttribution } from "@/lib/takatak/r2f-input";
 
 export const Route = createFileRoute("/services/")({
   head: () => ({
@@ -42,6 +43,12 @@ function Services() {
             <Link
               key={s}
               to={s === "Plomberie" ? "/services/plomberie" : "/demande"}
+              onClick={() => {
+                if (s !== "Plomberie") {
+                  rememberRequestEntryAttribution();
+                  rememberContextualRequestDraft({ need: "Je cherche un service", service: s });
+                }
+              }}
               className="group flex items-center justify-between rounded-xl border border-border bg-card px-5 py-4 transition-colors hover:border-accent"
             >
               <span className="font-semibold">{s}</span>

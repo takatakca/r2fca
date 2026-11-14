@@ -80,7 +80,7 @@ function HeroForm() {
       </div>
       <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
         <CheckCircle2 className="h-3.5 w-3.5 text-accent" />
-        Gratuit et sans engagement — réponse adaptée à votre situation.
+        Décrivez votre besoin gratuitement, sans engagement.
       </p>
     </form>
   );
@@ -115,7 +115,7 @@ function Index() {
               className="w-full rounded-xl border border-border object-cover"
             />
             <div className="absolute bottom-4 left-4 rounded-lg bg-card/95 px-4 py-3 shadow-sm backdrop-blur">
-              <p className="text-sm font-bold">Ouvert 24 heures</p>
+              <p className="text-sm font-bold">Parlez-nous de votre besoin</p>
               <a href={PHONE_HREF} className="text-sm font-semibold text-accent">{PHONE}</a>
             </div>
           </div>
@@ -186,7 +186,7 @@ function Index() {
             {[
               { n: "01", t: "Décrivez votre besoin", d: "Quelques questions simples, une décision à la fois. Aucun jargon technique requis." },
               { n: "02", t: "Nous identifions la bonne solution", d: "Votre demande est analysée et orientée vers le service approprié à votre situation." },
-              { n: "03", t: "Vous êtes mis en relation", d: "Selon votre demande, votre secteur et votre délai, on vous connecte à la bonne ressource." },
+              { n: "03", t: "Mise en relation en préparation", d: "Une fois les intégrations validées, l'orientation vers les professionnels pourra être activée selon votre secteur." },
             ].map((s) => (
               <div key={s.n} className="rounded-xl border border-primary-foreground/15 p-6">
                 <span className="font-display text-4xl font-extrabold text-accent">{s.n}</span>

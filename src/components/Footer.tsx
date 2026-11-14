@@ -70,7 +70,6 @@ export function Footer() {
             <div className="space-y-1 text-sm text-primary-foreground/80">
               <p>{ADDRESS}</p>
               <a href={PHONE_HREF} className="block font-semibold hover:text-accent">{PHONE}</a>
-              <p>Ouvert 24 heures</p>
             </div>
           </div>
           {COLS.map((col) => (

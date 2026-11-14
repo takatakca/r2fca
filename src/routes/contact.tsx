@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Phone, MapPin, Clock } from "lucide-react";
+import { Phone, MapPin } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Section, Faq } from "@/components/Blocks";
@@ -9,9 +9,9 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact — R2F RAPIDE2FIX" },
-      { name: "description", content: "Contactez R2F RAPIDE2FIX : 55505 Rue Irwin, LaSalle QC — (514) 444-8578. Ouvert 24 heures." },
+      { name: "description", content: "Contactez R2F RAPIDE2FIX à LaSalle au (514) 444-8578 ou décrivez votre besoin en ligne." },
       { property: "og:title", content: "Contact — R2F RAPIDE2FIX" },
-      { property: "og:description", content: "Ouvert 24 heures — (514) 444-8578." },
+      { property: "og:description", content: "Coordonnées R2F et demande de service au Québec." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -38,10 +38,6 @@ function Contact() {
               <MapPin className="h-6 w-6 text-accent" />
               <div><p className="font-bold">{ADDRESS}</p><p className="text-sm text-muted-foreground">Notre adresse</p></div>
             </div>
-            <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-5">
-              <Clock className="h-6 w-6 text-accent" />
-              <div><p className="font-bold">Ouvert 24 heures</p><p className="text-sm text-muted-foreground">7 jours sur 7</p></div>
-            </div>
             <p className="text-sm text-muted-foreground">
               Pour une demande de service, le plus rapide reste le{" "}
               <Link to="/demande" className="font-semibold text-accent hover:underline">formulaire en ligne</Link>.
@@ -64,7 +60,7 @@ function Contact() {
           <Faq items={[
             { q: "Comment soumettre une demande de service?", a: "Utilisez le formulaire « Décrire mon besoin » : quelques étapes simples, une décision à la fois." },
             { q: "Quelles régions desservez-vous?", a: "Montréal, Laval, Longueuil, Brossard, Terrebonne, Repentigny, Québec, Gatineau, Sherbrooke, Trois-Rivières et plus." },
-            { q: "Êtes-vous ouverts la fin de semaine?", a: "Oui — R2F est ouvert 24 heures, 7 jours sur 7." },
+            { q: "Comment obtenir de l’aide?", a: "Vous pouvez décrire votre besoin dans le formulaire ou appeler le numéro indiqué. Les heures de réponse ne sont pas garanties." },
             { q: "Je suis un professionnel, comment rejoindre R2F?", a: "Visitez la page Professionnels pour découvrir comment recevoir des occasions de projets dans votre secteur." },
           ]} />
         </div>

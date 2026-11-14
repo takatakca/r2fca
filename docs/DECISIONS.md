@@ -1,5 +1,10 @@
 # R2F.CA — Journal des décisions
 
+## 2026-10-24 — Organisation des preuves et contrôle du dossier
+Le propriétaire demande de réutiliser les notes d'agent déjà conservées sur le OneDrive du compte `takatak.ca@gmail.com`, de signer les nouveaux textes d'agent et de préparer les dossiers pour financement et reprise du contrôle client. L'accès OneDrive n'est pas encore connecté: nous ne créons pas de nouvelle arborescence cloud avant d'avoir lu et respecté l'existant, et nous ne revendiquons aucun déploiement OneDrive. Un registre de contribution est ouvert sous `docs/AGENT_NOTES/`, un dossier de vérification préalable dans `docs/INVESTMENT_AND_CLIENT_HANDOVER.md` et un protocole de synchronisation bloquée dans `docs/ONEDRIVE_SYNC_PENDING.md`. Ces textes ne donnent aucun droit nouveau à l'investisseur ou au client sur l'identité centrale ou les données d'autres tenants. Les signatures d'agent sont descriptives et non légales. **Agent: ChatGPT (GPT-6) · 2026-10-24.**
+
+
+
 ## 2026-10-14 — GitHub est maître
 L'application R2F maintient son code et son historique dans `takatakca/r2fca`. La migration hors runtime/outil Lovable est fusionnée (PR #1). Ne pas introduire un fournisseur de génération comme dépendance de build.
 
@@ -26,6 +31,28 @@ Les catégories, exemples de problèmes et villes de la page d'accueil ainsi que
 
 ## 2026-10-14 — Référencement fidèle aux routes existantes
 `public/sitemap.xml` liste seulement les pages publiques actuellement implémentées, et `robots.txt` pointe vers ce sitemap. Les routes de confirmation et la connexion professionnelle inactive sont exclues du sitemap et marquées noindex. L'existence d'un sitemap ne prouve pas un DNS ni un déploiement réel.
+
+## 2026-10-14 — Sécurité des données entrantes et confidentialité des journaux
+Pour les données privées de demandes signées, `fetch` ne suit aucune redirection vers un domaine non prévu. Les origines de service sont HTTPS (localhost HTTP en développement seulement) sans identifiants, chemin, fragment ou query; l'identifiant d'intégration est restreint à des caractères sûrs. En cas d'erreur réseau, le message brut du transport n'est pas journalisé. Le client n'enregistre ni détails d'exception, ni pile, ni URL complète ou champs client. Les réessais réutilisent le payload initial (consentement horodaté inclus) jusqu'à modification du formulaire, conformément au contrat d'idempotence TAKATAK. PR #7 non fusionnée faute de CI exécutable : aucune prétention de mise en service.
+
+
+## 2026-10-14 — Vivacité et configuration sont des signaux différents
+`/health` vérifie seulement le fonctionnement du processus web. Le nouvel endpoint public `/health/integration` ne divulgue ni origines API ni identifiants ni secrets; il signale exclusivement si les variables server-side sont plausibles. Un `200 configured` n'affirme **pas** l'acceptation réelle des leads; seule une soumission synthétique de bout en bout le prouve.
+
+## 2026-10-14 — Isolation des tests et diagnostic PII réduit
+Les tests de soumission réinitialisent les globales Vitest après chaque cas (`vi.unstubAllGlobals()`), ce qui évite un faux résultat dû à un faux `fetch` précédent. Nouveau test UI du formulaire en 8 étapes vérifiant l'identité exacte de deux réessais. `describeError()` réduit désormais les diagnostics serveur au nom de la classe et à un statut HTTP sûr; ne jamais journaliser les messages/stack/cause pouvant contenir du contact utilisateur. Le numéro de téléphone rejette les lettres et caractères interdits avant arrivée au master.
+
+## 2026-10-14 — Respect du contrôle de release TAKATAK V1
+Le WORKLOG du dépôt `takatakca/takatak-v1` contient une règle de release control (2026-10-10) : le coordonnateur TAKATAK V1 désigné est seul habilité à fusionner sur `main` ou déclencher staging/production. Ne pas réconcilier par écrasement ni fusionner `takatak-v1#163` depuis une session R2F; préparer uniquement l'analyse et remettre la PR au coordonnateur.
+
+## 2026-10-14 — Ne pas annoncer des opérations non activées
+La navigation des catégories, des problèmes et des villes du catalogue doit préremplir `/demande` sans prétendre que les professionnels y sont déjà disponibles. Les mentions 24 heures/7 jours sont retirées tant qu'aucun horaire réel n'est approuvé. La page professionnelle précise que l'inscription, le jumelage TAKATAK/FLEXS et la distribution des occasions sont encore en préparation. Tests de régression ajoutés en PR #7, en attente de CI (issue #8).
+
+## 2026-10-15 — Diagnostics SSR minimisés et navigation accessible
+La gestion des erreurs SSR doit enregistrer exclusivement un type d'erreur sûr et un statut HTTP, sans corps de réponse ni chaînes arbitraires susceptibles de divulguer une demande client. Le menu mobile R2F doit exposer son état d'ouverture aux lecteurs d'écran, se fermer à Échap et replacer le focus sur son déclencheur. Modifications et tests ajoutés dans la PR #7; CI impossible faute de runner (issue #8), donc absence de validation de compilation et de tests.
+
+## 2026-10-16 — Minimiser l'attribution publicitaire et éviter un faux statut de dossier
+Le parcours conserve seulement les noms explicitement utiles de campagne (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `gclid`, `fbclid`, `ttclid`) et l'origine HTTP(S) du référent, jamais les paramètres `email`, `code`, `access_token` ou des chemins sensibles. Les valeurs déjà stockées localement sont nettoyées au prochain accès, les champs marketing plafonnés. Une référence en `sessionStorage` représente uniquement un reçu local après acceptation; la page de confirmation ne doit pas affirmer un suivi authentifié ni un jumelage actif. Code et tests en PR #7, pas encore validés CI (issue #8).
 
 ## Décisions restant à approuver
 - Espace/application/réseau cible **spécifiques à R2F** : **non confirmés** (infrastructure partagée Contabo/Coolify envisagée).

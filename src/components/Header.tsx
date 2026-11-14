@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, X, Phone } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PHONE, PHONE_HREF } from "@/lib/data";
 
 const NAV = [
@@ -25,6 +25,19 @@ export function Logo() {
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onEscape);
+    return () => document.removeEventListener("keydown", onEscape);
+  }, [open]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
@@ -44,7 +57,6 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <span className="text-xs font-semibold text-muted-foreground">FR / EN</span>
           <Link to="/connexion" className="text-sm font-medium text-foreground hover:text-accent">
             Connexion
           </Link>
@@ -67,7 +79,11 @@ export function Header() {
             Aide
           </Link>
           <button
-            onClick={() => setOpen(!open)}
+            ref={menuButton}
+            type="button"
+            onClick={() => setOpen((current) => !current)}
+            aria-expanded={open}
+            aria-controls="r2f-mobile-menu"
             aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
             className="flex h-10 w-10 items-center justify-center rounded-md border border-border"
           >
@@ -76,8 +92,12 @@ export function Header() {
         </div>
       </div>
 
-      {open && (
-        <nav className="border-t border-border bg-background lg:hidden" aria-label="Menu mobile">
+      <nav
+        id="r2f-mobile-menu"
+        hidden={!open}
+        className="border-t border-border bg-background lg:hidden"
+        aria-label="Menu mobile"
+      >
           <div className="container-site flex flex-col gap-1 py-4">
             {NAV.map((item) => (
               <Link
@@ -95,10 +115,8 @@ export function Header() {
             <Link to="/connexion" onClick={() => setOpen(false)} className="rounded-md px-3 py-3 text-base font-medium text-foreground hover:bg-secondary">
               Connexion
             </Link>
-            <div className="px-3 pt-2 text-xs font-semibold text-muted-foreground">FR / EN</div>
           </div>
-        </nav>
-      )}
+      </nav>
     </header>
   );
 }
