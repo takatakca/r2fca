@@ -28,17 +28,25 @@ describe("R2F mobile navigation accessibility", () => {
     const open = screen.getByRole("button", { name: "Ouvrir le menu" });
     expect(open).toHaveAttribute("aria-expanded", "false");
     expect(open).toHaveAttribute("aria-controls", "r2f-mobile-menu");
-    const menu = screen.getByRole("navigation", { name: "Menu mobile", hidden: true });
-    expect(menu).toHaveAttribute("hidden");
+    expect(screen.queryByRole("navigation", { name: "Menu mobile" })).not.toBeInTheDocument();
 
     fireEvent.click(open);
     const close = screen.getByRole("button", { name: "Fermer le menu" });
+    const menu = screen.getByRole("navigation", { name: "Menu mobile" });
+    expect(menu).toHaveAttribute("id", open.getAttribute("aria-controls"));
     expect(close).toHaveAttribute("aria-expanded", "true");
     expect(menu).not.toHaveAttribute("hidden");
+    expect(menu).toBeVisible();
 
-    fireEvent.keyDown(document, { key: "Escape" });
+    const firstLink = within(menu).getByRole("link", { name: "Services" });
+    firstLink.focus();
+    expect(firstLink).toHaveFocus();
+    fireEvent.keyDown(firstLink, { key: "Escape" });
     expect(screen.getByRole("button", { name: "Ouvrir le menu" })).toHaveFocus();
+    expect(open).toHaveAttribute("aria-expanded", "false");
     expect(menu).toHaveAttribute("hidden");
+    expect(menu).not.toBeVisible();
+    expect(screen.queryByRole("navigation", { name: "Menu mobile" })).not.toBeInTheDocument();
   });
 
   it("closes the menu when a mobile navigation link is selected", () => {
