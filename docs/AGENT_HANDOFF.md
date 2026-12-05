@@ -1,5 +1,15 @@
 # R2F.CA — AGENT HANDOFF / Relève (2026-10-24)
 
+## Relève courante — 2026-12-05 — Taktak R2F (Codex) @ Work
+
+- Base GitHub `cac918999a27da4ca2c048314aff25d7c9d57b3a` revalidée; PR #7 déjà fusionnée, aucune autre PR ouverte ni chantier R2F retrouvé sur le board foodhubca#105. Claim courant : commentaire `7433239941`.
+- Livraison [PR #9](https://github.com/takatakca/r2fca/pull/9), branche `fix/r2f-ci-accessibility-20261205`, SHA de code `3933ea05034b85b6f1ced62e1171a9188070a2dd`. Source : `src/components/Header.test.tsx` et `src/routes/index.tsx`; composant Header inchangé. Les deux échecs initiaux ont été reproduits, puis corrigés sans retirer les assertions d'accessibilité.
+- Validation Node 22.23.5 : typecheck, 42/42 tests, build Nitro et diff-check réussis; CI GitHub code `47488324793` verte. Le commit documentaire qui porte ce bloc ne change pas le code; vérifier son propre HEAD/CI dans PR #9 avant fusion.
+- Hébergement actuel : GET `https://r2f.ca/health` 200 et `/health/integration` 503 `unconfigured` le 05/12 à 06:20:25 UTC; accueil 200 avec ancienne mention 24 h. Aucune preuve de SHA servi, aucune demande créée, aucune publication effectuée par cette session.
+- Action suivante : coordination de la fusion, contrôle CI main, identification de la cible R2F et de son mode de publication; configuration et recette synthétique autorisée avec référence master avant déclarer la prise en charge active. Les anciennes réservations/prérequis d'octobre ci-dessous doivent être revalidés, pas réappliqués automatiquement.
+
+## Relève historique
+
 ## Relève de la session 2026-10-24
 - **Dernière tâche documentée accomplie:** création du registre d'agents signés, note du 2026-10-24, inventaire de financement/transmission et protocole OneDrive (sur branche PR #7 uniquement).
 - **Tâche en cours:** intégrer les notes **déjà présentes** sur OneDrive demandé (`takatak.ca@gmail.com`) **après connexion autorisée**; aucun fichier cloud lu ni modifié actuellement.

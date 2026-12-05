@@ -3,7 +3,7 @@ import { useState } from "react";
 import {
   Siren, Wrench, Zap, Sparkles, Hammer, Thermometer, Home as HomeIcon, Layers,
   DoorOpen, PaintRoller, LayoutGrid, Trees, Drill, LifeBuoy, Building2, Ellipsis,
-  ArrowRight, Clock, CalendarDays, CalendarRange, Repeat, MapPin, CheckCircle2,
+  ArrowRight, Phone, CalendarDays, CalendarRange, Repeat, MapPin, CheckCircle2,
 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -348,7 +348,7 @@ function Index() {
             </Link>
           </div>
           <p className="mt-6 flex items-center justify-center gap-2 text-sm text-primary-foreground/70">
-            <Clock className="h-4 w-4" /> Ouvert 24 heures — <a href={PHONE_HREF} className="font-semibold text-accent">{PHONE}</a>
+            <Phone className="h-4 w-4" /> Parlez-nous de votre besoin — <a href={PHONE_HREF} className="font-semibold text-accent">{PHONE}</a>
           </p>
         </div>
       </Section>

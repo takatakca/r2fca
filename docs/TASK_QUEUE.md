@@ -1,5 +1,13 @@
 # R2F.CA — File d'exécution
 
+## Reprise du 2026-12-05 — Taktak R2F (Codex) @ Work
+
+- **PR #9 / correction CI** : code `3933ea05034b85b6f1ced62e1171a9188070a2dd`, CI `47488324793` verte; typecheck, 42/42 tests et build réussis. Le menu existe; seule sa requête de test sur l'état masqué était incorrecte. Promesse 24 h résiduelle retirée de l'accueil. Attendre la CI du HEAD documentaire, puis fusion coordonnée.
+- **R2F-004 / R2F-005** : accueil et `/health` 200 au 05/12 06:20:25 UTC; `/health/integration` 503 `unconfigured`. Identifier la ressource de publication R2F et configurer les paramètres serveur autorisés avant recette synthétique avec référence retrouvable côté TAKATAK. Aucun lead envoyé dans cette reprise.
+- **R2F-016 historique** : les runners exécutent désormais les étapes. PR #7 est fusionnée dans la base `cac918999a27da4ca2c048314aff25d7c9d57b3a`; les mentions « PR #7 ouverte / runner bloqué » ci-dessous sont archivées. Relire les dépendances V1 actuelles avant de reprendre les autres lignes.
+
+## File historique à réconcilier avec les preuves courantes
+
 Ordre : P0 (bloquant) → P1 → P2. Ne pas marquer `done` sans preuve GitHub/CI et, pour la production, preuve serveur.
 
 | ID | Prio | État | Tâche et critère d'acceptation |
