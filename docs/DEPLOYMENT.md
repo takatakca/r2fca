@@ -1,5 +1,14 @@
 # Déploiement R2F.CA — Procédure et preuves
 
+## Contrôle courant — 2026-12-05 — Taktak R2F (Codex) @ Work
+
+- Base main : `cac918999a27da4ca2c048314aff25d7c9d57b3a`. PR #9 code `3933ea05034b85b6f1ced62e1171a9188070a2dd`, CI `47488324793` verte (typecheck, tests et build); dernière CD du main `43621588545` ignorée. Le HEAD final documentaire doit passer sa propre CI.
+- Publication codée : `.github/workflows/coolify-deploy.yml` attend une CI main réussie et `R2F_COOLIFY_ENABLED=true`, utilise l'environnement `r2f-production`, puis les secrets `R2F_COOLIFY_DEPLOY_WEBHOOK` et `R2F_COOLIFY_API_TOKEN`. Il refuse une CI portant sur un ancien main. Aucun auto-déploiement direct du contrôleur Coolify n'est établi par ce fichier.
+- GET publics à 06:20:25 UTC : accueil HTTPS 200, `/health` 200 (`status: ok`), `/health/integration` 503 (`integration: unconfigured`). La vitrine fonctionne mais l'intake n'est pas configuré. Le contrat actuel de `/health` n'expose pas de SHA; vérifier la révision via la ressource de déploiement/artefact avant d'annoncer la version servie.
+- Aucun déploiement déclenché ni lead envoyé pendant la correction. Après fusion coordonnée : confirmer la ressource R2F, observer CI/CD, appliquer les paramètres serveur autorisés, vérifier l'accueil corrigé et la santé, puis une recette synthétique avec référence acceptée côté TAKATAK et rollback identifié.
+
+## Archives de déploiement
+
 ## Notes d'agent et OneDrive — 2026-10-24
 - Une note ou un dossier stocké dans OneDrive ne constitue **pas** un déploiement de R2F.
 - Nouveaux documents PR #7: [note signée](./AGENT_NOTES/2026-10-24_CHATGPT_GPT6.md), [financement/passation](./INVESTMENT_AND_CLIENT_HANDOVER.md), [OneDrive non connecté](./ONEDRIVE_SYNC_PENDING.md).

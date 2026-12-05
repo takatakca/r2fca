@@ -1,4 +1,16 @@
 # R2F.CA — État réel du projet
+
+## Vérification actuelle — 2026-12-05 — Taktak R2F (Codex) @ Work
+
+Ce bloc prévaut sur les états historiques d'octobre ci-dessous. Base relue : `main` `cac918999a27da4ca2c048314aff25d7c9d57b3a`, contenant PR #7; aucune PR ouverte avant cette reprise. L'ancien blocage sans runner est dépassé : CI main `43621473003` a exécuté 42 tests, dont deux en échec.
+
+- [PR #9](https://github.com/takatakca/r2fca/pull/9), code `3933ea05034b85b6f1ced62e1171a9188070a2dd` : le menu accessible existant est conservé. Son test recherche le rôle/nom après ouverture et vérifie Échap depuis un lien avec retour du focus. La dernière promesse 24 h non étayée de l'accueil est remplacée par une invitation à décrire son besoin, avec les mêmes coordonnées.
+- Vérification : deux échecs reproduits avant correction; Node 22.23.5, typecheck, 42/42 tests et build Nitro réussis. [CI code 47488324793](https://github.com/takatakca/r2fca/actions/runs/47488324793) verte. Le HEAD documentaire suivant doit avoir sa propre CI verte avant fusion.
+- Production lue le 05/12 à 06:20:25 UTC : accueil HTTPS 200 avec l'ancienne mention 24 h; `/health` 200; `/health/integration` 503 `unconfigured`. Aucun SHA servi ni réception d'une demande attestés; aucun déploiement ou envoi de lead effectué pendant cette correction.
+- Suite : fusion coordonnée après CI exacte du HEAD; vérifier la cible et la configuration serveur R2F, publier puis prouver version servie et référence acceptée côté TAKATAK. Les dépendances V1 historiques doivent être relues dans leur état actuel, pas déclarées encore ouvertes sur la base des notes d'octobre.
+
+## Archives de suivi
+
 Dernière révision : 2026-10-24 | Source de vérité : `takatakca/r2fca` (`main`)
 
 ## Vérification du 16 octobre 2026 — confidentialité et preuve CI

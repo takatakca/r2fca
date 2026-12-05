@@ -3,7 +3,7 @@
 Newest first, one line per piece of work. Rule: `AGENTS.md` › Work log rule.
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 
-- 2026-12-05 | Taktak R2F (Codex) @ Work | fix/r2f-ci-accessibility-20261205 → PR à ouvrir | active | Reproduire les deux échecs CI du main cac918999a27da4ca2c048314aff25d7c9d57b3a; vérifier le menu déjà implémenté et retirer la promesse 24 h non étayée | tests/typecheck/build, cinq docs à jour et PR; coordination avant fusion et preuve runtime avant toute déclaration de déploiement
+- 2026-12-05 | Taktak R2F (Codex) @ Work | fix/r2f-ci-accessibility-20261205 → PR #9 | PR #9 — code 3933ea05034b85b6f1ced62e1171a9188070a2dd, CI 47488324793 verte | Deux échecs reproduits puis corrigés : requête du test sur menu masqué, promesse 24 h retirée; Node 22.23.5, typecheck, 42/42 tests et build réussis; cinq docs actualisés | vérifier CI du HEAD documentaire, coordonner fusion; production actuelle /health 200 mais /health/integration 503 unconfigured, aucun lead envoyé
 
 - 2026-10-24 | ChatGPT (GPT-6) | feat/r2f-secure-intake-and-ux → PR #7 | docs poussés; OneDrive non accessible | Création notes d'agents signées, dossier financement/prise de contrôle client, protocole OneDrive et actualisation des cinq docs | vérifier l'accès réel OneDrive puis lire notes préexistantes avant écriture; PR #7 encore sans CI exécutée, aucun déploiement vérifié
 

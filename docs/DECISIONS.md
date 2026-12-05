@@ -1,5 +1,11 @@
 # R2F.CA — Journal des décisions
 
+## 2026-12-05 — Correction bornée de la CI et de la promesse de disponibilité
+
+PR #9, code `3933ea05034b85b6f1ced62e1171a9188070a2dd`, CI `47488324793` verte : conserver le composant menu mobile déjà accessible. Un élément `hidden` n'a pas de nom accessible exploitable pour la requête initiale du test; vérifier son absence de l'arbre accessible fermé, puis son rôle/nom, `aria-controls`, visibilité, Échap et retour du focus depuis un lien après ouverture. Aucun test n'est supprimé.
+
+La mention résiduelle « Ouvert 24 heures » de l'accueil n'est étayée par aucun horaire dans le dépôt; la page contact précise déjà que les heures de réponse ne sont pas garanties. Remplacer cette promesse par « Parlez-nous de votre besoin » et conserver les coordonnées. Ne fixer aucun nouvel horaire ni prix. Les anciens constats PR #7 ouverte / runner absent sont historiques : main `cac918999a27da4ca2c048314aff25d7c9d57b3a` contient cette PR et ses tests s'exécutent. **Signature : Taktak R2F (Codex) @ Work.**
+
 ## 2026-10-24 — Organisation des preuves et contrôle du dossier
 Le propriétaire demande de réutiliser les notes d'agent déjà conservées sur le OneDrive du compte `takatak.ca@gmail.com`, de signer les nouveaux textes d'agent et de préparer les dossiers pour financement et reprise du contrôle client. L'accès OneDrive n'est pas encore connecté: nous ne créons pas de nouvelle arborescence cloud avant d'avoir lu et respecté l'existant, et nous ne revendiquons aucun déploiement OneDrive. Un registre de contribution est ouvert sous `docs/AGENT_NOTES/`, un dossier de vérification préalable dans `docs/INVESTMENT_AND_CLIENT_HANDOVER.md` et un protocole de synchronisation bloquée dans `docs/ONEDRIVE_SYNC_PENDING.md`. Ces textes ne donnent aucun droit nouveau à l'investisseur ou au client sur l'identité centrale ou les données d'autres tenants. Les signatures d'agent sont descriptives et non légales. **Agent: ChatGPT (GPT-6) · 2026-10-24.**
 
