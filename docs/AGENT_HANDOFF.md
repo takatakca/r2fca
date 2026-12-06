@@ -12,7 +12,7 @@
 
 ### Prochaine relève exacte
 - Dernière étape réussie : fusion PR #12 (SHA main `ee3b1664e8f5ffe78c110b70ef62a04e84a923e5`), avec CI exacte HEAD source verte; nouveau comparateur codé sur branche distincte.
-- Tâche en cours : intégrer comparateur de soumissions fourni par l'utilisateur, ouvrir PR, contrôler CI, fusionner si vert et autorisé; le LIVE restera non prouvé sans Coolify et SHA public.
+- Tâche en cours : comparateur en [PR #13](https://github.com/takatakca/r2fca/pull/13), contrôler CI du HEAD exact, fusionner si vert et autorisé; le LIVE restera non prouvé sans Coolify et SHA public.
 - Fichiers modifiés : `src/lib/quote-comparison.ts`, `src/lib/quote-comparison.test.ts`, `src/routes/comparer-soumissions.tsx`, `src/routes/index.tsx`, `src/routes/conseils.tsx`, `docs/COMPETITIVE_REVIEW_2026-12-06.md`, `WORKLOG.md` et les 5 docs d'état.
 - Preuve des vérifications : GitHub PR, main, Actions; Google Drive R2F existant; concurrent SoumissionRenovation.ca via pages publiques et résultats recherchés; homepage R2F via recherche web. Les deux GET santé directs échouent DNS dans le conteneur, donc **pas** de preuve de disponibilité de l'intégration aujourd'hui.
 - Dernier commit de code poussé avant les documents : `b7b44e845c316623854dd6d34a506e424f56c2c5`; consulter le HEAD GitHub final de la branche pour le SHA total.
