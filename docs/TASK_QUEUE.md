@@ -10,7 +10,7 @@
 | R2F-006/007/008/010 | **À réaliser via TAKATAK et autorisations** | Dossier privé/auth/exports, pièces jointes et dispatch partenaires via contrats d'API validés; ne pas simuler |
 | R2F-021 | **Dossier investisseur préliminaire** | Preuves juridiques, financières et opérationnelles validées par détenteur compétent |
 
-CI code source PR #13 [47668625078](https://github.com/takatakca/r2fca/actions/runs/47668625078) verte. CI `main` post-fusion [47668766037](https://github.com/takatakca/r2fca/actions/runs/47668766037) à consulter. Pas de publication LIVE prouvée. **Aucun achat, aucun envoi externe sans oui de Matt par item; LIVE seulement.**
+CI code source PR #13 [47668625078](https://github.com/takatakca/r2fca/actions/runs/47668625078) verte. CI `main` post-fusion [47668766037](https://github.com/takatakca/r2fca/actions/runs/47668766037) **réussie**; CD Coolify [47668866315](https://github.com/takatakca/r2fca/actions/runs/47668866315) **ignoré**. Pas de publication LIVE prouvée. **Aucun achat, aucun envoi externe sans oui de Matt par item; LIVE seulement.**
 
 
 ## Finalisation en cours — 2026-12-06, ChatGPT (GPT-6)
