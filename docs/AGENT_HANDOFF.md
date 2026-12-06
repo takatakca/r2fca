@@ -1,5 +1,13 @@
 # R2F.CA — AGENT HANDOFF / Relève — état actualisé 2026-12-06
 
+## Incident CI et remédiation — 2026-12-06, ChatGPT (GPT-6)
+- Première CI sur PR #13 [47668372032](https://github.com/takatakca/r2fca/actions/runs/47668372032) : TypeScript a échoué sur la nouvelle route `/comparer-soumissions`, absente du `src/routeTree.gen.ts` historisé. Tests et build n'ont pas démarré à cette exécution.
+- **Cause précise** : TanStack Router génère automatiquement le typage des routes lors de la phase Vite build/dev; la CI du dépôt exécutait TypeScript **avant** le build. Pour respecter `src/routes/README.md`, pas d'édition manuelle du fichier généré.
+- **Correction poussée** : `.github/workflows/ci.yml` ordonne désormais Build/génération → Typecheck → Test; `package.json` (`qa`), `README.md` et `src/routes/README.md` suivent la même procédure. Le nouveau passage doit confirmer les trois étapes réelles sur le SHA final.
+- Le nouveau comparateur demeure **non déployé LIVE**. Aucune publication, dépense ni POST réalisé.
+- Signature : ChatGPT (GPT-6), 2026-12-06.
+
+
 ## Finalisation LIVE et comparaison concurrentielle — 6 décembre 2026 (agent ChatGPT GPT-6)
 - **Source actuelle** : `main` `ee3b1664e8f5ffe78c110b70ef62a04e84a923e5` après fusion de [PR #12](https://github.com/takatakca/r2fca/pull/12), préalablement validée sur son exact HEAD `8d82319a102968b006013839f14609eb643c489b` (CI [47614217339](https://github.com/takatakca/r2fca/actions/runs/47614217339) réussie). Cette fusion de code ne certifie **pas** un déploiement LIVE Coolify.
 - **Concurrent unique** : [SoumissionRenovation.ca](https://soumissionrenovation.ca/fr/comment-ca-fonctionne) présente la comparaison de trois devis, des contrôles d'entrepreneurs annoncés et une garantie conditionnelle. Analyse et sources : [COMPETITIVE_REVIEW_2026-12-06.md](./COMPETITIVE_REVIEW_2026-12-06.md).
