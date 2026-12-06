@@ -1,5 +1,9 @@
 # R2F.CA — Journal des décisions
 
+## Recette du 5 décembre 2026 au soir — Codex pour Taktak
+
+Quand la configuration serveur de réception manque, la route `/demande` présente le téléphone officiel avant toute saisie du formulaire sur cette page. La fonction serveur renvoie un booléen. Lorsque le formulaire est offert, l’acceptation reste décidée par le service TAKATAK à l’envoi. Le contrôle de révision de `/health` accepte uniquement un SHA de build complet et conserve la réponse historique quand le SHA manque. Le contrôle de vie demeure indépendant de la disponibilité de la réception.
+
 ## 2026-12-05 — Correction bornée de la CI et de la promesse de disponibilité
 
 PR #9, code `3933ea05034b85b6f1ced62e1171a9188070a2dd`, CI `47488324793` verte : conserver le composant menu mobile déjà accessible. Un élément `hidden` n'a pas de nom accessible exploitable pour la requête initiale du test; vérifier son absence de l'arbre accessible fermé, puis son rôle/nom, `aria-controls`, visibilité, Échap et retour du focus depuis un lien après ouverture. Aucun test n'est supprimé.

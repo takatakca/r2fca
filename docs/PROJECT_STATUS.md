@@ -1,5 +1,9 @@
 # R2F.CA — État réel du projet
 
+## Recette du 5 décembre 2026 au soir — Codex pour Taktak
+
+La PR #9 est fusionnée. Sa version de `main` (`2537dd6a930cd42a0667018ebb467166d9fe5067`) a passé la [CI](https://github.com/takatakca/r2fca/actions/runs/47488735227). Le [workflow de déploiement](https://github.com/takatakca/r2fca/actions/runs/47488835733) a été ignoré. Le 5 décembre au soir, depuis un navigateur public, une demande synthétique a atteint l’étape 8. Après un seul envoi, le site a affiché que la demande n’avait pas été transmise. Aucune référence affichée. La [PR #10](https://github.com/takatakca/r2fca/pull/10) propose le téléphone avant la saisie si la configuration est absente et expose la révision de build lorsqu’elle est disponible.
+
 ## Vérification actuelle — 2026-12-05 — Taktak R2F (Codex) @ Work
 
 Ce bloc prévaut sur les états historiques d'octobre ci-dessous. Base relue : `main` `cac918999a27da4ca2c048314aff25d7c9d57b3a`, contenant PR #7; aucune PR ouverte avant cette reprise. L'ancien blocage sans runner est dépassé : CI main `43621473003` a exécuté 42 tests, dont deux en échec.

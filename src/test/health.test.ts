@@ -5,6 +5,7 @@ import server from "../server";
 
 describe("deployment health endpoint", () => {
   it("returns a liveness response without server secrets", async () => {
+    vi.stubEnv("R2F_BUILD_REVISION", "not-a-commit");
     const response = await server.fetch(
       new Request("http://localhost:3000/health"),
       {},
@@ -18,6 +19,13 @@ describe("deployment health endpoint", () => {
       service: "r2f",
     });
   });
+  it("exposes a full build commit for release verification", async () => {
+    const revision = "2537dd6a930cd42a0667018ebb467166d9fe5067";
+    vi.stubEnv("R2F_BUILD_REVISION", revision);
+    const response = await server.fetch(new Request("http://localhost/health"), {}, {});
+    expect(await response.json()).toEqual({ status: "ok", service: "r2f", revision });
+  });
+
   it("reports no TAKATAK configuration without exposing secrets", async () => {
     vi.stubEnv("TAKATAK_R2F_API_ORIGIN", "");
     vi.stubEnv("TAKATAK_R2F_INTEGRATION_ID", "");

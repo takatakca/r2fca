@@ -1,5 +1,9 @@
 # R2F.CA — File d'exécution
 
+## Recette du 5 décembre 2026 au soir — Codex pour Taktak
+
+R2F-004 et R2F-005 restent ouverts. Identifier l’application reliée à `r2f.ca` dans une session Coolify authentifiée, vérifier son dépôt, son domaine, son mécanisme de publication et la version précédente disponible. Après publication, rapprocher le champ `revision` de `GET /health` du commit de `main`, vérifier `GET /health/integration`, puis obtenir une référence réelle avec un contact synthétique et la retrouver côté TAKATAK. Le contrat de réception figure dans la branche principale de TAKATAK V1 malgré la clôture sans fusion de sa PR #163. Les droits sur le bon client TAKATAK et les paramètres serveurs sont à vérifier.
+
 ## Reprise du 2026-12-05 — Taktak R2F (Codex) @ Work
 
 - **PR #9 / correction CI** : code `3933ea05034b85b6f1ced62e1171a9188070a2dd`, CI `47488324793` verte; typecheck, 42/42 tests et build réussis. Le menu existe; seule sa requête de test sur l'état masqué était incorrecte. Promesse 24 h résiduelle retirée de l'accueil. Attendre la CI du HEAD documentaire, puis fusion coordonnée.
