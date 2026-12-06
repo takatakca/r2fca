@@ -305,7 +305,22 @@ function Index() {
 
       {/* GUIDES + ADVICE */}
       <Section className="bg-secondary/40">
-        <SectionTitle eyebrow="Planification" title="Planifiez votre projet" sub="Des guides de prix et de planification arrivent bientôt." />
+        <SectionTitle eyebrow="Planification" title="Planifiez votre projet" sub="Comparez vos offres vous-même : les guides de prix détaillés sont encore en préparation." />
+        <Link
+          to="/comparer-soumissions"
+          className="mb-6 flex flex-col gap-4 rounded-xl border-2 border-accent bg-card p-6 transition-colors hover:bg-secondary/60 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div>
+            <p className="eyebrow mb-2">Comparateur gratuit — disponible</p>
+            <h3 className="text-xl font-extrabold">Comparez jusqu'à trois soumissions de travaux</h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Vos prix, délais et vérifications, réunis en une seule page. Sans compte et sans envoi.
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-2 text-sm font-bold text-accent">
+            Comparer mes offres <ArrowRight className="h-4 w-4" />
+          </span>
+        </Link>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {["Prix d'un plombier", "Prix d'un électricien", "Prix d'une rénovation de cuisine", "Prix d'une salle de bain", "Prix d'une toiture", "Prix d'un grand ménage"].map((g) => (
             <div key={g} className="rounded-xl border border-border bg-card p-5">
