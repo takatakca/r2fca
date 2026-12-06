@@ -3,6 +3,9 @@
 Newest first, one line per piece of work. Rule: `AGENTS.md` › Work log rule.
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 
+- 2026-12-06 | ChatGPT (GPT-6) pour Taktak | main b0f730ada17 → docs/r2f-live-postmerge-handoff-20261206 | PR #13 fusionnée, CI main 47668766037 verte, CD 47668866315 skipped, pas LIVE prouvé | Comparateur de 3 devis de client + contrôles RBQ déclaratifs + impression locale, source d'un concurrent direct et correctif routeTree/build-first, relève signée GitHub + Drive | étape externe propriétaire : Coolify R2F/rollback/config, SHA public, lead réception tenant avec oui Matt par item, sans achat ni staging
+
+
 - 2026-12-06 | ChatGPT (GPT-6) pour Taktak | feat/r2f-quote-comparison-live-20261206 → PR #13 | correction CI typegen poussée, en validation | Reproduction via logs Actions 47668372032 de routeTree.gen.ts absent pour nouvelle route; pipeline et QA build-first, sans éditer generated file | vérifier CI exacte après derniers commits; aucun déploiement LIVE ni soumission client; propriétaire requis pour Coolify/POST
 
 

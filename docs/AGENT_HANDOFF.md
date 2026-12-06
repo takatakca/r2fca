@@ -1,4 +1,24 @@
-# R2F.CA — AGENT HANDOFF / Relève — état actualisé 2026-12-06
+# R2F.CA — AGENT HANDOFF / Relève après PR #13 (2026-12-06)
+
+## État consolidé après fusion — 2026-12-06 (signature ChatGPT GPT-6)
+- [PR #12](https://github.com/takatakca/r2fca/pull/12) fusionnée en `ee3b1664e8f5ffe78c110b70ef62a04e84a923e5` : vérification LIVE GET-only et notes.
+- [PR #13](https://github.com/takatakca/r2fca/pull/13) fusionnée en **`b0f730ada17228db613807b2b216eb1467c1f75a`** : comparateur de **trois soumissions apportées par l'utilisateur**, prix CAD/différences, points d'analyse et impression locale; liens depuis `/` et `/conseils`. CI exacte de la PR [47668625078](https://github.com/takatakca/r2fca/actions/runs/47668625078) réussie après correction du codegen TanStack. CI main post-merge [47668766037](https://github.com/takatakca/r2fca/actions/runs/47668766037) **réussie**; CD Coolify [47668866315](https://github.com/takatakca/r2fca/actions/runs/47668866315) **ignoré**, donc LIVE non prouvé.
+- **Ne pas confondre fusion et LIVE.** Les derniers déploiements GitHub Coolify sont `skipped`; l'URL publique `/comparer-soumissions`, la révision SHA servie et la config R2F→TAKATAK ne sont **pas** prouvées LIVE. Ancien état `/health/integration` 503 unconfigured et aucune référence de lead. Sondes directes du conteneur limitées par DNS local; pas de conclusion de panne globale.
+- **Un concurrent étudié** : SoumissionRenovation.ca. Son réseau de trois entrepreneurs et ses contrôles/garanties annoncés ne sont **pas** présents chez R2F; notre outil compare les devis que le client possède et ne fabrique aucun devis ni validation. Preuves : [COMPETITIVE_REVIEW_2026-12-06.md](./COMPETITIVE_REVIEW_2026-12-06.md).
+- **Drive** : [note privée signée](https://docs.google.com/document/d/10plOUVn8u_s8w4oBbt2tDrwWicCN-yDn2Qd7ULrE_CM/edit) dans `00 — Opérations TAKATAK`; compte connecté `takatak.ca@gmail.com`, aucun partage externe effectué. L'erreur de classification `r2fca`/Rapide 2 Nette dans l'ancien registre maître est signalée sans écrasement.
+- **Blocage de finalisation 100 %** : [issue #11](https://github.com/takatakca/r2fca/issues/11) : propriétaire habilité doit identifier et authentifier la ressource Coolify R2F, confirmer rollback/secret/config API, publier LIVE et montrer SHA servie; tout envoi de demande même synthétique attend l'accord explicite de Matt par item et une preuve de référence retrouvée dans le bon tenant.
+- **Aucun achat, aucun projet pilote/staging, aucun paiement, message externe ou POST.** CI de sécurité interne ne vaut ni déploiement ni pilote. **Signature : ChatGPT (GPT-6) — 2026-12-06.**
+
+### Relève exacte
+- Dernière tâche terminée : comparateur privé de trois devis intégré au code principal GitHub par PR #13, SHA de fusion `b0f730ada17228db613807b2b216eb1467c1f75a`. CI de code `47668625078` verte; CI main en vérification.
+- Fichiers concernés : `src/lib/quote-comparison.ts`, `src/lib/quote-comparison.test.ts`, `src/routes/comparer-soumissions.tsx`, `src/routes/index.tsx`, `src/routes/conseils.tsx`, `.github/workflows/ci.yml`, `README.md`, `package.json`, `src/routes/README.md`, `docs/COMPETITIVE_REVIEW_2026-12-06.md`, cinq docs et `WORKLOG.md`.
+- Incident corrigé : routeTree.gen.ts historiquement périmé; Vite build **avant** TypeScript lors des contrôles, sans édition manuelle du fichier généré.
+- En cours : certification du site LIVE et intégration TAKATAK, **bloquée** sur la ressource Coolify, secrets serveur, preuve SHA et accord spécifique avant POST.
+- Dernier SHA **code** fusionné avant ce commit documentaire : `b0f730ada17228db613807b2b216eb1467c1f75a`; lire le HEAD GitHub après ce PR documentaire pour la version complète. Aucune signature ne peut prévoir son propre SHA final.
+- Vérifications : PR12/PR13, CI code, source concurrent public et note Drive, test de résolution GET conteneur (échec DNS). **Aucun déploiement ni test de lead réel effectué**.
+- Prochaine action exacte : vérifier CI et CD main, identifier vraie app Coolify de R2F, version précédente et secret en coffre; activer publication LIVE autorisée, confirmer `GET /health.revision` = SHA et réception dans le bon tenant après accord item de Matt. Pas de staging/pilote, pas d'achat.
+- Signature : ChatGPT (GPT-6), 2026-12-06.
+
 
 ## Incident CI et remédiation — 2026-12-06, ChatGPT (GPT-6)
 - Première CI sur PR #13 [47668372032](https://github.com/takatakca/r2fca/actions/runs/47668372032) : TypeScript a échoué sur la nouvelle route `/comparer-soumissions`, absente du `src/routeTree.gen.ts` historisé. Tests et build n'ont pas démarré à cette exécution.

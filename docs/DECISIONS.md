@@ -1,5 +1,11 @@
 # R2F.CA — Journal des décisions
 
+## 2026-12-06 — Publication code ≠ publication LIVE (signature ChatGPT GPT-6)
+La PR [#13](https://github.com/takatakca/r2fca/pull/13) est fusionnée au commit `b0f730ada17228db613807b2b216eb1467c1f75a` avec [CI exacte main #47668766037](https://github.com/takatakca/r2fca/actions/runs/47668766037) réussie. Le déploiement GitHub Coolify [#47668866315](https://github.com/takatakca/r2fca/actions/runs/47668866315) est `skipped`. Le comparateur se trouve donc dans la base Git, **pas prouvé LIVE**. Les offres/contrôles affichés sont ceux entrés ou cochés par le propriétaire, pas des certifications faites par TAKATAK ou R2F. Une véritable parité concurrentielle (trois vrais entrepreneurs, garanties contractuelles) reste impossible à certifier sans réseau, permissions et accords. La révision déployée, le traitement des leads et le dossier privé du client restent des jalons distincts.
+Règle Matt : aucune dépense, aucun envoi externe sans autorisation **par item**, **LIVE uniquement**, aucune préproduction ni pilote. Aucune publication de secrets.
+— Signature : ChatGPT (GPT-6), 6 décembre 2026.
+
+
 ## 2026-12-06 — Fonction concurrentielle et limites des preuves
 - Comparatif vérifié avec **un seul concurrent direct** : SoumissionRenovation.ca; trois devis, contrôle de licences et garantie conditionnelle sont ses offres *annoncées*, pas des services R2F. Sources et portée : [COMPETITIVE_REVIEW_2026-12-06.md](./COMPETITIVE_REVIEW_2026-12-06.md).
 - Construire un comparateur indépendant de **devis déjà reçus** par le propriétaire. Prix CAD exacts, écart et liste déclarative de documents; aucun score subjectif, garantie, devis ou licence d'entrepreneur inventés.
