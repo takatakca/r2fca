@@ -1,5 +1,20 @@
 # Déploiement R2F.CA — Procédure et preuves
 
+## Vérification LIVE en lecture seule — 2026-12-06 (ChatGPT GPT-6)
+Commandes prévues **sans formulaire, sans POST, sans dépense, sans staging** :
+
+```sh
+npm run verify:live:readonly -- 1224338367ed493e5dccc72c7c3eab6ed8b9df91
+```
+
+- La commande utilise **seulement** `GET https://r2f.ca/health` et `GET https://r2f.ca/health/integration`, avec `redirect: error`, aucune valeur secrète requise ni sortie de corps d'erreur externe. Elle échoue si le statut, la configuration ou la révision LIVE divergent.
+- Le SHA attendu doit être celui de `main` **au moment de l'exécution**, jamais une valeur d'exemple conservée à l'aveugle.
+- `read_only_checks_passed=true` signifie uniquement : application en réponse, paramètres présents et SHA égal; `lead_receipt_proven=false` reste toujours vrai, jusqu'à un POST autorisé individuellement et vérifié côté bon tenant TAKATAK.
+- État vérifié : CI main [47590249998](https://github.com/takatakca/r2fca/actions/runs/47590249998) réussie; Coolify CD [47590342649](https://github.com/takatakca/r2fca/actions/runs/47590342649) `skipped`, donc publication de cette version **non prouvée**. Mesure LIVE du 5 décembre : `/health/integration` 503 `unconfigured`; impossible de revalider ces endpoints le 6 décembre par l'environnement courant (DNS non disponible).
+- **Règles utilisateur** : aucun achat; aucun envoi externe/POST ou contact tiers sans oui de Matt pour cet item; publication LIVE seulement, jamais staging. Le droit de pousser du code n'implique pas une autorisation de transmettre des données ou déclencher un fournisseur tiers.
+- Prochaine action : administrateur habilité confirme la vraie ressource Coolify et sa version rollback; inspecte les trois secrets R2F côté runtime sans afficher leurs valeurs; vérifie l'activation de l'automatisation; autorisation distincte avant déclenchement du déploiement LIVE et avant tout test POST.
+
+
 ## Recette du 5 décembre 2026 au soir — Codex pour Taktak
 
 Mesures publiques du 5 décembre au soir (Montréal) : accueil et `/demande` en HTTPS 200, `/health` en 200 avec `{"status":"ok","service":"r2f"}`, `/health/integration` en 503 avec `{"service":"r2f","integration":"unconfigured"}`. Une requête synthétique depuis l’étape 8 est restée sur `/demande` avec l’alerte de non-transmission. Le [dernier déploiement GitHub de la base](https://github.com/takatakca/r2fca/actions/runs/47488835733) a été ignoré. Depuis la PR #10, activer l’inclusion du commit source dans le build Coolify de l’application R2F (`SOURCE_COMMIT`, SHA Git complet) pour vérifier ensuite `revision` dans `/health`. Vérifier le commit attendu et le déploiement terminé dans Coolify. Configurer les trois paramètres privés documentés dans `COOLIFY_READINESS.md` avec les valeurs prévues par le service récepteur. Une réponse `configured` confirme uniquement la présence d’une configuration acceptable.

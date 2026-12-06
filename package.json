@@ -14,7 +14,8 @@
     "test:watch": "vitest",
     "start": "node .output/server/index.mjs",
     "typecheck": "tsc --noEmit",
-    "qa": "npm run typecheck && npm run test && npm run build"
+    "qa": "npm run typecheck && npm run test && npm run build",
+    "verify:live:readonly": "node scripts/verify-r2f-live.mjs"
   },
   "overrides": {
     "rolldown": "1.2.1"

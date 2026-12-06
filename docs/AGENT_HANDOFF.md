@@ -1,4 +1,33 @@
-# R2F.CA — AGENT HANDOFF / Relève (2026-10-24)
+# R2F.CA — AGENT HANDOFF / Relève (état révisé le 2026-12-06)
+
+## Vérification de la PR #12 (2026-12-06) — ChatGPT (GPT-6)
+- PR [#12](https://github.com/takatakca/r2fca/pull/12), code de vérification LIVE GET-only, tests et docs poussés. Run [47614106147](https://github.com/takatakca/r2fca/actions/runs/47614106147) **SUCCESS** sur SHA `4bbe2f6bdbf19849cab96796bbb36b11da026262` : install, TypeScript, tests Vitest et build exécutés et réussis.
+- Une ou plusieurs mises à jour **documentaires seules** suivent ce SHA de code vérifié. Consulter le HEAD final de la PR et son propre run CI avant fusion, jamais se baser uniquement sur un run antérieur.
+- Vérification de la note privée Google Drive [du 6 décembre](https://docs.google.com/document/d/10plOUVn8u_s8w4oBbt2tDrwWicCN-yDn2Qd7ULrE_CM/edit), révision contenant le lien PR #12; aucun partage externe.
+- Déploiement LIVE **non exécuté**. L'hébergement R2F Coolify authentifié n'est pas accessible dans cette session; `/health` et `/health/integration` actuels non mesurés depuis l'environnement. Dernière mesure historique `unconfigured` le 5 décembre; aucune nouvelle soumission de lead.
+- Prochaine action exacte : vérifier CI du HEAD final de PR #12, fusionner seulement avec garde-fous et autorisation de publication appropriée; identifier l'app LIVE/rollback, vérifier SHA effectivement servi. **Pas de déploiement staging, achat ni POST/contact client sans oui explicite de Matt par item.**
+- Signature : **ChatGPT (GPT-6) — 2026-12-06**.
+
+## Reprise 2026-12-06 — LIVE seul, rapprochement Drive, vérification sans émission
+- Agent **ChatGPT (GPT-6)**. Compte Google Drive réellement connecté : `takatak.ca@gmail.com`; note interne dans le dossier privé existant **00 — Opérations TAKATAK** : [Relevé R2F LIVE du 6 décembre](https://docs.google.com/document/d/10plOUVn8u_s8w4oBbt2tDrwWicCN-yDn2Qd7ULrE_CM/edit), contenu relu et non partagé. **Google Drive ≠ OneDrive**; aucun accès OneDrive revendiqué.
+- Le vieux fichier Drive maître classe `takatakca/r2fca` comme « Rapide 2 Nette ». **Correction de classification à vérifier** : `r2fca` correspond à **R2F RAPIDE2FIX**, produit de services immobiliers, et `r2neet` à Rapide 2 Nette; ne jamais fusionner leurs tenants/dossiers automatiquement. Archive maître non écrasée.
+- `main` vérifié à `1224338367ed493e5dccc72c7c3eab6ed8b9df91`. PR #7, #9, #10 fusionnées; CI main [47590249998](https://github.com/takatakca/r2fca/actions/runs/47590249998) réussie; déploiement [47590342649](https://github.com/takatakca/r2fca/actions/runs/47590342649) `skipped`. [Issue #11](https://github.com/takatakca/r2fca/issues/11) ouverte. PR TAKATAK V1 #163 fermée sans fusion, mais route master `src/app/api/v1/integrations/r2f/leads/route.ts` présente dans `main`.
+- Le site d'accueil `https://r2f.ca/` est lisible dans l'outil de recherche web le 2026-12-06. GET `/health` et `/health/integration` non mesurables dans le conteneur (DNS indisponible) et non accessibles dans le lecteur web. La mesure historique du 5 décembre reste **/health 200, /health/integration 503 unconfigured**, sans SHA public ni lead accepté.
+- **Nouvelle tâche code** sur branche `docs/r2f-live-readonly-audit-20261206` : `scripts/verify-r2f-live.mjs`, `scripts/verify-r2f-live.test.mjs`, `package.json`, `vitest.config.ts`. Audit à URL fixe `https://r2f.ca`, deux GET seulement, comparaison SHA attendu; refuse de présenter l'état `configured` comme preuve de réception d'un lead. Tests écrits, à vérifier via CI de PR.
+- **Règles Matt** : aucun achat ni ressource payante; aucun envoi externe (notamment POST/soumission synthétique, message à prospect/tiers) sans **oui explicite de Matt pour chaque item**; déploiement **LIVE seulement** (pas de staging). Aucune opération externe, aucun achat, aucun POST, aucune publication LIVE déclenchée ici. Commits et notes restent dans les outils de travail autorisés.
+- **Bloquants LIVE :** retrouver la ressource R2F Coolify authentifiée, version servie, ancienne image/rollback, activation/autorisation de release et secrets serveur côté système habilité; après accord par item seulement, recette réelle client/tenant. Ne pas extrapoler depuis la CI.
+- **Signature de contribution : ChatGPT (GPT-6) — 2026-12-06.**
+
+### État d'exécution de cette session
+- Dernière tâche codée : sonde LIVE en lecture seule et tests de sécurité anti-POST (sur branche). Tâche en cours : exact-head CI et documentation/PR.
+- Fichiers touchés : `scripts/verify-r2f-live.mjs`, `scripts/verify-r2f-live.test.mjs`, `package.json`, `vitest.config.ts`, `WORKLOG.md`, et les cinq documents `docs/`.
+- Dernier commit code connu avant finalisation documentaire : `93268fde2349e3b0d390f6ee906b778217700b3d`. Lire le SHA final via la PR, les notes ne peuvent s'auto-référencer.
+- Vérifications : GitHub PR/runs/source master, profil Google Drive, lecture des registres existants, création et relecture de la note Drive, accueil public web; aucun test complet de la nouvelle branche encore prouvé. Tentative `curl` GET live échoue DNS dans conteneur, ne prouve aucune panne globale.
+- Déploiement réel : aucun effectué. LIVE inconnu tant que SHA et liaison TAKATAK ne sont pas observés.
+- Accès requis sans divulgation : ressource Coolify R2F et droit lecture publication, configuration R2F et master dans les coffres applicatifs, oui de Matt par item pour tout envoi externe.
+- PR [#12](https://github.com/takatakca/r2fca/pull/12) créée. Prochaine action exacte : vérifier la CI du HEAD final de la PR; en cas de succès, réconcilier la publication permise avec main et les règles LIVE. Identifier la ressource Coolify R2F authentifiée, puis effectuer la sonde GET-only avec le SHA main. Ne soumettre aucun lead ni message à des tiers sans nouveau oui de Matt par item.
+
+
 
 ## Recette du 5 décembre 2026 au soir — Codex pour Taktak
 
