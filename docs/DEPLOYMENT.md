@@ -1,5 +1,15 @@
 # Déploiement R2F.CA — Procédure et preuves
 
+## Certificat de release GitHub — 2026-12-06, agent ChatGPT (GPT-6)
+- Code fusionné : `main` SHA `b0f730ada17228db613807b2b216eb1467c1f75a` depuis [PR #13](https://github.com/takatakca/r2fca/pull/13). [CI main #47668766037](https://github.com/takatakca/r2fca/actions/runs/47668766037) **success** pour build/génération routeTree, TypeScript et tests.
+- [Coolify CD #47668866315](https://github.com/takatakca/r2fca/actions/runs/47668866315) **skipped**. Aucune preuve de livraison de ce commit sur `https://r2f.ca`, y compris `/comparer-soumissions`; `/health.revision` non mesuré en direct depuis cette session.
+- **Bloqueur** : l'application Coolify R2F réelle doit être identifiée et ouverte par un administrateur habilité; relever dépôt/branche/SHA et image rollback, brancher la configuration privée des deux côtés TAKATAK/R2F; vérifier TLS, révision et endpoint `/health/integration`.
+- Vérifications directes du conteneur sur `/health` et `/health/integration` : `curl` échoue DNS local; ne pas présenter comme panne publique. La dernière recette documentée le 5 décembre constatait `unconfigured` et aucune référence acceptée.
+- La recette de réception d'une demande, même synthétique, est un **POST sortant** et exige le oui de Matt pour **cet item** et les droits tenant appropriés. Aucun envoi, achat, staging ou pilote exécuté.
+- Les contrôles CI ne constituent pas un déploiement; ne pas écrire « 100 % terminé » avant la preuve LIVE et les fonctions bloquantes de [l'issue #11](https://github.com/takatakca/r2fca/issues/11).
+- Signature : **ChatGPT (GPT-6), 2026-12-06**.
+
+
 ## Correction de génération des routes du 2026-12-06
 Sur les nouveaux fichiers de routes TanStack, `routeTree.gen.ts` est généré par le plugin du build. La CI initiale de PR #13 (`47668372032`) a échoué au Typecheck (route absente dans ce fichier généré historiquement). Pipeline corrigé pour exécuter **Build → Typecheck → Test** avant toute promotion. Ne pas éditer manuellement le routeTree ni annoncer un build réussi avant la CI exacte du HEAD corrigé. La modification concerne GitHub et **n'est pas un déploiement LIVE**. — ChatGPT (GPT-6).
 
