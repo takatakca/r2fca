@@ -17,7 +17,7 @@
 - Vérifications : GitHub PR/runs/source master, profil Google Drive, lecture des registres existants, création et relecture de la note Drive, accueil public web; aucun test complet de la nouvelle branche encore prouvé. Tentative `curl` GET live échoue DNS dans conteneur, ne prouve aucune panne globale.
 - Déploiement réel : aucun effectué. LIVE inconnu tant que SHA et liaison TAKATAK ne sont pas observés.
 - Accès requis sans divulgation : ressource Coolify R2F et droit lecture publication, configuration R2F et master dans les coffres applicatifs, oui de Matt par item pour tout envoi externe.
-- Prochaine action exacte : créer PR, vérifier CI exacte; ensuite déterminer resource Coolify LIVE et effectuer GET-only audit avec SHA main. Ne soumettre aucun lead ni message à des tiers sans nouveau oui par item.
+- PR [#12](https://github.com/takatakca/r2fca/pull/12) créée. Prochaine action exacte : vérifier la CI du HEAD final de la PR; en cas de succès, réconcilier la publication permise avec main et les règles LIVE. Identifier la ressource Coolify R2F authentifiée, puis effectuer la sonde GET-only avec le SHA main. Ne soumettre aucun lead ni message à des tiers sans nouveau oui de Matt par item.
 
 
 
