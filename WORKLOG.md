@@ -3,6 +3,9 @@
 Newest first, one line per piece of work. Rule: `AGENTS.md` › Work log rule.
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 
+- 2026-12-06 | ChatGPT (GPT-6) pour Taktak | feat/r2f-quote-comparison-live-20261206 → PR #13 | correction CI typegen poussée, en validation | Reproduction via logs Actions 47668372032 de routeTree.gen.ts absent pour nouvelle route; pipeline et QA build-first, sans éditer generated file | vérifier CI exacte après derniers commits; aucun déploiement LIVE ni soumission client; propriétaire requis pour Coolify/POST
+
+
 - 2026-12-06 | ChatGPT (GPT-6) pour Taktak | feat/r2f-quote-comparison-live-20261206 → PR #13 | code concurrentiel poussé, LIVE non prouvé | PR #12 fusionnée ee3b1664; comparaison d'un concurrent SoumissionRenovation.ca, outil privé de trois devis/écart/points déclaratifs + accès accueil/conseils, note Drive existante; /health direct inobservable (DNS du conteneur) | vérifier CI du commit exact, finaliser PR, coordonner hébergeur LIVE et rollback sans achat, pilote, POST ni contact sans oui Matt par item
 
 
