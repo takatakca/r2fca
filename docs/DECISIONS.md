@@ -1,5 +1,16 @@
 # R2F.CA — Journal des décisions
 
+## 2026-12-06 — Règles imposées à la reprise, signature ChatGPT (GPT-6)
+- **LIVE seulement** : aucune publication en staging/préproduction. CI et tests de code restent des vérifications, pas des déploiements.
+- **Aucun achat** : aucune ressource payante, licence ou facturation lancée.
+- **Aucun envoi externe sans « oui » de Matt par item** : pas de courriel, message, submission de lead (même synthétique), paiement ou mutation de fournisseur tiers dans cette session.
+- Lecture et documentation dans le Drive privé connecté `takatak.ca@gmail.com` et le repo GitHub permises dans le périmètre de travail; ne pas partager les fichiers ni divulguer les secrets.
+- `r2fca` = R2F RAPIDE2FIX ; `r2neet` = Rapide 2 Nette. L'ancien registre Google Drive contient un mauvais alias, non corrigé directement pour préserver la longue archive ; nouvelle note datée privée dans le dossier existant.
+- Une CI verte ne prouve pas le LIVE. Deux GET santé + révision validée ne prouvent toujours **pas** une demande réellement acceptée ; celle-ci requiert approbation Matt par item et preuve tenant.
+- Source probante: `main` `1224338367ed493e5dccc72c7c3eab6ed8b9df91`, CI `47590249998` succès, déploiement `47590342649` ignoré, issue #11 toujours ouverte.
+- Note Drive interne : https://docs.google.com/document/d/10plOUVn8u_s8w4oBbt2tDrwWicCN-yDn2Qd7ULrE_CM/edit
+
+
 ## Recette du 5 décembre 2026 au soir — Codex pour Taktak
 
 Quand la configuration serveur de réception manque, la route `/demande` présente le téléphone officiel avant toute saisie du formulaire sur cette page. La fonction serveur renvoie un booléen. Lorsque le formulaire est offert, l’acceptation reste décidée par le service TAKATAK à l’envoi. Le contrôle de révision de `/health` accepte uniquement un SHA de build complet et conserve la réponse historique quand le SHA manque. Le contrôle de vie demeure indépendant de la disponibilité de la réception.
