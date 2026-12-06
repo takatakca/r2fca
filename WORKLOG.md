@@ -3,7 +3,7 @@
 Newest first, one line per piece of work. Rule: `AGENTS.md` › Work log rule.
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 
-- 2026-12-06 | ChatGPT (GPT-6) pour Taktak | docs/r2f-live-readonly-audit-20261206 → PR en préparation | active: code poussé et Drive privé actualisé | Vérification GitHub main 1224338367, CI 47590249998 verte, CD 47590342649 skipped; nouvelle note signée Drive 10plOUVn8u_s8w4oBbt2tDrwWicCN-yDn2Qd7ULrE_CM; outil GET-only SHA/health + tests, correction d'alias R2F≠R2NETTE signalée | lancer CI PR, constater vrai SHA LIVE et dossier Coolify; aucun achat ni POST ni message tiers sans oui Matt par item, LIVE seulement
+- 2026-12-06 | ChatGPT (GPT-6) pour Taktak | docs/r2f-live-readonly-audit-20261206 → PR #12 | active: code poussé et Drive privé actualisé | Vérification GitHub main 1224338367, CI 47590249998 verte, CD 47590342649 skipped; nouvelle note signée Drive 10plOUVn8u_s8w4oBbt2tDrwWicCN-yDn2Qd7ULrE_CM; outil GET-only SHA/health + tests, correction d'alias R2F≠R2NETTE signalée | lancer CI PR, constater vrai SHA LIVE et dossier Coolify; aucun achat ni POST ni message tiers sans oui Matt par item, LIVE seulement
 
 
 - 2026-12-05 | Codex pour Taktak | release/r2f-verification-20261205 → PR #10 | code validé, production bloquée sur la configuration de réception | CI 47589843878 verte (45 tests, typecheck, build), parcours public essayé jusqu’à l’envoi et refusé sans référence | vérifier la publication et configurer l’application R2F dans Coolify, puis rapprocher une référence côté TAKATAK
