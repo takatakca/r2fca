@@ -1,5 +1,9 @@
 # Déploiement R2F.CA — Procédure et preuves
 
+## Recette du 5 décembre 2026 au soir — Codex pour Taktak
+
+Mesures publiques du 5 décembre au soir (Montréal) : accueil et `/demande` en HTTPS 200, `/health` en 200 avec `{"status":"ok","service":"r2f"}`, `/health/integration` en 503 avec `{"service":"r2f","integration":"unconfigured"}`. Une requête synthétique depuis l’étape 8 est restée sur `/demande` avec l’alerte de non-transmission. Le [dernier déploiement GitHub de la base](https://github.com/takatakca/r2fca/actions/runs/47488835733) a été ignoré. Depuis la PR #10, activer l’inclusion du commit source dans le build Coolify de l’application R2F (`SOURCE_COMMIT`, SHA Git complet) pour vérifier ensuite `revision` dans `/health`. Vérifier le commit attendu et le déploiement terminé dans Coolify. Configurer les trois paramètres privés documentés dans `COOLIFY_READINESS.md` avec les valeurs prévues par le service récepteur. Une réponse `configured` confirme uniquement la présence d’une configuration acceptable.
+
 ## Contrôle courant — 2026-12-05 — Taktak R2F (Codex) @ Work
 
 - Base main : `cac918999a27da4ca2c048314aff25d7c9d57b3a`. PR #9 code `3933ea05034b85b6f1ced62e1171a9188070a2dd`, CI `47488324793` verte (typecheck, tests et build); dernière CD du main `43621588545` ignorée. Le HEAD final documentaire doit passer sa propre CI.

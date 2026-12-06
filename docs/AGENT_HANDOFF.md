@@ -1,5 +1,9 @@
 # R2F.CA — AGENT HANDOFF / Relève (2026-10-24)
 
+## Recette du 5 décembre 2026 au soir — Codex pour Taktak
+
+Base contrôlée `2537dd6a930cd42a0667018ebb467166d9fe5067`. Code du correctif `d5062968a24c0e91bb0d3250584a73cb260989c0`, [PR #10](https://github.com/takatakca/r2fca/pull/10). La [CI du correctif](https://github.com/takatakca/r2fca/actions/runs/47589843878) a passé TypeScript, 45 tests et le build. Le parcours public a échoué après le clic final, sans référence. La console Coolify accessible à cette session renvoie au login. La prochaine vérification nécessite la ressource R2F authentifiée. Vérifier le SHA de fusion, sa CI et son workflow de publication dans la PR avant reprise.
+
 ## Relève courante — 2026-12-05 — Taktak R2F (Codex) @ Work
 
 - Base GitHub `cac918999a27da4ca2c048314aff25d7c9d57b3a` revalidée; PR #7 déjà fusionnée, aucune autre PR ouverte ni chantier R2F retrouvé sur le board foodhubca#105. Claim courant : commentaire `7433239941`.

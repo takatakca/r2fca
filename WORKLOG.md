@@ -3,7 +3,7 @@
 Newest first, one line per piece of work. Rule: `AGENTS.md` › Work log rule.
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 
-- 2026-12-05 | Codex pour Taktak | release/r2f-verification-20261205 | active | Vérifier le parcours client, l’intake TAKATAK et la révision publiée | confronter le site public, Coolify et la CI
+- 2026-12-05 | Codex pour Taktak | release/r2f-verification-20261205 → PR #10 | code validé, production bloquée sur la configuration de réception | CI 47589843878 verte (45 tests, typecheck, build), parcours public essayé jusqu’à l’envoi et refusé sans référence | vérifier la publication et configurer l’application R2F dans Coolify, puis rapprocher une référence côté TAKATAK
 
 - 2026-12-05 | Taktak R2F (Codex) @ Work | fix/r2f-ci-accessibility-20261205 → PR #9 | PR #9 — code 3933ea05034b85b6f1ced62e1171a9188070a2dd, CI 47488324793 verte | Deux échecs reproduits puis corrigés : requête du test sur menu masqué, promesse 24 h retirée; Node 22.23.5, typecheck, 42/42 tests et build réussis; cinq docs actualisés | vérifier CI du HEAD documentaire, coordonner fusion; production actuelle /health 200 mais /health/integration 503 unconfigured, aucun lead envoyé
 
