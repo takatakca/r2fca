@@ -1,0 +1,69 @@
+import { describe, expect, it, vi } from "vitest";
+import { auditR2FLive } from "./verify-r2f-live.mjs";
+
+const SHA = "a".repeat(40);
+const LIVE = "https://r2f.ca";
+
+function response(status, body) {
+  return { status, json: async () => body };
+}
+
+describe("R2F LIVE read-only audit", () => {
+  it("only performs GET requests to the fixed live health routes", async () => {
+    const request = vi.fn(async (url, init) => {
+      if (url.endsWith("/health/integration")) {
+        return response(200, { service: "r2f", integration: "configured" });
+      }
+      return response(200, { service: "r2f", status: "ok", revision: SHA });
+    });
+
+    const result = await auditR2FLive(SHA, { request });
+    expect(result.read_only_checks_passed).toBe(true);
+    expect(result.lead_receipt_proven).toBe(false);
+    expect(request).toHaveBeenCalledTimes(2);
+    const paths = request.mock.calls.map(([url]) => url).sort();
+    expect(paths).toEqual([`${LIVE}/health`, `${LIVE}/health/integration`].sort());
+    for (const [, init] of request.mock.calls) {
+      expect(init.method).toBe("GET");
+      expect(init.redirect).toBe("error");
+    }
+  });
+
+  it("fails closed when the integration is unconfigured", async () => {
+    const result = await auditR2FLive(SHA, {
+      request: async (url) => url.endsWith("/integration")
+        ? response(503, { service: "r2f", integration: "unconfigured" })
+        : response(200, { service: "r2f", status: "ok", revision: SHA }),
+    });
+    expect(result.app_healthy).toBe(true);
+    expect(result.configuration_present).toBe(false);
+    expect(result.read_only_checks_passed).toBe(false);
+  });
+
+  it("never accepts a missing, invalid or old live revision as proof", async () => {
+    const request = async (url) => url.endsWith("/integration")
+      ? response(200, { service: "r2f", integration: "configured" })
+      : response(200, { service: "r2f", status: "ok", revision: "b".repeat(40) });
+    const result = await auditR2FLive(SHA, { request });
+    expect(result.revision_matches).toBe(false);
+    expect(result.read_only_checks_passed).toBe(false);
+  });
+
+  it("does not leak unexpected upstream content when a GET fails", async () => {
+    const result = await auditR2FLive(SHA, {
+      request: async (url) => {
+        if (url.endsWith("/integration")) throw new Error("secret=test");
+        return response(200, { service: "r2f", status: "ok", revision: SHA, secret: "private" });
+      },
+    });
+    expect(result.read_only_checks_passed).toBe(false);
+    expect(result.integration_http_status).toBe(null);
+    expect(JSON.stringify(result)).not.toMatch(/secret|private/);
+  });
+
+  it("rejects missing or malformed expected SHA before any HTTP call", async () => {
+    const request = vi.fn();
+    await expect(auditR2FLive("main", { request })).rejects.toThrow("40-character");
+    expect(request).not.toHaveBeenCalled();
+  });
+});
