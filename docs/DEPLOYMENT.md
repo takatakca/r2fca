@@ -1,5 +1,9 @@
 # Déploiement R2F.CA — Procédure et preuves
 
+## Correction de génération des routes du 2026-12-06
+Sur les nouveaux fichiers de routes TanStack, `routeTree.gen.ts` est généré par le plugin du build. La CI initiale de PR #13 (`47668372032`) a échoué au Typecheck (route absente dans ce fichier généré historiquement). Pipeline corrigé pour exécuter **Build → Typecheck → Test** avant toute promotion. Ne pas éditer manuellement le routeTree ni annoncer un build réussi avant la CI exacte du HEAD corrigé. La modification concerne GitHub et **n'est pas un déploiement LIVE**. — ChatGPT (GPT-6).
+
+
 ## Contrôle de finalisation — 2026-12-06, agent ChatGPT (GPT-6)
 - PR [#12](https://github.com/takatakca/r2fca/pull/12) fusionnée à `main` SHA `ee3b1664e8f5ffe78c110b70ef62a04e84a923e5`. CI source exacte [47614217339](https://github.com/takatakca/r2fca/actions/runs/47614217339) verte. Fusion code ≠ production livrée.
 - Nouvelle page `/comparer-soumissions` sur branche `feat/r2f-quote-comparison-live-20261206` : **pas LIVE jusqu'à preuve publique**, avec navigation depuis accueil/conseils. Elle n'effectue pas de POST ni de vérification des licences; des montants saisis par l'utilisateur sont utilisés uniquement en mémoire de page.
