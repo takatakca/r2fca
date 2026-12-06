@@ -1,5 +1,13 @@
 # R2F.CA — AGENT HANDOFF / Relève (état révisé le 2026-12-06)
 
+## Vérification de la PR #12 (2026-12-06) — ChatGPT (GPT-6)
+- PR [#12](https://github.com/takatakca/r2fca/pull/12), code de vérification LIVE GET-only, tests et docs poussés. Run [47614106147](https://github.com/takatakca/r2fca/actions/runs/47614106147) **SUCCESS** sur SHA `4bbe2f6bdbf19849cab96796bbb36b11da026262` : install, TypeScript, tests Vitest et build exécutés et réussis.
+- Une ou plusieurs mises à jour **documentaires seules** suivent ce SHA de code vérifié. Consulter le HEAD final de la PR et son propre run CI avant fusion, jamais se baser uniquement sur un run antérieur.
+- Vérification de la note privée Google Drive [du 6 décembre](https://docs.google.com/document/d/10plOUVn8u_s8w4oBbt2tDrwWicCN-yDn2Qd7ULrE_CM/edit), révision contenant le lien PR #12; aucun partage externe.
+- Déploiement LIVE **non exécuté**. L'hébergement R2F Coolify authentifié n'est pas accessible dans cette session; `/health` et `/health/integration` actuels non mesurés depuis l'environnement. Dernière mesure historique `unconfigured` le 5 décembre; aucune nouvelle soumission de lead.
+- Prochaine action exacte : vérifier CI du HEAD final de PR #12, fusionner seulement avec garde-fous et autorisation de publication appropriée; identifier l'app LIVE/rollback, vérifier SHA effectivement servi. **Pas de déploiement staging, achat ni POST/contact client sans oui explicite de Matt par item.**
+- Signature : **ChatGPT (GPT-6) — 2026-12-06**.
+
 ## Reprise 2026-12-06 — LIVE seul, rapprochement Drive, vérification sans émission
 - Agent **ChatGPT (GPT-6)**. Compte Google Drive réellement connecté : `takatak.ca@gmail.com`; note interne dans le dossier privé existant **00 — Opérations TAKATAK** : [Relevé R2F LIVE du 6 décembre](https://docs.google.com/document/d/10plOUVn8u_s8w4oBbt2tDrwWicCN-yDn2Qd7ULrE_CM/edit), contenu relu et non partagé. **Google Drive ≠ OneDrive**; aucun accès OneDrive revendiqué.
 - Le vieux fichier Drive maître classe `takatakca/r2fca` comme « Rapide 2 Nette ». **Correction de classification à vérifier** : `r2fca` correspond à **R2F RAPIDE2FIX**, produit de services immobiliers, et `r2neet` à Rapide 2 Nette; ne jamais fusionner leurs tenants/dossiers automatiquement. Archive maître non écrasée.
