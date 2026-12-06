@@ -1,4 +1,32 @@
-# R2F.CA — AGENT HANDOFF / Relève (état révisé le 2026-12-06)
+# R2F.CA — AGENT HANDOFF / Relève — état actualisé 2026-12-06
+
+## Incident CI et remédiation — 2026-12-06, ChatGPT (GPT-6)
+- Première CI sur PR #13 [47668372032](https://github.com/takatakca/r2fca/actions/runs/47668372032) : TypeScript a échoué sur la nouvelle route `/comparer-soumissions`, absente du `src/routeTree.gen.ts` historisé. Tests et build n'ont pas démarré à cette exécution.
+- **Cause précise** : TanStack Router génère automatiquement le typage des routes lors de la phase Vite build/dev; la CI du dépôt exécutait TypeScript **avant** le build. Pour respecter `src/routes/README.md`, pas d'édition manuelle du fichier généré.
+- **Correction poussée** : `.github/workflows/ci.yml` ordonne désormais Build/génération → Typecheck → Test; `package.json` (`qa`), `README.md` et `src/routes/README.md` suivent la même procédure. Le nouveau passage doit confirmer les trois étapes réelles sur le SHA final.
+- Le nouveau comparateur demeure **non déployé LIVE**. Aucune publication, dépense ni POST réalisé.
+- Signature : ChatGPT (GPT-6), 2026-12-06.
+
+
+## Finalisation LIVE et comparaison concurrentielle — 6 décembre 2026 (agent ChatGPT GPT-6)
+- **Source actuelle** : `main` `ee3b1664e8f5ffe78c110b70ef62a04e84a923e5` après fusion de [PR #12](https://github.com/takatakca/r2fca/pull/12), préalablement validée sur son exact HEAD `8d82319a102968b006013839f14609eb643c489b` (CI [47614217339](https://github.com/takatakca/r2fca/actions/runs/47614217339) réussie). Cette fusion de code ne certifie **pas** un déploiement LIVE Coolify.
+- **Concurrent unique** : [SoumissionRenovation.ca](https://soumissionrenovation.ca/fr/comment-ca-fonctionne) présente la comparaison de trois devis, des contrôles d'entrepreneurs annoncés et une garantie conditionnelle. Analyse et sources : [COMPETITIVE_REVIEW_2026-12-06.md](./COMPETITIVE_REVIEW_2026-12-06.md).
+- **Nouvelle fonctionnalité codée sur branche `feat/r2f-quote-comparison-live-20261206`** : [comparateur](../src/routes/comparer-soumissions.tsx) trois devis *fournis par le propriétaire*, calcul déterministe des montants et de l'écart, vérifications facultatives par l'utilisateur, impression, sans appel API, compte, stockage ni envoi automatique. Accessible depuis l'accueil et `/conseils`. Aucun devis, licence, assurance ou garantie ne sont *validés par R2F*.
+- **Statut de la nouvelle fonctionnalité** : code poussé mais **pas encore livré/certifié sur le site LIVE**. La page ne doit pas être annoncée comme en ligne tant que le domaine public n'affiche pas sa route et le SHA attendu.
+- **Production bloquée** : [issue #11](https://github.com/takatakca/r2fca/issues/11), déploiement Coolify GitHub précédent `skipped`; `/health/integration` 503 `unconfigured` dans la dernière recette historique du 5 décembre, aucun lead accepté. Le 6 décembre, `curl` GET sur `r2f.ca/health` et `/health/integration` depuis le conteneur a échoué DNS; la vitrine publique a été observée via un lecteur web, **pas** la connexion technique. Cette limitation ne prouve pas une panne du domaine.
+- **Notes Drive conservées** : [relevé R2F signé du 6 décembre](https://docs.google.com/document/d/10plOUVn8u_s8w4oBbt2tDrwWicCN-yDn2Qd7ULrE_CM/edit) dans le dossier privé existant `00 — Opérations TAKATAK` du compte `takatak.ca@gmail.com`. Ne pas écraser l'archive principale; l'alias historique R2F/R2NETTE y est erroné et signalé.
+- **Ordre Matt toujours applicable** : aucun achat, aucun contact/envoi externe ou POST de demande sans **oui explicite pour chaque item**, déploiement **LIVE uniquement**, ni pilote ni staging. Les contrôles CI nécessaires ne sont pas un déploiement pilote. Toute correction production requiert cible, version servie et rollback confirmés.
+- **Signature de contribution : ChatGPT (GPT-6), 2026-12-06.**
+
+### Prochaine relève exacte
+- Dernière étape réussie : fusion PR #12 (SHA main `ee3b1664e8f5ffe78c110b70ef62a04e84a923e5`), avec CI exacte HEAD source verte; nouveau comparateur codé sur branche distincte.
+- Tâche en cours : comparateur en [PR #13](https://github.com/takatakca/r2fca/pull/13), contrôler CI du HEAD exact, fusionner si vert et autorisé; le LIVE restera non prouvé sans Coolify et SHA public.
+- Fichiers modifiés : `src/lib/quote-comparison.ts`, `src/lib/quote-comparison.test.ts`, `src/routes/comparer-soumissions.tsx`, `src/routes/index.tsx`, `src/routes/conseils.tsx`, `docs/COMPETITIVE_REVIEW_2026-12-06.md`, `WORKLOG.md` et les 5 docs d'état.
+- Preuve des vérifications : GitHub PR, main, Actions; Google Drive R2F existant; concurrent SoumissionRenovation.ca via pages publiques et résultats recherchés; homepage R2F via recherche web. Les deux GET santé directs échouent DNS dans le conteneur, donc **pas** de preuve de disponibilité de l'intégration aujourd'hui.
+- Dernier commit de code poussé avant les documents : `b7b44e845c316623854dd6d34a506e424f56c2c5`; consulter le HEAD GitHub final de la branche pour le SHA total.
+- Blocages connus : ressource Coolify, rollback et secrets privés non disponibles ici; injection de révision et demande réelle TAKATAK non prouvées; approbation Matt par action externe. Les activités d'achat, d'essai et de staging sont exclues.
+- **Agent : ChatGPT (GPT-6), 6 décembre 2026.**
+
 
 ## Vérification de la PR #12 (2026-12-06) — ChatGPT (GPT-6)
 - PR [#12](https://github.com/takatakca/r2fca/pull/12), code de vérification LIVE GET-only, tests et docs poussés. Run [47614106147](https://github.com/takatakca/r2fca/actions/runs/47614106147) **SUCCESS** sur SHA `4bbe2f6bdbf19849cab96796bbb36b11da026262` : install, TypeScript, tests Vitest et build exécutés et réussis.

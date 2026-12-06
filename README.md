@@ -26,9 +26,9 @@ npm run dev
 ## Quality checks
 
 ```sh
+npm run build
 npm run typecheck
 npm test
-npm run build
 ```
 
 Or run the combined gate:

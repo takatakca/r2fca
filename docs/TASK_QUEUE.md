@@ -1,5 +1,18 @@
 # R2F.CA — File d'exécution
 
+## Finalisation en cours — 2026-12-06, ChatGPT (GPT-6)
+| ID | Priorité | État factuel | Prochaine condition |
+| --- | --- | --- | --- |
+| R2F-022 | P1 | **Code fusionné** en PR #12, CI exacte verte | Audit GET-only de la vraie version LIVE toujours à exécuter avec la cible résoluble et le SHA effectivement publié |
+| R2F-024 | P1 | **Code poussé en branche, pas LIVE** | Comparateur de devis du client, trois montants, écarts, contrôles déclaratifs, impression; CI de la PR à vérifier puis publication autorisée |
+| R2F-025 | P1 | **Analyse documentée** | Un concurrent direct SoumissionRenovation.ca; ses trois devis/contrôle des licences/garantie **ne sont pas des services R2F activés** |
+| R2F-004/005 | P0 | **Bloqué côté propriétaire/hébergement** | Identifier l'app Coolify R2F, SHA servi, rollback, secrets R2F + maître, approbations item par item et preuve d'un lead accepté dans le bon tenant avant clôture #11 |
+| R2F-006/007/008/010 | P1 | **Fonctions de dossiers/partenaires non activées** | Auth TAKATAK, suivi du dossier tenant, fichiers, dispatch QMAPS/FLEXS par APIs autorisées; ne pas inventer des intégrations |
+| R2F-021 | P1 | **Financement/passation préparés, non certifiés** | Dossier client exportable seulement avec droits server-side et contrats/actifs vérifiés |
+
+Aucun achat, aucune transmission externe ni formulaire POST sans oui spécifique de Matt. **LIVE uniquement**, pas de staging/pilote. Les branches GitHub ne sont pas des productions.
+
+
 ## Priorités courantes — 2026-12-06, ChatGPT (GPT-6)
 | ID | Priorité | État | Critère de réussite |
 | --- | --- | --- | --- |

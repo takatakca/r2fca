@@ -1,5 +1,19 @@
 # Déploiement R2F.CA — Procédure et preuves
 
+## Correction de génération des routes du 2026-12-06
+Sur les nouveaux fichiers de routes TanStack, `routeTree.gen.ts` est généré par le plugin du build. La CI initiale de PR #13 (`47668372032`) a échoué au Typecheck (route absente dans ce fichier généré historiquement). Pipeline corrigé pour exécuter **Build → Typecheck → Test** avant toute promotion. Ne pas éditer manuellement le routeTree ni annoncer un build réussi avant la CI exacte du HEAD corrigé. La modification concerne GitHub et **n'est pas un déploiement LIVE**. — ChatGPT (GPT-6).
+
+
+## Contrôle de finalisation — 2026-12-06, agent ChatGPT (GPT-6)
+- PR [#12](https://github.com/takatakca/r2fca/pull/12) fusionnée à `main` SHA `ee3b1664e8f5ffe78c110b70ef62a04e84a923e5`. CI source exacte [47614217339](https://github.com/takatakca/r2fca/actions/runs/47614217339) verte. Fusion code ≠ production livrée.
+- Nouvelle page `/comparer-soumissions` sur branche `feat/r2f-quote-comparison-live-20261206` : **pas LIVE jusqu'à preuve publique**, avec navigation depuis accueil/conseils. Elle n'effectue pas de POST ni de vérification des licences; des montants saisis par l'utilisateur sont utilisés uniquement en mémoire de page.
+- Site d'accueil public observé au 2026-12-06 par recherche web. Tentatives read-only `curl -4 https://r2f.ca/health` et `/health/integration` ont échoué sur résolution DNS **dans le conteneur seulement**; ne pas présenter ces erreurs comme une panne globale. Dernière recette historique du 5 décembre : `/health/integration` 503 unconfigured, zéro référence de demande.
+- Pour une publication autorisée **LIVE uniquement** : relever l'UUID de l'application Coolify R2F dans une session propriétaire authentifiée, son dépôt/branche, sa révision servie, son image rollback; obtenir secrets dans les coffres sans les exposer; corriger l'opt-in GitHub/CD; lancer l'action avec approbation réelle et vérifier la révision `GET /health` après publication.
+- **Aucun achat, aucune ressource facturable, aucune préproduction/pilote, aucun envoi de lead ou de message à un tiers sans l'accord de Matt pour chaque item**. Une demande synthétique signée nécessite son propre accord distinct. Ne pas marquer `PRODUCTION` avant preuves serveur et tenant.
+- Sources : [issue #11](https://github.com/takatakca/r2fca/issues/11), [analyse concurrent](./COMPETITIVE_REVIEW_2026-12-06.md), [note d'agent Drive privée](https://docs.google.com/document/d/10plOUVn8u_s8w4oBbt2tDrwWicCN-yDn2Qd7ULrE_CM/edit).
+- **Signature : ChatGPT (GPT-6), 6 décembre 2026.**
+
+
 ## Vérification LIVE en lecture seule — 2026-12-06 (ChatGPT GPT-6)
 Commandes prévues **sans formulaire, sans POST, sans dépense, sans staging** :
 

@@ -19,3 +19,13 @@ is `src/routes/__root.tsx`.
 | `__root.tsx` | app shell — wraps every page; preserve `<Outlet />` |
 
 `routeTree.gen.ts` is auto-generated. Don't edit it by hand.
+
+## CI / typed routes
+
+The TanStack Start Vite plugin **generates** `src/routeTree.gen.ts` when `npm run build`
+(or `npm run dev`) runs. When adding, moving, or deleting a file-based route,
+run `npm run build` **before** `npm run typecheck` in a clean checkout.
+The `npm run qa` script and GitHub CI follow this build-first order.
+Never hand-edit the generated route tree.
+
+— Maintenance note: ChatGPT (GPT-6), 2026-12-06.

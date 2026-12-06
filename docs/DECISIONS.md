@@ -1,5 +1,15 @@
 # R2F.CA — Journal des décisions
 
+## 2026-12-06 — Fonction concurrentielle et limites des preuves
+- Comparatif vérifié avec **un seul concurrent direct** : SoumissionRenovation.ca; trois devis, contrôle de licences et garantie conditionnelle sont ses offres *annoncées*, pas des services R2F. Sources et portée : [COMPETITIVE_REVIEW_2026-12-06.md](./COMPETITIVE_REVIEW_2026-12-06.md).
+- Construire un comparateur indépendant de **devis déjà reçus** par le propriétaire. Prix CAD exacts, écart et liste déclarative de documents; aucun score subjectif, garantie, devis ou licence d'entrepreneur inventés.
+- La page n'envoie rien, ne stocke aucune entrée et n'ouvre aucun compte. L'action facultative d'impression reste locale au navigateur. Un lien vers le site officiel de la RBQ n'est pas une vérification RBQ effectuée par R2F.
+- Séparation stricte : `R2F RAPIDE2FIX` != `Rapide 2 Nette`/`r2neet`, malgré une mauvaise entrée historique du Drive maître; aucune migration implicite.
+- État Release : PR #12 fusionnée à main `ee3b1664e8f5ffe78c110b70ef62a04e84a923e5`, CI de source verte, CD Coolify non confirmé. Les changements de la nouvelle branche ne sont pas publiés LIVE avant preuve.
+- Ordre Matt : **aucun achat**, aucun POST/envoi externe sans **oui par item**, environnement de publication **LIVE uniquement**. Aucun test de production destructif ni contrôle d'intégration externe non approuvé.
+- **Signature d'agent : ChatGPT (GPT-6), 2026-12-06.**
+
+
 ## 2026-12-06 — Règles imposées à la reprise, signature ChatGPT (GPT-6)
 - **LIVE seulement** : aucune publication en staging/préproduction. CI et tests de code restent des vérifications, pas des déploiements.
 - **Aucun achat** : aucune ressource payante, licence ou facturation lancée.
