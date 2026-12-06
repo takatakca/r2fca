@@ -1,0 +1,85 @@
+/**
+ * LIVE-only read-only R2F audit.
+ * No customer records, synthetic leads, payment operations or POST requests.
+ * A passing health probe does NOT prove an accepted lead in TAKATAK.
+ *
+ * Usage: npm run verify:live:readonly -- <40-character expected main SHA>
+ * Agent: ChatGPT (GPT-6), 2026-12-06.
+ */
+import { pathToFileURL } from "node:url";
+
+const LIVE_URL = "https://r2f.ca";
+const SHA_RE = /^[a-f0-9]{40}$/;
+
+async function readStatus(path, request) {
+  try {
+    const response = await request(`${LIVE_URL}${path}`, {
+      method: "GET",
+      redirect: "error",
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
+    });
+    const body = await response.json().catch(() => null);
+    // Never return upstream bodies: they could contain unanticipated private data.
+    return { http_status: response.status, body };
+  } catch {
+    return { http_status: null, body: null };
+  }
+}
+
+export async function auditR2FLive(expectedSha, { request = fetch } = {}) {
+  if (!SHA_RE.test(expectedSha)) {
+    throw new TypeError("A full 40-character lowercase Git SHA is required.");
+  }
+
+  // Fixed official production hostname and exactly two GET operations.
+  const [health, integration] = await Promise.all([
+    readStatus("/health", request),
+    readStatus("/health/integration", request),
+  ]);
+
+  const servedRevision = health.body &&
+    typeof health.body.revision === "string" &&
+    SHA_RE.test(health.body.revision)
+      ? health.body.revision
+      : null;
+
+  const appHealthy =
+    health.http_status === 200 &&
+    health.body?.service === "r2f" &&
+    health.body?.status === "ok";
+
+  const configurationPresent =
+    integration.http_status === 200 &&
+    integration.body?.service === "r2f" &&
+    integration.body?.integration === "configured";
+
+  const revisionMatches = servedRevision === expectedSha;
+
+  return {
+    target: LIVE_URL,
+    expected_revision: expectedSha,
+    served_revision: servedRevision,
+    health_http_status: health.http_status,
+    integration_http_status: integration.http_status,
+    app_healthy: appHealthy,
+    configuration_present: configurationPresent,
+    revision_matches: revisionMatches,
+    read_only_checks_passed: appHealthy && configurationPresent && revisionMatches,
+    lead_receipt_proven: false,
+    note: "Two GET-only checks. Intake delivery, tenant authorization and rollback remain unverified.",
+  };
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  try {
+    const result = await auditR2FLive(process.argv[2] ?? "");
+    process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+    if (!result.read_only_checks_passed) process.exitCode = 1;
+  } catch {
+    process.stderr.write(
+      "LIVE read-only audit could not start. Supply the exact 40-character main SHA. No POST was sent.\n",
+    );
+    process.exitCode = 2;
+  }
+}
