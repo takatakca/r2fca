@@ -1,5 +1,18 @@
 # R2F.CA — File d'exécution
 
+## Exécution après fusion — 2026-12-06
+| ID | État vérifié | Critère restant |
+| --- | --- | --- |
+| R2F-022 | **Fusionné main — PR #12** | Sonde de la vraie révision LIVE, hébergement authentifié et statut d'intégration |
+| R2F-024 | **Fusionné main — PR #13** | Vérifier réellement la route `/comparer-soumissions` sur la version LIVE; pas de fausse certification d'entrepreneurs |
+| R2F-025 | **Analyse terminée d'un concurrent unique** | Suivi ultérieur de la vraie mise en relation, vérification/licences et garanties contractuelles distinctes |
+| R2F-004/005 | **Bloqué production / propriétaire, issue #11** | Resource Coolify R2F, secrets runtime, rollback, SHA public, intégration configurée et demande acceptée tenant-scoped avec accord item |
+| R2F-006/007/008/010 | **À réaliser via TAKATAK et autorisations** | Dossier privé/auth/exports, pièces jointes et dispatch partenaires via contrats d'API validés; ne pas simuler |
+| R2F-021 | **Dossier investisseur préliminaire** | Preuves juridiques, financières et opérationnelles validées par détenteur compétent |
+
+CI code source PR #13 [47668625078](https://github.com/takatakca/r2fca/actions/runs/47668625078) verte. CI `main` post-fusion [47668766037](https://github.com/takatakca/r2fca/actions/runs/47668766037) à consulter. Pas de publication LIVE prouvée. **Aucun achat, aucun envoi externe sans oui de Matt par item; LIVE seulement.**
+
+
 ## Finalisation en cours — 2026-12-06, ChatGPT (GPT-6)
 | ID | Priorité | État factuel | Prochaine condition |
 | --- | --- | --- | --- |
