@@ -3,7 +3,7 @@
 Newest first, one line per piece of work. Rule: `AGENTS.md` › Work log rule.
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 
-- 2026-12-06 | ChatGPT (GPT-6) pour Taktak | feat/r2f-quote-comparison-live-20261206 → PR en préparation | code concurrentiel poussé, LIVE non prouvé | PR #12 fusionnée ee3b1664; comparaison d'un concurrent SoumissionRenovation.ca, outil privé de trois devis/écart/points déclaratifs + accès accueil/conseils, note Drive existante; /health direct inobservable (DNS du conteneur) | vérifier CI du commit exact, finaliser PR, coordonner hébergeur LIVE et rollback sans achat, pilote, POST ni contact sans oui Matt par item
+- 2026-12-06 | ChatGPT (GPT-6) pour Taktak | feat/r2f-quote-comparison-live-20261206 → PR #13 | code concurrentiel poussé, LIVE non prouvé | PR #12 fusionnée ee3b1664; comparaison d'un concurrent SoumissionRenovation.ca, outil privé de trois devis/écart/points déclaratifs + accès accueil/conseils, note Drive existante; /health direct inobservable (DNS du conteneur) | vérifier CI du commit exact, finaliser PR, coordonner hébergeur LIVE et rollback sans achat, pilote, POST ni contact sans oui Matt par item
 
 
 - 2026-12-06 | ChatGPT (GPT-6) pour Taktak | docs/r2f-live-readonly-audit-20261206 → PR #12 | PR #12 code poussé, CI exacte 47614106147 verte, LIVE non déployé | Vérification GitHub main 1224338367, CI 47590249998 verte, CD 47590342649 skipped; nouvelle note signée Drive 10plOUVn8u_s8w4oBbt2tDrwWicCN-yDn2Qd7ULrE_CM; outil GET-only SHA/health + tests, correction d'alias R2F≠R2NETTE signalée | lancer CI PR, constater vrai SHA LIVE et dossier Coolify; aucun achat ni POST ni message tiers sans oui Matt par item, LIVE seulement
