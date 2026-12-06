@@ -51,8 +51,13 @@ export default {
     try {
       // Liveness check for deployment; never expose configuration.
       if (request.method === "GET" && new URL(request.url).pathname === "/health") {
+        const revision = process.env["R2F_BUILD_REVISION"] ?? "";
         return Response.json(
-          { status: "ok", service: "r2f" },
+          {
+            status: "ok",
+            service: "r2f",
+            ...(/^[a-f0-9]{40}$/.test(revision) ? { revision } : {}),
+          },
           { headers: { "cache-control": "no-store" } },
         );
       }
