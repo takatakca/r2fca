@@ -1,5 +1,16 @@
 # R2F.CA — File d'exécution
 
+## Priorités courantes — 2026-12-06, ChatGPT (GPT-6)
+| ID | Priorité | État | Critère de réussite |
+| --- | --- | --- | --- |
+| R2F-022 | P1 | Code poussé sur branche; CI/PR à vérifier | Sondes LIVE en lecture seule, exactement deux GET `https://r2f.ca/health` et `/health/integration`, comparer SHA servi, tests anti-POST; aucune recette client sans autorisation Matt par item |
+| R2F-023 | P1 | Drive interne mis à jour | Note signée créée et vérifiée dans `00 — Opérations TAKATAK`, signaler la fausse classification `r2fca` = Rapide 2 Nette du vieux registre; ne pas écraser l'archive |
+| R2F-004/005 | P0 | **Bloqué LIVE**, issue #11 | Identifier Coolify R2F réel, SHA servi, rollback, politique d'approbation, secrets serveur en coffre et consentement par item AVANT toute soumission externe |
+| R2F-016 | P0 | **RÉSOLU historiquement** | Runners de nouveau fonctionnels, CI main 47590249998 réussie; ne pas continuer à le qualifier bloqué |
+
+**Interdictions** : pas d'achat, pas de déploiement staging, aucun message externe ni lead POST sans un oui de Matt pour cet item. Source courante : main `1224338367ed493e5dccc72c7c3eab6ed8b9df91`; CD `47590342649` ignoré. À vérifier avant toute action réelle.
+
+
 ## Recette du 5 décembre 2026 au soir — Codex pour Taktak
 
 R2F-004 et R2F-005 restent ouverts. Identifier l’application reliée à `r2f.ca` dans une session Coolify authentifiée, vérifier son dépôt, son domaine, son mécanisme de publication et la version précédente disponible. Après publication, rapprocher le champ `revision` de `GET /health` du commit de `main`, vérifier `GET /health/integration`, puis obtenir une référence réelle avec un contact synthétique et la retrouver côté TAKATAK. Le contrat de réception figure dans la branche principale de TAKATAK V1 malgré la clôture sans fusion de sa PR #163. Les droits sur le bon client TAKATAK et les paramètres serveurs sont à vérifier.
