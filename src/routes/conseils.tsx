@@ -37,6 +37,21 @@ function Conseils() {
         <h1 className="max-w-2xl text-4xl font-extrabold tracking-tight sm:text-5xl">Conseils pour votre propriété</h1>
         <p className="mt-4 max-w-xl text-lg text-muted-foreground">Entretien, urgences, rénovation, budget — du contenu pratique, sans jargon.</p>
       </Section>
+      <Section className="!pb-0">
+        <div className="flex flex-col gap-5 rounded-xl border border-border bg-card p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="eyebrow mb-2">Nouveau : comparateur autonome</p>
+            <h2 className="text-2xl font-extrabold">Trois soumissions, une grille de comparaison.</h2>
+            <p className="mt-2 max-w-xl text-sm text-muted-foreground">
+              Entrez vos propres montants et contrôlez les détails écrits, les délais, les
+              licences et les garanties avant de choisir. Aucune donnée envoyée.
+            </p>
+          </div>
+          <Link to="/comparer-soumissions" className="btn-cta shrink-0">
+            Comparer mes soumissions
+          </Link>
+        </div>
+      </Section>
       <Section>
         <div className="grid gap-4 lg:grid-cols-2">
           <article className="rounded-xl border border-border bg-card p-8">
