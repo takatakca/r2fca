@@ -157,3 +157,6 @@ Capture et lecture attribution conditionnées au consentement explicite (7ed36eb
 
 ## Rotation 11:26 — 2026-12-07
 CI SHA 11d562b : run 47863147797, 55/57, deux échecs Header.test.tsx (locale navigateur EN, assertions FR), troisième non confirmé. Correctif tests locale déterministe + persistance ES 2f9c2c06a234; synchronisation retrait inter-onglets 9d9e4a6a1708; serveur refuse toute attribution facultative tant que contrat maître sans preuve de consentement dédiée 97dea01b6ef5 (choix conservateur, marketing attribution indisponible même après opt-in). Reste tests serveur/inter-onglets, CI exacte, traductions formulaire, politique FR/EN/ES et droits serveur, mobile, Auth/popup, issue #11 ouverte, Coolify non vérifié. Aucun LIVE, fusion ou envoi. Loi 25 non certifiée.
+
+## Rotation 11:45 — 2026-12-07
+CI 300b1bc5cd03 certifiée run 47866660147 success, 58/58, 12 fichiers, Header 3/3, build OK. Extraction de la purge attribution serveur 41ab089d566e, raccordement d0e0675c0acf, deux cas de test 73532cb9d233 (non exécutés à ce stade). Reste tests inter-onglets, traductions formulaire, politique FR/EN/ES, droits serveur, mobile, Auth/popup, Coolify issue #11, CI nouvelle et LIVE. Aucune fusion, aucun envoi, Loi 25 non certifiée.
