@@ -65,6 +65,16 @@ export function sanitizeReferrerOrigin(referrer: string): string {
 }
 
 export const ATTRIBUTION_KEY = "r2f:request-attribution";
+export const TRACKING_CONSENT_KEY = "r2f-tracking-consent-v1";
+export function hasTrackingConsent(): boolean {
+  if (typeof window === "undefined") return false;
+  try { return window.localStorage.getItem(TRACKING_CONSENT_KEY) === "granted"; }
+  catch { return false; }
+}
+export function clearRequestEntryAttribution(): void {
+  if (typeof window === "undefined") return;
+  try { window.sessionStorage.removeItem(ATTRIBUTION_KEY); } catch { /* unavailable */ }
+}
 const ATTRIBUTION_TTL_MS = 24 * 60 * 60 * 1000;
 
 export type EntryAttribution = {
@@ -76,7 +86,7 @@ export type EntryAttribution = {
 
 /** Save marketing attribution only when a visitor actively begins a request. */
 export function rememberRequestEntryAttribution(): void {
-  if (typeof window === "undefined") return;
+  if (!hasTrackingConsent()) { clearRequestEntryAttribution(); return; }
   try {
     const value: EntryAttribution = {
       search: sanitizeAttributionSearch(window.location.search),
@@ -91,7 +101,7 @@ export function rememberRequestEntryAttribution(): void {
 }
 
 export function readRequestEntryAttribution(): EntryAttribution | null {
-  if (typeof window === "undefined") return null;
+  if (!hasTrackingConsent()) { clearRequestEntryAttribution(); return null; }
   try {
     const raw = window.sessionStorage.getItem(ATTRIBUTION_KEY);
     if (!raw) return null;
