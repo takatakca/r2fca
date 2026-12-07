@@ -40,12 +40,12 @@ const initial: Data = {
   contactConsent: false, marketingConsent: false,
 };
 
-function OptionGrid({ options, value, onChange, label = (v: string) => v }: { options: string[]; value: string; onChange: (v: string) => void; label?: (v: string) => string }) {
+export function OptionGrid({ options, value, onChange, label = (v: string) => v }: { options: string[]; value: string; onChange: (v: string) => void; label?: (v: string) => string }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {options.map((o) => (
         <button
-          key={label(o)}
+          key={o}
           type="button"
           onClick={() => onChange(o)}
           aria-pressed={value === o}
@@ -55,7 +55,7 @@ function OptionGrid({ options, value, onChange, label = (v: string) => v }: { op
               : "border-border bg-card text-foreground hover:border-primary/40"
           }`}
         >
-          {o}
+          {label(o)}
         </button>
       ))}
     </div>
