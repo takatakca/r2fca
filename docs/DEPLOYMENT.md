@@ -133,3 +133,6 @@ CI 300b1bc5cd03 certifiée run 47866660147 success, 58/58, 12 fichiers, Header 3
 
 ## Rotation 12:09 — 2026-12-07
 CI 307520601d2d certifiée run 47870556076 success, 60/60, 13 fichiers, build OK, tests serveur 2/2. Extraction abonnement consentement inter-onglets 2c22caff927a, raccordement root 3468d40c2453, test retrait distant/clear/désabonnement 1ccc3c8c295d (événement simulé, CI non encore certifiée). Reste traductions formulaire, politique FR/EN/ES et droits fonctionnels, test navigateur réel, Coolify issue #11 et LIVE. Aucune fusion ni envoi. Loi 25 non certifiée.
+
+## Rotation 12:43 — 2026-12-07
+Drive 12:09 relu. CI e874590fb454 run 47875373057 failure avant tests: npm E404 @typescript-eslint/types 8.75.0; relance acceptée. Dernière CI certifiée 60/60. Politique préliminaire FR/EN/ES globale et indications de contact Pierre Lévesque 6f58b873f86e; traduction partielle titres, champs, consentements et navigation LeadForm 06fc90f99ea7. Reste options/catégories, erreurs, résumé, contrat langue ES, tests, politique complète (rétention, destinataires, coordonnées vérifiées), droits serveur et Coolify #11/LIVE. Aucun envoi ni fusion. Loi 25 non certifiée.
