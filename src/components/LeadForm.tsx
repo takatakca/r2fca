@@ -322,7 +322,7 @@ export function LeadForm() {
           Référence TAKATAK : <strong className="font-mono text-foreground">{acceptedReference}</strong>
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
-          Conservez cette référence pour votre suivi.
+          {tr("Conservez cette référence pour votre suivi.", "Keep this reference for follow-up.", "Conserve esta referencia para el seguimiento.")}
         </p>
       </div>
     );
@@ -358,7 +358,7 @@ export function LeadForm() {
             <div className="grid max-h-80 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
               {CATEGORIES.map((c) => (
                 <button
-                  key={label(c.label)}
+                  key={c.label}
                   type="button"
                   onClick={() => set("service")(c.label)}
                   aria-pressed={data.service === c.label}
@@ -368,7 +368,7 @@ export function LeadForm() {
                       : "border-border bg-card hover:border-primary/40"
                   }`}
                 >
-                  {c.label}
+                  {label(c.label)}
                 </button>
               ))}
             </div>
@@ -383,7 +383,7 @@ export function LeadForm() {
               onChange={(e) => set("description")(e.target.value)}
               rows={5}
               maxLength={4000}
-              placeholder="Ex. : Ma toilette est bouchée depuis ce matin..."
+              placeholder={tr("Ex. : Ma toilette est bouchée depuis ce matin...", "E.g. My toilet has been blocked since this morning...", "Ej.: Mi inodoro está atascado desde esta mañana...")}
               className={inputCls}
             />
             <p className="rounded-lg border border-border bg-secondary/40 px-4 py-3 text-sm text-muted-foreground">
@@ -412,7 +412,7 @@ export function LeadForm() {
                   aria-describedby="postal-help"
                   placeholder="H8N 1A1" className={inputCls} />
                 <p id="postal-help" className="mt-1 text-xs text-muted-foreground">
-                  Code postal canadien complet (ex. H8N 1A1).
+                  {tr("Code postal canadien complet (ex. H8N 1A1).", "Full Canadian postal code (e.g. H8N 1A1).", "Código postal canadiense completo (ej. H8N 1A1).")}
                 </p>
               </div>
               <div>
@@ -452,7 +452,7 @@ export function LeadForm() {
               </div>
             </div>
             <p className="text-sm text-muted-foreground">
-              Indiquez un numéro de téléphone ou un courriel valide (les deux sont facultatifs séparément).
+              {tr("Indiquez un numéro de téléphone ou un courriel valide (les deux sont facultatifs séparément).", "Enter a valid phone number or email (each is individually optional).", "Indique un teléfono o correo válido (cada uno es opcional por separado).")}
             </p>
             <div>
               <span className="mb-1.5 block text-sm font-semibold">{tr("Langue préférée", "Preferred language", "Idioma preferido")}</span>
