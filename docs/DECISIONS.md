@@ -98,3 +98,8 @@ Le parcours conserve seulement les noms explicitement utiles de campagne (`utm_s
 - Ententes juridiques, politiques publiées et gestion des cookies : **à valider**.
 
 Toute nouvelle décision significative doit être datée, motivée et reliée à un commit/PR dans ce fichier.
+
+
+## 2026-12-07 — Directives sitewide langues, inscription, aide et Loi 25
+Appliquer FR/EN/ES avec détection navigateur seulement au premier accès et préférence mémorisée; traduire les parcours essentiels. Le pop-up d'inscription exige un endpoint et un statut fiable de compte déjà inscrit; il reste bloqué tant que le parcours n'existe pas. Aucun montant/avantage de nouveau client n'a été trouvé dans les notes R2F consultées : ne rien inventer. L'aide flottante doit rester discrète en bas à droite et ne jamais masquer les CTA, particulièrement sur mobile. La Loi 25 exige une politique FR/EN, Pierre Lévesque nommé, consentement préalable aux traceurs non essentiels, finalités et exercice effectif des droits. Ne pas déclarer conforme avant preuves réelles. Aucun déploiement, achat, POST ou message externe. Détails : `docs/SITEWIDE_DIRECTIVES_2026-12-07.md`.
+
