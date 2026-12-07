@@ -143,3 +143,8 @@ Base contrôlée `2537dd6a930cd42a0667018ebb467166d9fe5067`. Code du correctif `
 4. Continuer les travaux indépendants sécurité et accessibilité sans publier de fausses fonctions ni perdre la séparation R2F/TAKATAK.
 5. Après validation, une fois cible R2F vérifiée et backend master approuvé/configuré, déployer la version autorisée, vérifier `/health`, `/health/integration`, TLS, SHA réellement servi et réception consultable d'un lead synthétique côté TAKATAK, puis documenter le rollback.
 
+
+
+## Nouvelle directive Matt — 2026-12-07 (sitewide + Loi 25)
+La directive de langue FR/EN/ES, pop-up d'inscription nouveau client, bulle d'aide mobile et Loi 25 est consignée dans [SITEWIDE_DIRECTIVES_2026-12-07.md](./SITEWIDE_DIRECTIVES_2026-12-07.md) et la file R2F-026 à R2F-029. Branche documentaire : `docs/r2f-sitewide-directives-20261207`. Le site public a été lu en français; Header source ne présente pas de sélecteur trilingue, LeadForm ne propose que FR/EN, aucune route de confidentialité/inscription n'a été trouvée par recherche ciblée, et aucun montant de rabais n'a été trouvé. Le lien « Aide » de navigation ne prouve pas une bulle flottante. Vérification visuelle mobile non effectuée. **Ne pas inventer d'offre ni de formulaire d'inscription.** La Loi 25 n'est pas certifiée; les informations d'entreprise, coordonnées du responsable, finalités, durées et sous-traitants doivent être confirmés avant publication d'une politique juridique. Aucun déploiement ni changement de production.
+
