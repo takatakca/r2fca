@@ -117,11 +117,19 @@ function PrivacyPreferences() {
   const [choice, setChoice] = useState<"granted" | "denied" | null>(null);
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    try {
-      const value = localStorage.getItem(TRACKING_CONSENT_KEY);
-      if (value === "granted" || value === "denied") setChoice(value);
-    } catch { /* fail closed */ }
+    function sync() {
+      let value: string | null = null;
+      try { value = localStorage.getItem(TRACKING_CONSENT_KEY); } catch { /* fail closed */ }
+      setChoice(value === "granted" || value === "denied" ? value : null);
+      if (value !== "granted") clearRequestEntryAttribution();
+    }
+    function onStorage(event: StorageEvent) {
+      if (event.key === TRACKING_CONSENT_KEY || event.key === null) sync();
+    }
+    sync();
     setReady(true);
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
   function save(value: "granted" | "denied") {
     try { localStorage.setItem(TRACKING_CONSENT_KEY, value); }
