@@ -8,7 +8,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportClientError } from "../lib/client-error-reporting";
@@ -112,6 +112,32 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function PrivacyPreferences() {
+  const [choice, setChoice] = useState<"granted" | "denied" | null>(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    try {
+      const value = localStorage.getItem("r2f-tracking-consent-v1");
+      if (value === "granted" || value === "denied") setChoice(value);
+    } catch { /* fail closed */ }
+    setReady(true);
+  }, []);
+  function save(value: "granted" | "denied") {
+    try { localStorage.setItem("r2f-tracking-consent-v1", value); }
+    catch { return; }
+    setChoice(value);
+  }
+  return <section aria-label="Confidentialité / Privacy / Privacidad" className="container-site border-t border-border py-4 text-sm">
+    <p>Mesure des campagnes facultative / Optional campaign measurement / Medición opcional de campañas.</p>
+    {ready && <div className="flex flex-wrap gap-2 py-2">
+      <button type="button" aria-pressed={choice === "denied"} onClick={() => save("denied")} className="btn-outline">Refuser ou retirer / Decline or withdraw / Rechazar o retirar</button>
+      <button type="button" aria-pressed={choice === "granted"} onClick={() => save("granted")} className="btn-outline">Accepter / Accept / Aceptar</button>
+    </div>}
+    <p>Responsable / Privacy officer / Responsable: Pierre Lévesque.</p>
+    <div className="flex justify-end py-2"><a href="/contact" className="btn-outline">Besoin d'aide? / Need help? / ¿Necesita ayuda?</a></div>
+  </section>;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
@@ -119,6 +145,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <PrivacyPreferences />
     </QueryClientProvider>
   );
 }
