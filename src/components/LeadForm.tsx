@@ -10,6 +10,7 @@ import {
   isValidR2FPhone,
   normalizeCanadianPostalCode,
   readRequestEntryAttribution,
+  hasTrackingConsent,
   sanitizeAttributionSearch,
   sanitizeReferrerOrigin,
   consumeContextualRequestDraft,
@@ -87,11 +88,6 @@ const URGENCY_TYPES: Record<string, R2FSubmission["project"]["urgency"]> = {
   "Dans les prochaines semaines": "weeks",
   "Je planifie seulement": "planning",
 };
-
-function hasTrackingConsent(): boolean {
-  try { return window.localStorage.getItem("r2f-tracking-consent-v1") === "granted"; }
-  catch { return false; }
-}
 
 function campaignAttribution(): R2FSubmission["attribution"] {
   if (typeof window === "undefined" || !hasTrackingConsent()) {
@@ -227,6 +223,13 @@ export function LeadForm() {
       return;
     }
 
+    // Never replay an attributed payload after withdrawal. Keep the original
+    // idempotency key and stop rather than risk duplicate requests.
+    if (requestPayloadRef.current && !hasTrackingConsent() &&
+        Object.values(requestPayloadRef.current.attribution).some(value => value !== null)) {
+      setSubmitError("Le consentement a été retiré. Pour éviter un doublon, contactez-nous pour vérifier la réception de votre demande avant un nouvel envoi.");
+      return;
+    }
     const requestId = requestIdRef.current ?? createRequestId();
     requestIdRef.current = requestId;
     setSubmitting(true);
