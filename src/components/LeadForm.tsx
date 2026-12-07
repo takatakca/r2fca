@@ -153,8 +153,8 @@ export function LeadForm() {
     return () => observer.disconnect();
   }, []);
   const tr = (fr: string, en: string, es: string) => locale === "es" ? es : locale === "en" ? en : fr;
-  const translations: Record<string, [string, string]> = {"J'ai un problème":["I have a problem","Tengo un problema"],"J'ai une urgence":["I have an emergency","Tengo una urgencia"],"J'ai un projet":["I have a project","Tengo un proyecto"],"J'ai besoin d'entretien":["I need maintenance","Necesito mantenimiento"],"Je cherche un service":["I need a service","Busco un servicio"],"Maison":["House","Casa"],"Condo":["Condo","Condominio"],"Duplex / Triplex":["Duplex / Triplex","Dúplex / Tríplex"],"Immeuble locatif":["Rental building","Edificio de alquiler"],"Commerce":["Business","Comercio"],"Autre":["Other","Otro"],"Maintenant / urgent":["Now / urgent","Ahora / urgente"],"Dans les prochains jours":["In the next few days","En los próximos días"],"Dans les prochaines semaines":["In the next few weeks","En las próximas semanas"],"Je planifie seulement":["Just planning","Solo estoy planificando"],"Votre besoin":["Your need","Su necesidad"],"Service":["Service","Servicio"],"Description":["Description","Descripción"],"Propriété":["Property","Propiedad"],"Emplacement":["Location","Ubicación"],"Délai":["Timing","Plazo"],"Contact":["Contact","Contacto"],"Confirmation":["Confirmation","Confirmación"],"Besoin":["Need","Necesidad"],"Lieu":["Location","Lugar"],"Courriel":["Email","Correo electrónico"]};
-  const label = (value: string) => { const pair = translations[value]; return pair ? tr(value, pair[0], pair[1]) : value; };
+  const translations: Record<string, [string, string]> = {...{"Urgence":["Emergency","Urgencia"],"Plomberie":["Plumbing","Fontanería"],"Électricité":["Electrical","Electricidad"],"Ménage":["Cleaning","Limpieza"],"Rénovation":["Renovation","Renovación"],"Chauffage & climatisation":["Heating & cooling","Calefacción y climatización"],"Toiture":["Roofing","Techos"],"Fondation":["Foundation","Cimientos"],"Portes & fenêtres":["Doors & windows","Puertas y ventanas"],"Peinture":["Painting","Pintura"],"Plancher":["Flooring","Pisos"],"Extérieur":["Outdoor","Exterior"],"Homme à tout faire":["Handyman","Reparaciones generales"],"Après-sinistre":["Disaster restoration","Restauración tras siniestros"],"Commercial":["Commercial","Comercial"],"Autres services":["Other services","Otros servicios"]},"J'ai un problème":["I have a problem","Tengo un problema"],"J'ai une urgence":["I have an emergency","Tengo una urgencia"],"J'ai un projet":["I have a project","Tengo un proyecto"],"J'ai besoin d'entretien":["I need maintenance","Necesito mantenimiento"],"Je cherche un service":["I need a service","Busco un servicio"],"Maison":["House","Casa"],"Condo":["Condo","Condominio"],"Duplex / Triplex":["Duplex / Triplex","Dúplex / Tríplex"],"Immeuble locatif":["Rental building","Edificio de alquiler"],"Commerce":["Business","Comercio"],"Autre":["Other","Otro"],"Maintenant / urgent":["Now / urgent","Ahora / urgente"],"Dans les prochains jours":["In the next few days","En los próximos días"],"Dans les prochaines semaines":["In the next few weeks","En las próximas semanas"],"Je planifie seulement":["Just planning","Solo estoy planificando"],"Votre besoin":["Your need","Su necesidad"],"Service":["Service","Servicio"],"Description":["Description","Descripción"],"Propriété":["Property","Propiedad"],"Emplacement":["Location","Ubicación"],"Délai":["Timing","Plazo"],"Contact":["Contact","Contacto"],"Confirmation":["Confirmation","Confirmación"],"Besoin":["Need","Necesidad"],"Lieu":["Location","Lugar"],"Courriel":["Email","Correo electrónico"]};
+  const label = (value: string = "") => { const pair = translations[value]; return pair ? tr(value, pair[0], pair[1]) : value; };
   const [step, setStep] = useState(0);
   const [data, setData] = useState<Data>(initial);
   const [submitting, setSubmitting] = useState(false);
@@ -230,7 +230,7 @@ export function LeadForm() {
     const urgency = URGENCY_TYPES[data.timing];
 
     if (!needType || !propertyType || !urgency || !data.contactConsent) {
-      setSubmitError("Certaines informations de la demande sont incomplètes.");
+      setSubmitError(tr("Certaines informations de la demande sont incomplètes.", "Some request information is incomplete.", "Faltan datos de la solicitud."));
       return;
     }
 
@@ -238,7 +238,7 @@ export function LeadForm() {
     // idempotency key and stop rather than risk duplicate requests.
     if (requestPayloadRef.current && !hasTrackingConsent() &&
         Object.values(requestPayloadRef.current.attribution).some(value => value !== null)) {
-      setSubmitError("Le consentement a été retiré. Pour éviter un doublon, contactez-nous pour vérifier la réception de votre demande avant un nouvel envoi.");
+      setSubmitError(tr("Le consentement a été retiré. Pour éviter un doublon, contactez-nous pour vérifier la réception de votre demande avant un nouvel envoi.", "Consent was withdrawn. Contact us to verify receipt before resending to avoid duplicates.", "Se retiró el consentimiento. Contáctenos para verificar la recepción antes de reenviar y evitar duplicados."));
       return;
     }
     const requestId = requestIdRef.current ?? createRequestId();
@@ -288,14 +288,14 @@ export function LeadForm() {
     if (!result.ok) {
       setSubmitError(
         result.code === "not_configured"
-          ? "Le service de réception des demandes n'est pas encore disponible. Votre demande n'a pas été transmise. Vous pouvez nous contacter par téléphone."
+          ? tr("Le service de réception des demandes n'est pas encore disponible. Votre demande n'a pas été transmise. Vous pouvez nous contacter par téléphone.", "Request intake is unavailable. Your request was not sent. Please contact us by phone.", "La recepción de solicitudes no está disponible. Su solicitud no se envió. Contáctenos por teléfono.")
           : result.code === "conflict"
-            ? "Cette demande a changé durant l'envoi. Revenez à une étape précédente, vérifiez vos informations, puis réessayez."
+            ? tr("Cette demande a changé durant l'envoi. Revenez à une étape précédente, vérifiez vos informations, puis réessayez.", "This request changed during submission. Go back, check your information and retry.", "La solicitud cambió durante el envío. Retroceda, revise los datos e inténtelo de nuevo.")
             : result.code === "rate_limited"
-              ? "Le service reçoit trop de demandes pour le moment. Réessayez plus tard."
+              ? tr("Le service reçoit trop de demandes pour le moment. Réessayez plus tard.", "Too many requests. Try again later.", "Demasiadas solicitudes. Inténtelo más tarde.")
               : result.retryable
-                ? "Le serveur n'a pas confirmé la réception. Réessayez sans modifier votre demande pour éviter les doublons."
-                : "La demande a été refusée. Vérifiez vos informations et réessayez.",
+                ? tr("Le serveur n'a pas confirmé la réception. Réessayez sans modifier votre demande pour éviter les doublons.", "The server did not confirm receipt. Retry without changing your request to avoid duplicates.", "El servidor no confirmó la recepción. Reintente sin modificar la solicitud para evitar duplicados.")
+                : tr("La demande a été refusée. Vérifiez vos informations et réessayez.", "The request was rejected. Check your information and retry.", "Se rechazó la solicitud. Revise sus datos e inténtelo de nuevo."),
       );
       return;
     }
@@ -358,7 +358,7 @@ export function LeadForm() {
             <div className="grid max-h-80 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
               {CATEGORIES.map((c) => (
                 <button
-                  key={c.label}
+                  key={label(c.label)}
                   type="button"
                   onClick={() => set("service")(c.label)}
                   aria-pressed={data.service === c.label}
@@ -527,10 +527,10 @@ export function LeadForm() {
                 ["Délai", data.timing],
                 ["Contact", `${data.firstName} ${data.lastName} — ${data.phone}`],
                 ["Courriel", data.email],
-              ].map(([k, v]) => (
+              ].map(([k = "", v = ""]) => (
                 <div key={k} className="flex gap-3">
                   <dt className="w-28 shrink-0 font-semibold text-muted-foreground">{label(k)}</dt>
-                  <dd className="text-foreground">{(["Besoin", "Propriété", "Délai"].includes(k) ? label(v) : v) || "—"}</dd>
+                  <dd className="text-foreground">{(["Besoin", "Service", "Propriété", "Délai"].includes(k) ? label(v) : v) || "—"}</dd>
                 </div>
               ))}
             </dl>
