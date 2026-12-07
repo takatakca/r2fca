@@ -86,3 +86,15 @@ Ordre : P0 (bloquant) → P1 → P2. Ne pas marquer `done` sans preuve GitHub/CI
 3. Poursuivre la première tâche marquée en cours, sinon choisir la première P0 non bloquée.
 4. Modifier, vérifier, commit, pousser; mettre à jour cette file et `AGENT_HANDOFF.md`.
 5. Pour les opérations bloquées, documenter les prérequis réels et continuer les tâches indépendantes.
+
+
+## Directives sitewide de Matt — 2026-12-07
+| ID | Priorité | État factuel | Critère de réussite |
+| --- | --- | --- | --- |
+| R2F-026 | P1 | À implémenter | Sélecteur FR/EN/ES toujours visible; langue navigateur par défaut; préférence mémorisée; parcours essentiels traduits |
+| R2F-027 | P1 | Bloqué — inscription et offre non documentées | Pop-up trilingue relié à une vraie inscription; jamais affiché aux inscrits; montant/avantage uniquement depuis notes commerciales approuvées (aucun trouvé dans les notes R2F consultées) |
+| R2F-028 | P1 | À implémenter | Bulle d'aide discrète en bas à droite; tests viewport mobile prouvant l'absence de chevauchement avec téléphone/demande/achat |
+| R2F-029 | P0 | NON CERTIFIÉ — Loi 25 | Politique FR/EN, Pierre Lévesque nommé, consentement préalable des traceurs non essentiels, finalités, droits fonctionnels et formulaires conformes; preuves de production à conserver |
+
+Détails et constats : [SITEWIDE_DIRECTIVES_2026-12-07.md](./SITEWIDE_DIRECTIVES_2026-12-07.md). Aucun changement LIVE, aucun achat, aucun POST ou envoi externe. L'outil web a pu lire la page d'accueil publique en français; les routes de confidentialité demandées n'ont pas été accessibles et la vérification mobile visuelle n'a pas été faite.
+
