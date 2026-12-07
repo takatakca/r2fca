@@ -20,6 +20,7 @@ vi.mock("@tanstack/react-router", async () => {
 
 afterEach(() => {
   cleanup();
+  document.documentElement.lang = "fr";
   vi.clearAllMocks();
   window.sessionStorage.clear();
 });
@@ -83,5 +84,19 @@ describe("R2F request retries", () => {
     expect(submitMock.mock.calls[0]?.[0]?.data?.contact?.email).toBe("marie@example.test");
     expect(submitMock.mock.calls[0]?.[0]?.data?.project?.postalCode).toBe("H8N 1A1");
     expect(navigateMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("lead form language display", () => {
+  it.each([
+    ["fr", "J'ai un problème", "Continuer", "Plomberie"],
+    ["en", "I have a problem", "Continue", "Plumbing"],
+    ["es", "Tengo un problema", "Continuar", "Fontanería"],
+  ])("renders need and service choices in %s", (lang, need, nextLabel, service) => {
+    document.documentElement.lang = lang;
+    render(<LeadForm />);
+    fireEvent.click(screen.getByRole("button", { name: need }));
+    fireEvent.click(screen.getByRole("button", { name: nextLabel }));
+    expect(screen.getByRole("button", { name: service })).toBeTruthy();
   });
 });
