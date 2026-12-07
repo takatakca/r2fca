@@ -1,6 +1,6 @@
 # Work log
 
-- 2026-12-07 | ChatGPT | PR #15 | active | retrait inter-onglets et audit serveur | CI et relève
+- 2026-12-07 | ChatGPT | PR #15 | PR #15 correctifs poussés | CI 55/57 ancienne, retrait inter-onglets, serveur fail closed | CI nouvelle, tests serveur, politique et traductions
 
 - 2026-12-07 | ChatGPT | PR #15 | code et tests poussés, CI non vérifiée | consentement capture/retrait/réessais | audit serveur, politique, traductions, Drive quota et LIVE
 
