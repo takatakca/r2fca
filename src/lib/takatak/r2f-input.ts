@@ -176,3 +176,20 @@ export function consumeContextualRequestDraft(): ContextualRequestDraft | null {
     return null;
   }
 }
+
+export type TrackingChoice = "granted" | "denied" | null;
+export function subscribeTrackingChoice(onChoice: (choice: TrackingChoice) => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  function sync() {
+    let value: string | null = null;
+    try { value = window.localStorage.getItem(TRACKING_CONSENT_KEY); } catch { /* fail closed */ }
+    if (value !== "granted") clearRequestEntryAttribution();
+    onChoice(value === "granted" || value === "denied" ? value : null);
+  }
+  function onStorage(event: StorageEvent) {
+    if (event.key === TRACKING_CONSENT_KEY || event.key === null) sync();
+  }
+  sync();
+  window.addEventListener("storage", onStorage);
+  return () => window.removeEventListener("storage", onStorage);
+}
