@@ -121,3 +121,6 @@ CI 307520601d2d certifiée run 47870556076 success, 60/60, 13 fichiers, build OK
 
 ## Rotation 12:43 — 2026-12-07
 Drive 12:09 relu. CI e874590fb454 run 47875373057 failure avant tests: npm E404 @typescript-eslint/types 8.75.0; relance acceptée. Dernière CI certifiée 60/60. Politique préliminaire FR/EN/ES globale et indications de contact Pierre Lévesque 6f58b873f86e; traduction partielle titres, champs, consentements et navigation LeadForm 06fc90f99ea7. Reste options/catégories, erreurs, résumé, contrat langue ES, tests, politique complète (rétention, destinataires, coordonnées vérifiées), droits serveur et Coolify #11/LIVE. Aucun envoi ni fusion. Loi 25 non certifiée.
+
+## Rotation 13:04 — 2026-12-07
+Lecture directe des commits complets 307520601d2d, e874590fb454 et 6b68cabfc8b1 réussie; CI 47870556076 success 60/60, relance 47875373057 success 61/61, 47882380457 success 61/61 et build OK. Issue #11 ouverte. Contrat local preferredLanguage fr/en uniquement, ES maître non confirmé; aucune modification du contrat. Traduction options stables et résumé partiel fcc58a456213, CI à vérifier. Reste catégories, erreurs, politique complète, droits serveur, Coolify/LIVE. Drive lecture 429 quota, synchronisation à réessayer. Aucun envoi ni fusion.
