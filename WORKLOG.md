@@ -1,6 +1,6 @@
 # Work log
 
-- 2026-12-07 | ChatGPT | PR #15 | active | CI npm 404, politique trilingue | relève
+- 2026-12-07 | ChatGPT | PR #15 | PR #15 | CI npm 404 relancée, politique préliminaire et traductions partielles | CI, droits, options et LIVE
 
 - 2026-12-07 | ChatGPT | PR #15 | PR #15 | CI 60/60, test retrait inter-onglets ajouté | CI nouvelle, traductions et politique
 
