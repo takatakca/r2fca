@@ -169,3 +169,6 @@ Drive 12:09 relu. CI e874590fb454 run 47875373057 failure avant tests: npm E404 
 
 ## Rotation 13:04 — 2026-12-07
 Lecture directe des commits complets 307520601d2d, e874590fb454 et 6b68cabfc8b1 réussie; CI 47870556076 success 60/60, relance 47875373057 success 61/61, 47882380457 success 61/61 et build OK. Issue #11 ouverte. Contrat local preferredLanguage fr/en uniquement, ES maître non confirmé; aucune modification du contrat. Traduction options stables et résumé partiel fcc58a456213, CI à vérifier. Reste catégories, erreurs, politique complète, droits serveur, Coolify/LIVE. Drive lecture 429 quota, synchronisation à réessayer. Aucun envoi ni fusion.
+
+## Rotation 13:49 — 2026-12-07
+PR #15 branche docs/r2f-sitewide-directives-20261207, main 3c2b110059ca, comparaison ahead 74/behind 0 avant modifications. CI ef73527b201d run 47886462963 failure typecheck TS2345 quatre erreurs string|undefined LeadForm. Correctif et traduction 16 catégories, erreurs et résumé a54bdbe979e5 sur branche PR; CI à vérifier. Drive 13:04 relu. Contrat maître ES non vérifié, politique complète et droits serveur non implémentés, Coolify/LIVE non certifiés. Aucun envoi ni fusion.
