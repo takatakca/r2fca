@@ -40,12 +40,12 @@ const initial: Data = {
   contactConsent: false, marketingConsent: false,
 };
 
-function OptionGrid({ options, value, onChange }: { options: string[]; value: string; onChange: (v: string) => void }) {
+function OptionGrid({ options, value, onChange, label = (v: string) => v }: { options: string[]; value: string; onChange: (v: string) => void; label?: (v: string) => string }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {options.map((o) => (
         <button
-          key={o}
+          key={label(o)}
           type="button"
           onClick={() => onChange(o)}
           aria-pressed={value === o}
@@ -153,6 +153,8 @@ export function LeadForm() {
     return () => observer.disconnect();
   }, []);
   const tr = (fr: string, en: string, es: string) => locale === "es" ? es : locale === "en" ? en : fr;
+  const translations: Record<string, [string, string]> = {"J'ai un problème":["I have a problem","Tengo un problema"],"J'ai une urgence":["I have an emergency","Tengo una urgencia"],"J'ai un projet":["I have a project","Tengo un proyecto"],"J'ai besoin d'entretien":["I need maintenance","Necesito mantenimiento"],"Je cherche un service":["I need a service","Busco un servicio"],"Maison":["House","Casa"],"Condo":["Condo","Condominio"],"Duplex / Triplex":["Duplex / Triplex","Dúplex / Tríplex"],"Immeuble locatif":["Rental building","Edificio de alquiler"],"Commerce":["Business","Comercio"],"Autre":["Other","Otro"],"Maintenant / urgent":["Now / urgent","Ahora / urgente"],"Dans les prochains jours":["In the next few days","En los próximos días"],"Dans les prochaines semaines":["In the next few weeks","En las próximas semanas"],"Je planifie seulement":["Just planning","Solo estoy planificando"],"Votre besoin":["Your need","Su necesidad"],"Service":["Service","Servicio"],"Description":["Description","Descripción"],"Propriété":["Property","Propiedad"],"Emplacement":["Location","Ubicación"],"Délai":["Timing","Plazo"],"Contact":["Contact","Contacto"],"Confirmation":["Confirmation","Confirmación"],"Besoin":["Need","Necesidad"],"Lieu":["Location","Lugar"],"Courriel":["Email","Correo electrónico"]};
+  const label = (value: string) => { const pair = translations[value]; return pair ? tr(value, pair[0], pair[1]) : value; };
   const [step, setStep] = useState(0);
   const [data, setData] = useState<Data>(initial);
   const [submitting, setSubmitting] = useState(false);
@@ -331,7 +333,7 @@ export function LeadForm() {
       {/* Progress */}
       <div className="mb-8">
         <div className="mb-2 flex items-center justify-between text-xs font-semibold text-muted-foreground">
-          <span>Étape {step + 1} de 8 — {STEPS[step]}</span>
+          <span>{tr("Étape", "Step", "Paso")} {step + 1} {tr("de", "of", "de")} 8 — {label(STEPS[step])}</span>
           <span>{Math.round(((step + 1) / 8) * 100)}%</span>
         </div>
         <div className="h-2 overflow-hidden rounded-full bg-secondary">
@@ -346,7 +348,7 @@ export function LeadForm() {
         {step === 0 && (
           <div className="space-y-5">
             <h2 className="text-2xl font-bold">{tr("Comment peut-on vous aider?", "How can we help?", "¿Cómo podemos ayudarle?")}</h2>
-            <OptionGrid options={NEEDS} value={data.need} onChange={set("need")} />
+            <OptionGrid label={label} options={NEEDS} value={data.need} onChange={set("need")} />
           </div>
         )}
 
@@ -393,7 +395,7 @@ export function LeadForm() {
         {step === 3 && (
           <div className="space-y-5">
             <h2 className="text-2xl font-bold">{tr("Quel type de propriété?", "What type of property?", "¿Qué tipo de propiedad?")}</h2>
-            <OptionGrid options={PROPERTIES} value={data.property} onChange={set("property")} />
+            <OptionGrid label={label} options={PROPERTIES} value={data.property} onChange={set("property")} />
           </div>
         )}
 
@@ -424,7 +426,7 @@ export function LeadForm() {
         {step === 5 && (
           <div className="space-y-5">
             <h2 className="text-2xl font-bold">{tr("Quand avez-vous besoin d'aide?", "When do you need help?", "¿Cuándo necesita ayuda?")}</h2>
-            <OptionGrid options={TIMING} value={data.timing} onChange={set("timing")} />
+            <OptionGrid label={label} options={TIMING} value={data.timing} onChange={set("timing")} />
           </div>
         )}
 
@@ -527,8 +529,8 @@ export function LeadForm() {
                 ["Courriel", data.email],
               ].map(([k, v]) => (
                 <div key={k} className="flex gap-3">
-                  <dt className="w-28 shrink-0 font-semibold text-muted-foreground">{k}</dt>
-                  <dd className="text-foreground">{v || "—"}</dd>
+                  <dt className="w-28 shrink-0 font-semibold text-muted-foreground">{label(k)}</dt>
+                  <dd className="text-foreground">{(["Besoin", "Propriété", "Délai"].includes(k) ? label(v) : v) || "—"}</dd>
                 </div>
               ))}
             </dl>
