@@ -1,5 +1,7 @@
 # Work log
 
+- 2026-12-07 | ChatGPT | PR #15 | active | Sélecteur FR/EN/ES et consentement préalable | code puis CI et relève
+
 - 2026-12-07 | ChatGPT (GPT-6) pour Taktak | docs/r2f-sitewide-directives-20261207 → PR à ouvrir | documentation créée, fonctionnalités sitewide non publiées | Vérification publique accueil r2f.ca (français); inspection Header/LeadForm; aucun montant de rabais ni route privacy/inscription confirmé; note des exigences FR/EN/ES, popup, aide mobile et Loi 25 | prochaine étape : concevoir/implémenter les fonctions essentielles sur branche dédiée; inscription/avantage et détails juridiques à confirmer; aucune publication LIVE ni action externe
 
 
