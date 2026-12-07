@@ -118,3 +118,6 @@ Le job CI a réussi **ET** le service cible déclare la version SHA exacte **ET*
 - Pipeline : `.github/workflows/ci.yml`, `.github/workflows/coolify-deploy.yml`
 - Restrictions/master : [TAKATAK_INTEGRATION.md](./TAKATAK_INTEGRATION.md)
 - Relève : [AGENT_HANDOFF.md](./AGENT_HANDOFF.md)
+
+## Rotation 10:49 — 2026-12-07
+Code poussé PR #15 : Header FR/EN/ES avec préférence locale et navigateur (a9964b586cc3); attribution LeadForm refusée par défaut (46c006684791); retrait des liens Google Fonts du root (a999e7778ee2); préférences globales et lien aide non superposé en flux (21d1ea186278). CI non certifiée, aucun LIVE. Reste : traductions parcours, audit capture attribution en amont et réessais, tests consentement/retrait, politique FR/EN et droits serveur, vraie bulle mobile, Auth et popup sans montant inventé. Issue #11 ouverte, cible Coolify/rollback non vérifiés. Aucune fusion ni envoi. Prochaine action : auditer r2f-input et capture attribution, ajouter tests puis vérifier CI exacte. Loi 25 non certifiée.
