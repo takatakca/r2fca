@@ -144,6 +144,15 @@ function createRequestId(): string {
 }
 
 export function LeadForm() {
+  const [locale, setLocale] = useState("fr");
+  useEffect(() => {
+    const sync = () => setLocale(document.documentElement.lang.slice(0, 2));
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    return () => observer.disconnect();
+  }, []);
+  const tr = (fr: string, en: string, es: string) => locale === "es" ? es : locale === "en" ? en : fr;
   const [step, setStep] = useState(0);
   const [data, setData] = useState<Data>(initial);
   const [submitting, setSubmitting] = useState(false);
@@ -306,7 +315,7 @@ export function LeadForm() {
     return (
       <div className="mx-auto w-full max-w-2xl rounded-xl border border-border bg-card p-8 text-center" role="status">
         <CheckCircle2 className="mx-auto h-12 w-12 text-accent" aria-hidden="true" />
-        <h2 className="mt-4 text-2xl font-extrabold">Votre demande a été reçue.</h2>
+        <h2 className="mt-4 text-2xl font-extrabold">{tr("Votre demande a été reçue.", "Your request has been received.", "Hemos recibido su solicitud.")}</h2>
         <p className="mt-3 text-muted-foreground">
           Référence TAKATAK : <strong className="font-mono text-foreground">{acceptedReference}</strong>
         </p>
@@ -336,14 +345,14 @@ export function LeadForm() {
       <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
         {step === 0 && (
           <div className="space-y-5">
-            <h2 className="text-2xl font-bold">Comment peut-on vous aider?</h2>
+            <h2 className="text-2xl font-bold">{tr("Comment peut-on vous aider?", "How can we help?", "¿Cómo podemos ayudarle?")}</h2>
             <OptionGrid options={NEEDS} value={data.need} onChange={set("need")} />
           </div>
         )}
 
         {step === 1 && (
           <div className="space-y-5">
-            <h2 className="text-2xl font-bold">Quel type de service?</h2>
+            <h2 className="text-2xl font-bold">{tr("Quel type de service?", "What type of service?", "¿Qué tipo de servicio?")}</h2>
             <div className="grid max-h-80 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
               {CATEGORIES.map((c) => (
                 <button
@@ -366,7 +375,7 @@ export function LeadForm() {
 
         {step === 2 && (
           <div className="space-y-5">
-            <h2 className="text-2xl font-bold">Décrivez votre besoin</h2>
+            <h2 className="text-2xl font-bold">{tr("Décrivez votre besoin", "Describe your need", "Describa su necesidad")}</h2>
             <textarea
               value={data.description}
               onChange={(e) => set("description")(e.target.value)}
@@ -383,17 +392,17 @@ export function LeadForm() {
 
         {step === 3 && (
           <div className="space-y-5">
-            <h2 className="text-2xl font-bold">Quel type de propriété?</h2>
+            <h2 className="text-2xl font-bold">{tr("Quel type de propriété?", "What type of property?", "¿Qué tipo de propiedad?")}</h2>
             <OptionGrid options={PROPERTIES} value={data.property} onChange={set("property")} />
           </div>
         )}
 
         {step === 4 && (
           <div className="space-y-5">
-            <h2 className="text-2xl font-bold">Où avez-vous besoin du service?</h2>
+            <h2 className="text-2xl font-bold">{tr("Où avez-vous besoin du service?", "Where do you need service?", "¿Dónde necesita el servicio?")}</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="postal" className="mb-1.5 block text-sm font-semibold">Code postal</label>
+                <label htmlFor="postal" className="mb-1.5 block text-sm font-semibold">{tr("Code postal", "Postal code", "Código postal")}</label>
                 <input id="postal" value={data.postal} onChange={(e) => set("postal")(e.target.value.toUpperCase().slice(0, 12))}
                   onBlur={() => set("postal")(normalizeCanadianPostalCode(data.postal))}
                   autoComplete="postal-code"
@@ -405,7 +414,7 @@ export function LeadForm() {
                 </p>
               </div>
               <div>
-                <label htmlFor="city" className="mb-1.5 block text-sm font-semibold">Ville</label>
+                <label htmlFor="city" className="mb-1.5 block text-sm font-semibold">{tr("Ville", "City", "Ciudad")}</label>
                 <input id="city" value={data.city} onChange={(e) => set("city")(e.target.value)} maxLength={120} autoComplete="address-level2" placeholder="LaSalle" className={inputCls} />
               </div>
             </div>
@@ -414,29 +423,29 @@ export function LeadForm() {
 
         {step === 5 && (
           <div className="space-y-5">
-            <h2 className="text-2xl font-bold">Quand avez-vous besoin d'aide?</h2>
+            <h2 className="text-2xl font-bold">{tr("Quand avez-vous besoin d'aide?", "When do you need help?", "¿Cuándo necesita ayuda?")}</h2>
             <OptionGrid options={TIMING} value={data.timing} onChange={set("timing")} />
           </div>
         )}
 
         {step === 6 && (
           <div className="space-y-5">
-            <h2 className="text-2xl font-bold">Comment peut-on vous joindre?</h2>
+            <h2 className="text-2xl font-bold">{tr("Comment peut-on vous joindre?", "How can we contact you?", "¿Cómo podemos contactarle?")}</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="fn" className="mb-1.5 block text-sm font-semibold">Prénom</label>
+                <label htmlFor="fn" className="mb-1.5 block text-sm font-semibold">{tr("Prénom", "First name", "Nombre")}</label>
                 <input id="fn" value={data.firstName} onChange={(e) => set("firstName")(e.target.value)} maxLength={80} className={inputCls} autoComplete="given-name" />
               </div>
               <div>
-                <label htmlFor="ln" className="mb-1.5 block text-sm font-semibold">Nom</label>
+                <label htmlFor="ln" className="mb-1.5 block text-sm font-semibold">{tr("Nom", "Last name", "Apellido")}</label>
                 <input id="ln" value={data.lastName} onChange={(e) => set("lastName")(e.target.value)} maxLength={80} className={inputCls} autoComplete="family-name" />
               </div>
               <div>
-                <label htmlFor="ph" className="mb-1.5 block text-sm font-semibold">Téléphone</label>
+                <label htmlFor="ph" className="mb-1.5 block text-sm font-semibold">{tr("Téléphone", "Phone", "Teléfono")}</label>
                 <input id="ph" type="tel" value={data.phone} onChange={(e) => set("phone")(e.target.value)} maxLength={40} placeholder="514 000 0000" className={inputCls} autoComplete="tel" />
               </div>
               <div>
-                <label htmlFor="em" className="mb-1.5 block text-sm font-semibold">Courriel</label>
+                <label htmlFor="em" className="mb-1.5 block text-sm font-semibold">{tr("Courriel", "Email", "Correo electrónico")}</label>
                 <input id="em" type="email" value={data.email} onChange={(e) => set("email")(e.target.value)} maxLength={254} placeholder="vous@exemple.com" className={inputCls} autoComplete="email" />
               </div>
             </div>
@@ -444,7 +453,7 @@ export function LeadForm() {
               Indiquez un numéro de téléphone ou un courriel valide (les deux sont facultatifs séparément).
             </p>
             <div>
-              <span className="mb-1.5 block text-sm font-semibold">Langue préférée</span>
+              <span className="mb-1.5 block text-sm font-semibold">{tr("Langue préférée", "Preferred language", "Idioma preferido")}</span>
               <div className="flex gap-3">
                 {LANGS.map((l) => (
                   <button
@@ -476,7 +485,7 @@ export function LeadForm() {
                   className="mt-0.5 h-4 w-4 accent-[var(--accent)]"
                 />
                 <span>
-                  J'autorise R2F à utiliser les renseignements fournis pour traiter ma demande et me contacter à ce sujet.
+                  {tr("J'autorise R2F à utiliser les renseignements fournis pour traiter ma demande et me contacter à ce sujet.", "I authorize R2F to use the information provided to process my request and contact me about it.", "Autorizo a R2F a utilizar los datos proporcionados para gestionar mi solicitud y contactarme al respecto.")}
                 </span>
               </label>
               <label className="flex items-start gap-3 text-sm text-muted-foreground">
@@ -504,7 +513,7 @@ export function LeadForm() {
           <div className="space-y-5">
             <div className="flex items-center gap-3">
               <CheckCircle2 className="h-8 w-8 text-accent" />
-              <h2 className="text-2xl font-bold">Votre demande est prête.</h2>
+              <h2 className="text-2xl font-bold">{tr("Votre demande est prête.", "Your request is ready.", "Su solicitud está lista.")}</h2>
             </div>
             <dl className="space-y-3 rounded-lg border border-border bg-secondary/50 p-5 text-sm">
               {[
@@ -539,7 +548,7 @@ export function LeadForm() {
             disabled={step === 0 || submitting}
             className="btn-outline disabled:opacity-40"
           >
-            <ArrowLeft className="h-4 w-4" /> Retour
+            <ArrowLeft className="h-4 w-4" /> {tr("Retour", "Back", "Atrás")}
           </button>
           <button
             type="button"
@@ -548,10 +557,10 @@ export function LeadForm() {
             className="btn-cta disabled:opacity-40"
           >
             {submitting
-              ? "Envoi en cours..."
+              ? tr("Envoi en cours...", "Sending...", "Enviando...")
               : step === 7
-                ? "Envoyer ma demande"
-                : "Continuer"}{" "}
+                ? tr("Envoyer ma demande", "Send my request", "Enviar mi solicitud")
+                : tr("Continuer", "Continue", "Continuar")}{" "}
             <ArrowRight className="h-4 w-4" />
           </button>
         </div>
