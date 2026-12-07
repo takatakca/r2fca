@@ -88,8 +88,13 @@ const URGENCY_TYPES: Record<string, R2FSubmission["project"]["urgency"]> = {
   "Je planifie seulement": "planning",
 };
 
+function hasTrackingConsent(): boolean {
+  try { return window.localStorage.getItem("r2f-tracking-consent-v1") === "granted"; }
+  catch { return false; }
+}
+
 function campaignAttribution(): R2FSubmission["attribution"] {
-  if (typeof window === "undefined") {
+  if (typeof window === "undefined" || !hasTrackingConsent()) {
     return {
       sourcePage: null,
       referrer: null,
