@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 
+import { clearRequestEntryAttribution, TRACKING_CONSENT_KEY } from "../lib/takatak/r2f-input";
 import appCss from "../styles.css?url";
 import { reportClientError } from "../lib/client-error-reporting";
 
@@ -117,14 +118,15 @@ function PrivacyPreferences() {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     try {
-      const value = localStorage.getItem("r2f-tracking-consent-v1");
+      const value = localStorage.getItem(TRACKING_CONSENT_KEY);
       if (value === "granted" || value === "denied") setChoice(value);
     } catch { /* fail closed */ }
     setReady(true);
   }, []);
   function save(value: "granted" | "denied") {
-    try { localStorage.setItem("r2f-tracking-consent-v1", value); }
+    try { localStorage.setItem(TRACKING_CONSENT_KEY, value); }
     catch { return; }
+    if (value === "denied") clearRequestEntryAttribution();
     setChoice(value);
   }
   return <section aria-label="Confidentialité / Privacy / Privacidad" className="container-site border-t border-border py-4 text-sm">
