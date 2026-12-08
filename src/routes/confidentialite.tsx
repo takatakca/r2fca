@@ -106,7 +106,7 @@ function PrivacyRequestPage() {
   const [verificationSent, setVerificationSent] = useState(false);
   const [reference, setReference] = useState("");
   const [status, setStatus] = useState("");
-  const [records, setRecords] = useState<Record<string, unknown>[]>([]);
+  const [records, setRecords] = useState<unknown[]>([]);
   const [manual, setManual] = useState(false);
   const t = COPY[language];
 
@@ -145,7 +145,7 @@ function PrivacyRequestPage() {
     setReference(typeof data["reference"] === "string" ? data["reference"] : "");
     setStatus(typeof data["status"] === "string" ? data["status"] : "received");
     setManual(data["requiresManualCompletion"] === true);
-    setRecords(Array.isArray(data["records"]) ? data["records"].filter((item): item is Record<string, unknown> => typeof item === "object" && item !== null && !Array.isArray(item)) : []);
+    setRecords(Array.isArray(data["records"]) ? data["records"] : []);
   }
 
   return (
