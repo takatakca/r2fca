@@ -127,7 +127,7 @@ function PrivacyRequestPage() {
     const result = await requestR2FPrivacyCode({ data: { email, language } }).catch(() => ({ ok: false as const, code: "temporarily_unavailable" as const, retryable: true }));
     setBusy(false);
     if (!result.ok) { setError(t.error); return; }
-    const id = result.data.challengeId;
+    const id = result.data["challengeId"];
     if (typeof id !== "string") { setError(t.error); return; }
     setChallengeId(id);
     setVerificationSent(true);
@@ -142,10 +142,10 @@ function PrivacyRequestPage() {
     setBusy(false);
     if (!result.ok) { setError(t.error); return; }
     const data = result.data;
-    setReference(typeof data.reference === "string" ? data.reference : "");
-    setStatus(typeof data.status === "string" ? data.status : "received");
-    setManual(data.requiresManualCompletion === true);
-    setRecords(Array.isArray(data.records) ? data.records as Record<string, unknown>[] : []);
+    setReference(typeof data["reference"] === "string" ? data["reference"] : "");
+    setStatus(typeof data["status"] === "string" ? data["status"] : "received");
+    setManual(data["requiresManualCompletion"] === true);
+    setRecords(Array.isArray(data["records"]) ? data["records"].filter((item): item is Record<string, unknown> => typeof item === "object" && item !== null && !Array.isArray(item)) : []);
   }
 
   return (
