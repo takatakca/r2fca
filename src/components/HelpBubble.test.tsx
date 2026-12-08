@@ -27,7 +27,7 @@ describe("R2F floating help bubble", () => {
   it("opens contact actions above the bottom safe area", () => {
     render(<HelpBubble />);
     const button = screen.getByRole("button", { name: "Besoin d'aide?" });
-    expect(button.parentElement?.getAttribute("style")).toContain("5rem");
+    expect(button.closest("div.fixed")?.className).toContain("bottom-20");
     fireEvent.click(button);
     expect(screen.getByRole("heading", { name: "Comment pouvons-nous vous aider?" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Nous contacter" }).getAttribute("href")).toBe("/contact");
