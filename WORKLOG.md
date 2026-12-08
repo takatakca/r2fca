@@ -1,5 +1,7 @@
 # Work log
 
+- 2026-12-07 | ChatGPT | PR #15 | PR #15 | CI verte et route export lue | API droits individuels
+
 - 2026-12-07 | ChatGPT | PR #15 | PR #15 | audit SEO permissions et CI documentaire | API identité et droits serveur
 
 - 2026-12-07 | ChatGPT | PR #15 | PR #15 | CI 64/64, concurrent actualisé, coordination #538 | droits serveur et LIVE
