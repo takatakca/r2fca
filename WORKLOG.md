@@ -1,5 +1,7 @@
 # Work log
 
+- 2026-12-08 | ChatGPT @ Chat | feat/r2f-privacy-client-20261208 → PR #16 (draft) | active | privacy rights page, Spanish language, global help bubble; CI 47996886368 in progress | certify R2F + master PR #544, staff workflow/retention/runtime gates
+
 - 2026-12-07 | ChatGPT | PR #15 | PR #15 | CI verte et route export lue | API droits individuels
 
 - 2026-12-07 | ChatGPT | PR #15 | PR #15 | audit SEO permissions et CI documentaire | API identité et droits serveur
