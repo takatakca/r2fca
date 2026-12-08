@@ -31,7 +31,7 @@ describe("R2F floating help bubble", () => {
     fireEvent.click(button);
     expect(screen.getByRole("heading", { name: "Comment pouvons-nous vous aider?" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Nous contacter" }).getAttribute("href")).toBe("/contact");
-    fireEvent.click(screen.getByRole("button", { name: "Fermer l'aide" }));
+    fireEvent.click(screen.getAllByRole("button", { name: "Fermer l'aide" })[0]!);
     expect(screen.queryByRole("heading", { name: "Comment pouvons-nous vous aider?" })).toBeNull();
   });
 });
