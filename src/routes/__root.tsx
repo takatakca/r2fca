@@ -13,6 +13,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { clearRequestEntryAttribution, TRACKING_CONSENT_KEY, subscribeTrackingChoice } from "../lib/takatak/r2f-input";
 import appCss from "../styles.css?url";
 import { reportClientError } from "../lib/client-error-reporting";
+import { HelpBubble } from "../components/HelpBubble";
 
 function NotFoundComponent() {
   return (
@@ -170,6 +171,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <PrivacyPreferences />
+      <HelpBubble />
     </QueryClientProvider>
   );
 }
