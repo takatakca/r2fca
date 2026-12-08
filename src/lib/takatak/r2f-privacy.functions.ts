@@ -21,7 +21,7 @@ export const submitR2FPrivacyRequest = createServerFn({ method: "POST" })
     email,
     language,
     challengeId: z.string().uuid(),
-    code: z.string().regex(/^\\d{6}$/),
+    code: z.string().regex(/^\d{6}$/),
     action: z.enum(["access", "rectification", "deletion", "consent_withdrawal"]),
     details: z.string().trim().max(4000).optional(),
   }).superRefine((value, context) => {
