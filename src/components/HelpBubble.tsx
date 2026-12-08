@@ -25,7 +25,7 @@ export function HelpBubble() {
   }, []);
   const t = COPY[language];
   return (
-    <div className="fixed right-4 z-40" style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 5rem)" }}>
+    <div className="fixed right-4 bottom-20 z-40 md:bottom-6" style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 5rem)" }}>
       {open && (
         <section className="mb-3 w-[min(18rem,calc(100vw-2rem))] rounded-xl border border-border bg-card p-4 shadow-xl" aria-label={t.title}>
           <div className="mb-3 flex items-center justify-between gap-3">
