@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -121,7 +121,7 @@ function PrivacyRequestPage() {
     return () => observer.disconnect();
   }, []);
 
-  async function sendCode(event: React.FormEvent<HTMLFormElement>) {
+  async function sendCode(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true); setError("");
     const result = await requestR2FPrivacyCode({ data: { email, language } }).catch(() => ({ ok: false as const, code: "temporarily_unavailable" as const, retryable: true }));
@@ -133,7 +133,7 @@ function PrivacyRequestPage() {
     setVerificationSent(true);
   }
 
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true); setError("");
     const result = await submitR2FPrivacyRequest({ data: {
