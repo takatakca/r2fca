@@ -9,17 +9,22 @@ const email = z.string().trim().email().max(254).transform((value) => value.toLo
 
 export const requestR2FPrivacyCode = createServerFn({ method: "POST" })
   .validator(z.object({ email, language }))
-  .handler(async ({ data }) => sendR2FPrivacyRequestToTakatak({
-    operation: "request_code",
-    requestId: randomUUID(),
-    email: data.email,
-    language: data.language,
-  }));
+  .handler(async ({ data }) => {
+    const requestId = randomUUID();
+    const result = await sendR2FPrivacyRequestToTakatak({
+      operation: "request_code",
+      requestId,
+      email: data.email,
+      language: data.language,
+    });
+    return result.ok ? { ...result, requestId } : result;
+  });
 
 export const submitR2FPrivacyRequest = createServerFn({ method: "POST" })
   .validator(z.object({
     email,
     language,
+    requestId: z.string().uuid(),
     challengeId: z.string().uuid(),
     code: z.string().regex(/^\d{6}$/),
     action: z.enum(["access", "rectification", "deletion", "consent_withdrawal"]),
@@ -31,7 +36,7 @@ export const submitR2FPrivacyRequest = createServerFn({ method: "POST" })
   }))
   .handler(async ({ data }) => sendR2FPrivacyRequestToTakatak({
     operation: "submit_request",
-    requestId: randomUUID(),
+    requestId: data.requestId,
     email: data.email,
     language: data.language,
     challengeId: data.challengeId,
