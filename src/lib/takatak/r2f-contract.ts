@@ -11,7 +11,7 @@ export const r2fSubmissionSchema = z.object({
       (value) => value === null || isValidR2FPhone(value),
       { message: "Enter a valid phone number." },
     ),
-    preferredLanguage: z.enum(["fr", "en"]),
+    preferredLanguage: z.enum(["fr", "en", "es"]),
   }).refine((value) => Boolean(value.email || value.phone), {
     message: "Email or phone is required.",
   }),
