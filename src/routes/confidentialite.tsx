@@ -99,6 +99,7 @@ function PrivacyRequestPage() {
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [challengeId, setChallengeId] = useState("");
+  const [requestId, setRequestId] = useState("");
   const [action, setAction] = useState<Action>("access");
   const [details, setDetails] = useState("");
   const [busy, setBusy] = useState(false);
@@ -128,8 +129,10 @@ function PrivacyRequestPage() {
     setBusy(false);
     if (!result.ok) { setError(t.error); return; }
     const id = result.data["challengeId"];
-    if (typeof id !== "string") { setError(t.error); return; }
+    const idempotencyKey = result.data["requestId"];
+    if (typeof id !== "string" || typeof idempotencyKey !== "string") { setError(t.error); return; }
     setChallengeId(id);
+    setRequestId(idempotencyKey);
     setVerificationSent(true);
   }
 
@@ -137,7 +140,7 @@ function PrivacyRequestPage() {
     event.preventDefault();
     setBusy(true); setError("");
     const result = await submitR2FPrivacyRequest({ data: {
-      email, language, challengeId, code, action, details: details || undefined,
+      email, language, requestId, challengeId, code, action, details: details || undefined,
     } }).catch(() => ({ ok: false as const, code: "temporarily_unavailable" as const, retryable: true }));
     setBusy(false);
     if (!result.ok) { setError(t.error); return; }
