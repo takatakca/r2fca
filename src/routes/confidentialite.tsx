@@ -22,7 +22,7 @@ const COPY = {
     details: "Précisions (obligatoires pour une rectification)",
     submit: "Envoyer ma demande",
     wait: "Envoi…",
-    verifySent: "Si l'adresse est admissible, un code de vérification est envoyé par courriel. Il expire après cinq minutes.",
+    verifySent: "Un code de vérification est envoyé à cette adresse courriel. Il expire après cinq minutes.",
     success: "Demande enregistrée",
     reference: "Référence",
     pending: "Votre demande a été reçue et doit être traitée par l'équipe autorisée.",
@@ -47,7 +47,7 @@ const COPY = {
     details: "Details (required for corrections)",
     submit: "Submit my request",
     wait: "Sending…",
-    verifySent: "If the address is eligible, a verification code will be sent by email. It expires after five minutes.",
+    verifySent: "A verification code is sent to this email address. It expires after five minutes.",
     success: "Request recorded",
     reference: "Reference",
     pending: "Your request was received and requires handling by the authorized team.",
@@ -72,7 +72,7 @@ const COPY = {
     details: "Detalles (obligatorios para rectificación)",
     submit: "Enviar mi solicitud",
     wait: "Enviando…",
-    verifySent: "Si la dirección es válida, recibirá un código por correo electrónico. Caduca en cinco minutos.",
+    verifySent: "Se envía un código de verificación a esta dirección de correo. Caduca en cinco minutos.",
     success: "Solicitud registrada",
     reference: "Referencia",
     pending: "Su solicitud fue recibida y debe ser tramitada por el equipo autorizado.",
@@ -159,6 +159,7 @@ function PrivacyRequestPage() {
           <section className="mt-6 rounded-lg bg-secondary/50 p-4 text-sm leading-relaxed">
             <p>{t.policy}</p>
             <p className="mt-2">{t.contact}</p>
+            <Link to="/contact" className="mt-2 inline-block font-semibold text-accent hover:underline">{language === "fr" ? "Contacter R2F" : language === "en" ? "Contact R2F" : "Contactar con R2F"}</Link>
           </section>
 
           {reference ? (
