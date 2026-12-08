@@ -154,8 +154,9 @@ export async function sendR2FLeadToTakatak(
   return { ok: false, code: "rejected", retryable: false };
 }
 
+export type R2FPrivacyJsonValue = string | number | boolean | null | R2FPrivacyJsonValue[] | { [key: string]: R2FPrivacyJsonValue };
 export type R2FPrivacyTransportResult =
-  | { ok: true; data: Record<string, unknown> }
+  | { ok: true; data: { [key: string]: R2FPrivacyJsonValue } }
   | { ok: false; code: "not_configured" | "invalid_response" | "rejected" | "rate_limited" | "temporarily_unavailable"; retryable: boolean };
 
 /** Signed server-to-server privacy API call; the browser never receives the integration secret. */
@@ -164,7 +165,7 @@ export async function sendR2FPrivacyRequestToTakatak(
 ): Promise<R2FPrivacyTransportResult> {
   const config = readConfig();
   if (!config) return { ok: false, code: "not_configured", retryable: false };
-  const requestId = typeof input.requestId === "string" ? input.requestId : "";
+  const requestId = typeof input["requestId"] === "string" ? input["requestId"] : "";
   if (!/^[A-Za-z0-9._:-]{8,160}$/.test(requestId)) {
     return { ok: false, code: "rejected", retryable: false };
   }
@@ -193,12 +194,14 @@ export async function sendR2FPrivacyRequestToTakatak(
     console.error("[r2f-privacy] master transport failed");
     return { ok: false, code: "temporarily_unavailable", retryable: true };
   }
-  const body = await response.json().catch(() => null) as Record<string, unknown> | null;
+  const body = await response.json().catch(() => null) as unknown;
+  const isJsonObject = (value: unknown): value is { [key: string]: R2FPrivacyJsonValue } =>
+    value !== null && typeof value === "object" && !Array.isArray(value);
   if (!response.ok) {
     if (response.status === 429) return { ok: false, code: "rate_limited", retryable: true };
     if (response.status >= 500) return { ok: false, code: "temporarily_unavailable", retryable: true };
     return { ok: false, code: "rejected", retryable: false };
   }
-  if (!body || body.ok !== true) return { ok: false, code: "invalid_response", retryable: true } as R2FPrivacyTransportResult;
+  if (!isJsonObject(body) || body["ok"] !== true) return { ok: false, code: "invalid_response", retryable: true };
   return { ok: true, data: body };
 }
