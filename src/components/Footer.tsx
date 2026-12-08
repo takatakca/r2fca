@@ -101,7 +101,8 @@ export function Footer() {
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-primary-foreground/15 pt-6 text-xs text-primary-foreground/60 md:flex-row md:items-center">
           <p>© 2026 R2F RAPIDE2FIX — r2f.ca</p>
           <div className="flex gap-5">
-            <Link to="/contact" className="hover:text-accent">Questions sur la confidentialité ou les conditions</Link>
+            <Link to="/confidentialite" className="hover:text-accent">Confidentialité et exercice de vos droits · Privacy and your rights · Privacidad y sus derechos</Link>
+            <Link to="/contact" className="hover:text-accent">Questions sur les conditions / Terms</Link>
           </div>
           <p className="font-semibold">Service en français</p>
         </div>
