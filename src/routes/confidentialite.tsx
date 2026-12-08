@@ -13,6 +13,8 @@ const COPY = {
     intro: "Vérifiez votre adresse courriel pour demander l'accès à vos renseignements, leur rectification ou leur suppression, ou retirer votre consentement aux communications marketing.",
     email: "Adresse courriel associée à votre demande",
     send: "Envoyer un code de vérification",
+    restart: "Changer d'adresse ou demander un nouveau code",
+    waitBeforeRetry: "Veuillez attendre une minute avant de demander un autre code.",
     code: "Code à six chiffres",
     action: "Votre demande",
     access: "Accéder à mes renseignements",
@@ -38,6 +40,8 @@ const COPY = {
     intro: "Verify your email address to request access, correction or deletion of your information, or withdraw consent to marketing communications.",
     email: "Email address associated with your request",
     send: "Send verification code",
+    restart: "Change address or request a new code",
+    waitBeforeRetry: "Please wait one minute before requesting another code.",
     code: "Six-digit code",
     action: "Your request",
     access: "Access my information",
@@ -63,6 +67,8 @@ const COPY = {
     intro: "Verifique su correo electrónico para solicitar acceso, rectificación o eliminación de sus datos, o retirar el consentimiento para comunicaciones comerciales.",
     email: "Correo electrónico asociado a su solicitud",
     send: "Enviar código de verificación",
+    restart: "Cambiar dirección o solicitar un nuevo código",
+    waitBeforeRetry: "Espere un minuto antes de solicitar otro código.",
     code: "Código de seis dígitos",
     action: "Su solicitud",
     access: "Acceder a mis datos",
@@ -127,7 +133,7 @@ function PrivacyRequestPage() {
     setBusy(true); setError("");
     const result = await requestR2FPrivacyCode({ data: { email, language } }).catch(() => ({ ok: false as const, code: "temporarily_unavailable" as const, retryable: true }));
     setBusy(false);
-    if (!result.ok) { setError(t.error); return; }
+    if (!result.ok) { setError(result.code === "rate_limited" ? t.waitBeforeRetry : t.error); return; }
     const id = result.data["challengeId"];
     const idempotencyKey = result.data["requestId"];
     if (typeof id !== "string" || typeof idempotencyKey !== "string") { setError(t.error); return; }
@@ -207,6 +213,15 @@ function PrivacyRequestPage() {
               )}
               {error && <p role="alert" className="text-sm font-medium text-destructive">{error}</p>}
               <button type="submit" disabled={busy} className="btn-cta w-full disabled:opacity-60">{busy ? t.wait : verificationSent ? t.submit : t.send}</button>
+              {verificationSent && (
+                <button type="button" onClick={() => {
+                  setVerificationSent(false);
+                  setChallengeId("");
+                  setRequestId("");
+                  setCode("");
+                  setError("");
+                }} className="w-full text-sm font-semibold text-accent hover:underline">{t.restart}</button>
+              )}
             </form>
           )}
           <div className="mt-8 border-t border-border pt-5">
