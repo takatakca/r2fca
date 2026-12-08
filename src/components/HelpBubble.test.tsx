@@ -1,9 +1,10 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { HelpBubble } from "./HelpBubble";
 
 vi.mock("@tanstack/react-router", () => ({
-  Link: ({ to, children, ...props }: { to: string; children: React.ReactNode; [key: string]: unknown }) =>
+  Link: ({ to, children, ...props }: { to: string; children: ReactNode; [key: string]: unknown }) =>
     <a href={to} {...props}>{children}</a>,
 }));
 
