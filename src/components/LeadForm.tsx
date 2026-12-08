@@ -19,7 +19,7 @@ import {
 const NEEDS = ["J'ai un problème", "J'ai une urgence", "J'ai un projet", "J'ai besoin d'entretien", "Je cherche un service"];
 const PROPERTIES = ["Maison", "Condo", "Duplex / Triplex", "Immeuble locatif", "Commerce", "Autre"];
 const TIMING = ["Maintenant / urgent", "Dans les prochains jours", "Dans les prochaines semaines", "Je planifie seulement"];
-const LANGS = ["Français", "English"];
+const LANGS = ["Français", "English", "Español"];
 
 const STEPS = [
   "Votre besoin", "Service", "Description", "Propriété",
@@ -157,6 +157,10 @@ export function LeadForm() {
   const label = (value: string = "") => { const pair = translations[value]; return pair ? tr(value, pair[0], pair[1]) : value; };
   const [step, setStep] = useState(0);
   const [data, setData] = useState<Data>(initial);
+  useEffect(() => {
+    const preferred = locale === "es" ? "Español" : locale === "en" ? "English" : "Français";
+    setData((current) => current.lang === "Français" ? { ...current, lang: preferred } : current);
+  }, [locale]);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [acceptedReference, setAcceptedReference] = useState<string | null>(null);
@@ -253,7 +257,7 @@ export function LeadForm() {
           lastName: data.lastName.trim(),
           email: data.email.trim().toLowerCase() || null,
           phone: data.phone.trim() || null,
-          preferredLanguage: data.lang === "English" ? "en" : "fr",
+          preferredLanguage: data.lang === "English" ? "en" : data.lang === "Español" ? "es" : "fr",
         },
         project: {
           needType,
