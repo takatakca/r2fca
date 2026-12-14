@@ -1,5 +1,18 @@
 # Déploiement R2F.CA — Procédure et preuves
 
+## Revalidation indépendante — 2026-12-14 (ChatGPT GPT-6.2)
+
+- Source : main `3c2b110059ca9096ebb0a26ba22c945ce0d2e377`; CI exacte main #47669105617 SUCCESS.
+- PR #15 ouverte/non-brouillon, CI exacte #47998431658 SUCCESS; PR #16 ouverte/brouillon, CI exacte #48010153760 SUCCESS (68/68 tests). Les deux branches divergent (25 commits d'avance et 18 de retard dans la comparaison) et se chevauchent dans plusieurs fichiers applicatifs : aucune fusion isolée.
+- Dépendance `takatakca/takatak-v1#544` ouverte/brouillon, tête `0436c7a69d24a96163ab8cb1abf1b273221ed7e1`, CI exacte #48550415777 SUCCESS; migration source-only, non appliquée.
+- Production : accueil rendu par le lecteur web depuis un crawl de la semaine précédente; endpoints santé et routes de comparaison/confidentialité non lisibles par ce lecteur. GET direct du conteneur bloqué par DNS local. Pas de SHA LIVE, configuration, rollback ou réception de lead prouvés.
+- P0 inchangé : propriétaire/administrateur doit identifier l'app Coolify R2F, rollback, révision et secrets serveur; vérifier les deux endpoints GET; autorisation séparée avant tout POST synthétique et rapprochement de référence dans le bon tenant.
+- Le workflow Coolify contient un POST webhook conditionné par `R2F_COOLIFY_ENABLED`; état actuel de cette variable non vérifiable. Aucun merge main ni déploiement déclenché.
+- Loi 25 : limites d'export (Lead seulement, max 500), traitement manuel rectification/suppression, preuve OTP limitée au contrôle de la boîte courriel, calendrier de conservation et responsabilités/fournisseurs à approuver; pas de conformité déclarée.
+- Aucun courriel, POST, migration hébergée, achat, staging, déploiement, merge ou lecture de secret effectué.
+- Détail complet : `docs/SESSION_2026-12-14.md`.
+
+
 ## Certificat de release GitHub — 2026-12-06, agent ChatGPT (GPT-6)
 - Code fusionné : `main` SHA `b0f730ada17228db613807b2b216eb1467c1f75a` depuis [PR #13](https://github.com/takatakca/r2fca/pull/13). [CI main #47668766037](https://github.com/takatakca/r2fca/actions/runs/47668766037) **success** pour build/génération routeTree, TypeScript et tests.
 - [Coolify CD #47668866315](https://github.com/takatakca/r2fca/actions/runs/47668866315) **skipped**. Aucune preuve de livraison de ce commit sur `https://r2f.ca`, y compris `/comparer-soumissions`; `/health.revision` non mesuré en direct depuis cette session.
