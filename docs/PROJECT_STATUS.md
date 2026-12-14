@@ -1,3 +1,7 @@
+## Successor audit — 2026-12-14 (NO-GO / NOT LIVE)
+
+Current main: `3c2b110059ca9096ebb0a26ba22c945ce0d2e377`; exact CI #47669105617 SUCCESS (12/12 files, 55/55 tests); Coolify deploy #47669214650 SKIPPED. PR #16 and TAKATAK V1 PR #544 remain draft/unmerged. Fresh public health/integration/manifest and comparator-route proof unavailable; do not claim 100% LIVE. See [successor checkpoint](./R2F_LIVE_SUCCESSOR_2026-12-14.md) for evidence and exact owner gates.
+
 # R2F.CA — État réel du projet
 
 ## État consolidé après fusion — 2026-12-06 (signature ChatGPT GPT-6)
