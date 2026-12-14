@@ -1,3 +1,9 @@
+## Successor handoff — 2026-12-14 (NO-GO / NOT LIVE)
+
+The latest verified source is main `3c2b110059ca9096ebb0a26ba22c945ce0d2e377`; CI #47669105617 SUCCESS (55/55 tests); Coolify deploy #47669214650 SKIPPED. PR #16 (R2F privacy client) and TAKATAK V1 PR #544 remain draft/unmerged. Issue #11 remains open. Direct health/integration/manifest and comparator routes could not be freshly verified; last-week homepage crawl is not release proof.
+
+Read [R2F_LIVE_SUCCESSOR_2026-12-14.md](./R2F_LIVE_SUCCESSOR_2026-12-14.md) before continuing. Do not repeat PR #16 work or merge PR #16/#544. Next: obtain app-scoped read-only Coolify evidence (app/repo/branch/domain/image/SHA/rollback), then perform GET-only release checks. Any synthetic lead POST, private config, SMTP activation, migration or deployment needs its own explicit owner approval. No email, customer send, purchase, reset, logout, secrets or production writes.
+
 # R2F.CA — AGENT HANDOFF / Relève après PR #13 (2026-12-06)
 
 ## État consolidé après fusion — 2026-12-06 (signature ChatGPT GPT-6)
