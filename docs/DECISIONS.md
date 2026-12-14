@@ -1,3 +1,7 @@
+## 2026-12-14 — No new production authorization; preserve release gates
+
+This successor pass found no fresh public health/SHA proof and no usable app-scoped Coolify view. Main CI #47669105617 is green, but Coolify deploy #47669214650 is SKIPPED. PR #16 and master PR #544 remain draft/unmerged. This is not authorization to merge, deploy, change DNS, activate SMTP, alter secrets, apply a migration or submit a synthetic/customer lead. Existing rule remains: LIVE only; no external send/POST without separate explicit owner approval for that exact item. See [successor checkpoint](./R2F_LIVE_SUCCESSOR_2026-12-14.md).
+
 # R2F.CA — Journal des décisions
 
 ## 2026-12-06 — Publication code ≠ publication LIVE (signature ChatGPT GPT-6)
