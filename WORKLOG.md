@@ -3,6 +3,8 @@
 Newest first, one line per piece of work. Rule: `AGENTS.md` › Work log rule.
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 
+- 2026-12-14 | ChatGPT (GPT-6.2) | docs/r2f-live-successor-20261214 → PR pending | active | Successor audit: main CI verified; public health/API and Coolify release not verifiable from this session; owner gates remain | Finish read-only checks, update all five docs + Drive, then mark blocked with exact next action
+
 - 2026-12-06 | ChatGPT (GPT-6) pour Taktak | main b0f730ada17 → docs/r2f-live-postmerge-handoff-20261206 | PR #13 fusionnée, CI main 47668766037 verte, CD 47668866315 skipped, pas LIVE prouvé | Comparateur de 3 devis de client + contrôles RBQ déclaratifs + impression locale, source d'un concurrent direct et correctif routeTree/build-first, relève signée GitHub + Drive | étape externe propriétaire : Coolify R2F/rollback/config, SHA public, lead réception tenant avec oui Matt par item, sans achat ni staging
 
 
