@@ -1,3 +1,15 @@
+## Priorities after successor audit — 2026-12-14
+
+| ID | Priority | Verified state | Exact remaining criterion |
+| --- | --- | --- | --- |
+| R2F-004/005 | P0 | Owner/infrastructure blocked; Coolify deploy #47669214650 SKIPPED; no fresh health/SHA | Identify existing R2F Coolify app + rollback; verify GET health, integration and exact served SHA; owner-approved server config and separately approved synthetic lead receipt in correct tenant |
+| R2F-022/024 | P1 | GET-only verifier and comparator code are in main; current public endpoints/routes not freshly verifiable | Fresh public GET evidence and exact release SHA; do not infer from CI or last-week crawl |
+| R2F-006/007/008/010 | P1 | Not certified/activated | Tenant-scoped master API/Auth, approved private file storage and QMAPS/FLEXS API permissions |
+| Privacy PR #16 / master PR #544 | P1 | Both OPEN/DRAFT/UNMERGED; R2F exact-head CI #47998191777 green; master migration source-only | Exact-head master CI, owner/legal approval, server-only SMTP/integration configuration, staff/retention/recipient gates; no email or migration before approval |
+| R2F-009 / R2F-021 | P1 | Legal and investor evidence not certified | Approved privacy officer, processors/recipients, retention, complaints/incidents and verified legal/financial/operational evidence |
+
+See [2026-12-14 successor checkpoint](./R2F_LIVE_SUCCESSOR_2026-12-14.md). No safe production correction is available without the owner-controlled Coolify context and approvals. Preserve LIVE-only and no-outbound-send rules.
+
 # R2F.CA — File d'exécution
 
 ## Exécution après fusion — 2026-12-06
