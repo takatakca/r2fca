@@ -1,7 +1,7 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createMemoryHistory, createRouter, RouterProvider } from "@tanstack/react-router";
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
 
@@ -25,8 +25,16 @@ async function renderAt(path: string) {
   return render(<RouterProvider router={router} />);
 }
 
+beforeEach(() => {
+  localStorage.clear();
+  document.documentElement.lang = "fr";
+  vi.spyOn(navigator, "language", "get").mockReturnValue("fr-CA");
+});
+
 afterEach(() => {
   cleanup();
+  localStorage.clear();
+  document.documentElement.lang = "fr";
   vi.restoreAllMocks();
 });
 

@@ -10,6 +10,7 @@ import {
   isValidR2FPhone,
   normalizeCanadianPostalCode,
   readRequestEntryAttribution,
+  hasTrackingConsent,
   sanitizeAttributionSearch,
   sanitizeReferrerOrigin,
   consumeContextualRequestDraft,
@@ -39,7 +40,7 @@ const initial: Data = {
   contactConsent: false, marketingConsent: false,
 };
 
-function OptionGrid({ options, value, onChange }: { options: string[]; value: string; onChange: (v: string) => void }) {
+export function OptionGrid({ options, value, onChange, label = (v: string) => v }: { options: string[]; value: string; onChange: (v: string) => void; label?: (v: string) => string }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {options.map((o) => (
@@ -54,7 +55,7 @@ function OptionGrid({ options, value, onChange }: { options: string[]; value: st
               : "border-border bg-card text-foreground hover:border-primary/40"
           }`}
         >
-          {o}
+          {label(o)}
         </button>
       ))}
     </div>
@@ -89,7 +90,7 @@ const URGENCY_TYPES: Record<string, R2FSubmission["project"]["urgency"]> = {
 };
 
 function campaignAttribution(): R2FSubmission["attribution"] {
-  if (typeof window === "undefined") {
+  if (typeof window === "undefined" || !hasTrackingConsent()) {
     return {
       sourcePage: null,
       referrer: null,
@@ -143,6 +144,17 @@ function createRequestId(): string {
 }
 
 export function LeadForm() {
+  const [locale, setLocale] = useState("fr");
+  useEffect(() => {
+    const sync = () => setLocale(document.documentElement.lang.slice(0, 2));
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    return () => observer.disconnect();
+  }, []);
+  const tr = (fr: string, en: string, es: string) => locale === "es" ? es : locale === "en" ? en : fr;
+  const translations: Record<string, [string, string]> = {...{"Urgence":["Emergency","Urgencia"],"Plomberie":["Plumbing","Fontanería"],"Électricité":["Electrical","Electricidad"],"Ménage":["Cleaning","Limpieza"],"Rénovation":["Renovation","Renovación"],"Chauffage & climatisation":["Heating & cooling","Calefacción y climatización"],"Toiture":["Roofing","Techos"],"Fondation":["Foundation","Cimientos"],"Portes & fenêtres":["Doors & windows","Puertas y ventanas"],"Peinture":["Painting","Pintura"],"Plancher":["Flooring","Pisos"],"Extérieur":["Outdoor","Exterior"],"Homme à tout faire":["Handyman","Reparaciones generales"],"Après-sinistre":["Disaster restoration","Restauración tras siniestros"],"Commercial":["Commercial","Comercial"],"Autres services":["Other services","Otros servicios"]},"J'ai un problème":["I have a problem","Tengo un problema"],"J'ai une urgence":["I have an emergency","Tengo una urgencia"],"J'ai un projet":["I have a project","Tengo un proyecto"],"J'ai besoin d'entretien":["I need maintenance","Necesito mantenimiento"],"Je cherche un service":["I need a service","Busco un servicio"],"Maison":["House","Casa"],"Condo":["Condo","Condominio"],"Duplex / Triplex":["Duplex / Triplex","Dúplex / Tríplex"],"Immeuble locatif":["Rental building","Edificio de alquiler"],"Commerce":["Business","Comercio"],"Autre":["Other","Otro"],"Maintenant / urgent":["Now / urgent","Ahora / urgente"],"Dans les prochains jours":["In the next few days","En los próximos días"],"Dans les prochaines semaines":["In the next few weeks","En las próximas semanas"],"Je planifie seulement":["Just planning","Solo estoy planificando"],"Votre besoin":["Your need","Su necesidad"],"Service":["Service","Servicio"],"Description":["Description","Descripción"],"Propriété":["Property","Propiedad"],"Emplacement":["Location","Ubicación"],"Délai":["Timing","Plazo"],"Contact":["Contact","Contacto"],"Confirmation":["Confirmation","Confirmación"],"Besoin":["Need","Necesidad"],"Lieu":["Location","Lugar"],"Courriel":["Email","Correo electrónico"]};
+  const label = (value: string = "") => { const pair = translations[value]; return pair ? tr(value, pair[0], pair[1]) : value; };
   const [step, setStep] = useState(0);
   const [data, setData] = useState<Data>(initial);
   const [submitting, setSubmitting] = useState(false);
@@ -218,10 +230,17 @@ export function LeadForm() {
     const urgency = URGENCY_TYPES[data.timing];
 
     if (!needType || !propertyType || !urgency || !data.contactConsent) {
-      setSubmitError("Certaines informations de la demande sont incomplètes.");
+      setSubmitError(tr("Certaines informations de la demande sont incomplètes.", "Some request information is incomplete.", "Faltan datos de la solicitud."));
       return;
     }
 
+    // Never replay an attributed payload after withdrawal. Keep the original
+    // idempotency key and stop rather than risk duplicate requests.
+    if (requestPayloadRef.current && !hasTrackingConsent() &&
+        Object.values(requestPayloadRef.current.attribution).some(value => value !== null)) {
+      setSubmitError(tr("Le consentement a été retiré. Pour éviter un doublon, contactez-nous pour vérifier la réception de votre demande avant un nouvel envoi.", "Consent was withdrawn. Contact us to verify receipt before resending to avoid duplicates.", "Se retiró el consentimiento. Contáctenos para verificar la recepción antes de reenviar y evitar duplicados."));
+      return;
+    }
     const requestId = requestIdRef.current ?? createRequestId();
     requestIdRef.current = requestId;
     setSubmitting(true);
@@ -269,14 +288,14 @@ export function LeadForm() {
     if (!result.ok) {
       setSubmitError(
         result.code === "not_configured"
-          ? "Le service de réception des demandes n'est pas encore disponible. Votre demande n'a pas été transmise. Vous pouvez nous contacter par téléphone."
+          ? tr("Le service de réception des demandes n'est pas encore disponible. Votre demande n'a pas été transmise. Vous pouvez nous contacter par téléphone.", "Request intake is unavailable. Your request was not sent. Please contact us by phone.", "La recepción de solicitudes no está disponible. Su solicitud no se envió. Contáctenos por teléfono.")
           : result.code === "conflict"
-            ? "Cette demande a changé durant l'envoi. Revenez à une étape précédente, vérifiez vos informations, puis réessayez."
+            ? tr("Cette demande a changé durant l'envoi. Revenez à une étape précédente, vérifiez vos informations, puis réessayez.", "This request changed during submission. Go back, check your information and retry.", "La solicitud cambió durante el envío. Retroceda, revise los datos e inténtelo de nuevo.")
             : result.code === "rate_limited"
-              ? "Le service reçoit trop de demandes pour le moment. Réessayez plus tard."
+              ? tr("Le service reçoit trop de demandes pour le moment. Réessayez plus tard.", "Too many requests. Try again later.", "Demasiadas solicitudes. Inténtelo más tarde.")
               : result.retryable
-                ? "Le serveur n'a pas confirmé la réception. Réessayez sans modifier votre demande pour éviter les doublons."
-                : "La demande a été refusée. Vérifiez vos informations et réessayez.",
+                ? tr("Le serveur n'a pas confirmé la réception. Réessayez sans modifier votre demande pour éviter les doublons.", "The server did not confirm receipt. Retry without changing your request to avoid duplicates.", "El servidor no confirmó la recepción. Reintente sin modificar la solicitud para evitar duplicados.")
+                : tr("La demande a été refusée. Vérifiez vos informations et réessayez.", "The request was rejected. Check your information and retry.", "Se rechazó la solicitud. Revise sus datos e inténtelo de nuevo."),
       );
       return;
     }
@@ -298,12 +317,12 @@ export function LeadForm() {
     return (
       <div className="mx-auto w-full max-w-2xl rounded-xl border border-border bg-card p-8 text-center" role="status">
         <CheckCircle2 className="mx-auto h-12 w-12 text-accent" aria-hidden="true" />
-        <h2 className="mt-4 text-2xl font-extrabold">Votre demande a été reçue.</h2>
+        <h2 className="mt-4 text-2xl font-extrabold">{tr("Votre demande a été reçue.", "Your request has been received.", "Hemos recibido su solicitud.")}</h2>
         <p className="mt-3 text-muted-foreground">
           Référence TAKATAK : <strong className="font-mono text-foreground">{acceptedReference}</strong>
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
-          Conservez cette référence pour votre suivi.
+          {tr("Conservez cette référence pour votre suivi.", "Keep this reference for follow-up.", "Conserve esta referencia para el seguimiento.")}
         </p>
       </div>
     );
@@ -314,7 +333,7 @@ export function LeadForm() {
       {/* Progress */}
       <div className="mb-8">
         <div className="mb-2 flex items-center justify-between text-xs font-semibold text-muted-foreground">
-          <span>Étape {step + 1} de 8 — {STEPS[step]}</span>
+          <span>{tr("Étape", "Step", "Paso")} {step + 1} {tr("de", "of", "de")} 8 — {label(STEPS[step])}</span>
           <span>{Math.round(((step + 1) / 8) * 100)}%</span>
         </div>
         <div className="h-2 overflow-hidden rounded-full bg-secondary">
@@ -328,14 +347,14 @@ export function LeadForm() {
       <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
         {step === 0 && (
           <div className="space-y-5">
-            <h2 className="text-2xl font-bold">Comment peut-on vous aider?</h2>
-            <OptionGrid options={NEEDS} value={data.need} onChange={set("need")} />
+            <h2 className="text-2xl font-bold">{tr("Comment peut-on vous aider?", "How can we help?", "¿Cómo podemos ayudarle?")}</h2>
+            <OptionGrid label={label} options={NEEDS} value={data.need} onChange={set("need")} />
           </div>
         )}
 
         {step === 1 && (
           <div className="space-y-5">
-            <h2 className="text-2xl font-bold">Quel type de service?</h2>
+            <h2 className="text-2xl font-bold">{tr("Quel type de service?", "What type of service?", "¿Qué tipo de servicio?")}</h2>
             <div className="grid max-h-80 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
               {CATEGORIES.map((c) => (
                 <button
@@ -349,7 +368,7 @@ export function LeadForm() {
                       : "border-border bg-card hover:border-primary/40"
                   }`}
                 >
-                  {c.label}
+                  {label(c.label)}
                 </button>
               ))}
             </div>
@@ -358,13 +377,13 @@ export function LeadForm() {
 
         {step === 2 && (
           <div className="space-y-5">
-            <h2 className="text-2xl font-bold">Décrivez votre besoin</h2>
+            <h2 className="text-2xl font-bold">{tr("Décrivez votre besoin", "Describe your need", "Describa su necesidad")}</h2>
             <textarea
               value={data.description}
               onChange={(e) => set("description")(e.target.value)}
               rows={5}
               maxLength={4000}
-              placeholder="Ex. : Ma toilette est bouchée depuis ce matin..."
+              placeholder={tr("Ex. : Ma toilette est bouchée depuis ce matin...", "E.g. My toilet has been blocked since this morning...", "Ej.: Mi inodoro está atascado desde esta mañana...")}
               className={inputCls}
             />
             <p className="rounded-lg border border-border bg-secondary/40 px-4 py-3 text-sm text-muted-foreground">
@@ -375,17 +394,17 @@ export function LeadForm() {
 
         {step === 3 && (
           <div className="space-y-5">
-            <h2 className="text-2xl font-bold">Quel type de propriété?</h2>
-            <OptionGrid options={PROPERTIES} value={data.property} onChange={set("property")} />
+            <h2 className="text-2xl font-bold">{tr("Quel type de propriété?", "What type of property?", "¿Qué tipo de propiedad?")}</h2>
+            <OptionGrid label={label} options={PROPERTIES} value={data.property} onChange={set("property")} />
           </div>
         )}
 
         {step === 4 && (
           <div className="space-y-5">
-            <h2 className="text-2xl font-bold">Où avez-vous besoin du service?</h2>
+            <h2 className="text-2xl font-bold">{tr("Où avez-vous besoin du service?", "Where do you need service?", "¿Dónde necesita el servicio?")}</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="postal" className="mb-1.5 block text-sm font-semibold">Code postal</label>
+                <label htmlFor="postal" className="mb-1.5 block text-sm font-semibold">{tr("Code postal", "Postal code", "Código postal")}</label>
                 <input id="postal" value={data.postal} onChange={(e) => set("postal")(e.target.value.toUpperCase().slice(0, 12))}
                   onBlur={() => set("postal")(normalizeCanadianPostalCode(data.postal))}
                   autoComplete="postal-code"
@@ -393,11 +412,11 @@ export function LeadForm() {
                   aria-describedby="postal-help"
                   placeholder="H8N 1A1" className={inputCls} />
                 <p id="postal-help" className="mt-1 text-xs text-muted-foreground">
-                  Code postal canadien complet (ex. H8N 1A1).
+                  {tr("Code postal canadien complet (ex. H8N 1A1).", "Full Canadian postal code (e.g. H8N 1A1).", "Código postal canadiense completo (ej. H8N 1A1).")}
                 </p>
               </div>
               <div>
-                <label htmlFor="city" className="mb-1.5 block text-sm font-semibold">Ville</label>
+                <label htmlFor="city" className="mb-1.5 block text-sm font-semibold">{tr("Ville", "City", "Ciudad")}</label>
                 <input id="city" value={data.city} onChange={(e) => set("city")(e.target.value)} maxLength={120} autoComplete="address-level2" placeholder="LaSalle" className={inputCls} />
               </div>
             </div>
@@ -406,37 +425,37 @@ export function LeadForm() {
 
         {step === 5 && (
           <div className="space-y-5">
-            <h2 className="text-2xl font-bold">Quand avez-vous besoin d'aide?</h2>
-            <OptionGrid options={TIMING} value={data.timing} onChange={set("timing")} />
+            <h2 className="text-2xl font-bold">{tr("Quand avez-vous besoin d'aide?", "When do you need help?", "¿Cuándo necesita ayuda?")}</h2>
+            <OptionGrid label={label} options={TIMING} value={data.timing} onChange={set("timing")} />
           </div>
         )}
 
         {step === 6 && (
           <div className="space-y-5">
-            <h2 className="text-2xl font-bold">Comment peut-on vous joindre?</h2>
+            <h2 className="text-2xl font-bold">{tr("Comment peut-on vous joindre?", "How can we contact you?", "¿Cómo podemos contactarle?")}</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="fn" className="mb-1.5 block text-sm font-semibold">Prénom</label>
+                <label htmlFor="fn" className="mb-1.5 block text-sm font-semibold">{tr("Prénom", "First name", "Nombre")}</label>
                 <input id="fn" value={data.firstName} onChange={(e) => set("firstName")(e.target.value)} maxLength={80} className={inputCls} autoComplete="given-name" />
               </div>
               <div>
-                <label htmlFor="ln" className="mb-1.5 block text-sm font-semibold">Nom</label>
+                <label htmlFor="ln" className="mb-1.5 block text-sm font-semibold">{tr("Nom", "Last name", "Apellido")}</label>
                 <input id="ln" value={data.lastName} onChange={(e) => set("lastName")(e.target.value)} maxLength={80} className={inputCls} autoComplete="family-name" />
               </div>
               <div>
-                <label htmlFor="ph" className="mb-1.5 block text-sm font-semibold">Téléphone</label>
+                <label htmlFor="ph" className="mb-1.5 block text-sm font-semibold">{tr("Téléphone", "Phone", "Teléfono")}</label>
                 <input id="ph" type="tel" value={data.phone} onChange={(e) => set("phone")(e.target.value)} maxLength={40} placeholder="514 000 0000" className={inputCls} autoComplete="tel" />
               </div>
               <div>
-                <label htmlFor="em" className="mb-1.5 block text-sm font-semibold">Courriel</label>
+                <label htmlFor="em" className="mb-1.5 block text-sm font-semibold">{tr("Courriel", "Email", "Correo electrónico")}</label>
                 <input id="em" type="email" value={data.email} onChange={(e) => set("email")(e.target.value)} maxLength={254} placeholder="vous@exemple.com" className={inputCls} autoComplete="email" />
               </div>
             </div>
             <p className="text-sm text-muted-foreground">
-              Indiquez un numéro de téléphone ou un courriel valide (les deux sont facultatifs séparément).
+              {tr("Indiquez un numéro de téléphone ou un courriel valide (les deux sont facultatifs séparément).", "Enter a valid phone number or email (each is individually optional).", "Indique un teléfono o correo válido (cada uno es opcional por separado).")}
             </p>
             <div>
-              <span className="mb-1.5 block text-sm font-semibold">Langue préférée</span>
+              <span className="mb-1.5 block text-sm font-semibold">{tr("Langue préférée", "Preferred language", "Idioma preferido")}</span>
               <div className="flex gap-3">
                 {LANGS.map((l) => (
                   <button
@@ -468,7 +487,7 @@ export function LeadForm() {
                   className="mt-0.5 h-4 w-4 accent-[var(--accent)]"
                 />
                 <span>
-                  J'autorise R2F à utiliser les renseignements fournis pour traiter ma demande et me contacter à ce sujet.
+                  {tr("J'autorise R2F à utiliser les renseignements fournis pour traiter ma demande et me contacter à ce sujet.", "I authorize R2F to use the information provided to process my request and contact me about it.", "Autorizo a R2F a utilizar los datos proporcionados para gestionar mi solicitud y contactarme al respecto.")}
                 </span>
               </label>
               <label className="flex items-start gap-3 text-sm text-muted-foreground">
@@ -496,7 +515,7 @@ export function LeadForm() {
           <div className="space-y-5">
             <div className="flex items-center gap-3">
               <CheckCircle2 className="h-8 w-8 text-accent" />
-              <h2 className="text-2xl font-bold">Votre demande est prête.</h2>
+              <h2 className="text-2xl font-bold">{tr("Votre demande est prête.", "Your request is ready.", "Su solicitud está lista.")}</h2>
             </div>
             <dl className="space-y-3 rounded-lg border border-border bg-secondary/50 p-5 text-sm">
               {[
@@ -508,10 +527,10 @@ export function LeadForm() {
                 ["Délai", data.timing],
                 ["Contact", `${data.firstName} ${data.lastName} — ${data.phone}`],
                 ["Courriel", data.email],
-              ].map(([k, v]) => (
+              ].map(([k = "", v = ""]) => (
                 <div key={k} className="flex gap-3">
-                  <dt className="w-28 shrink-0 font-semibold text-muted-foreground">{k}</dt>
-                  <dd className="text-foreground">{v || "—"}</dd>
+                  <dt className="w-28 shrink-0 font-semibold text-muted-foreground">{label(k)}</dt>
+                  <dd className="text-foreground">{(["Besoin", "Service", "Propriété", "Délai"].includes(k) ? label(v) : v) || "—"}</dd>
                 </div>
               ))}
             </dl>
@@ -531,7 +550,7 @@ export function LeadForm() {
             disabled={step === 0 || submitting}
             className="btn-outline disabled:opacity-40"
           >
-            <ArrowLeft className="h-4 w-4" /> Retour
+            <ArrowLeft className="h-4 w-4" /> {tr("Retour", "Back", "Atrás")}
           </button>
           <button
             type="button"
@@ -540,10 +559,10 @@ export function LeadForm() {
             className="btn-cta disabled:opacity-40"
           >
             {submitting
-              ? "Envoi en cours..."
+              ? tr("Envoi en cours...", "Sending...", "Enviando...")
               : step === 7
-                ? "Envoyer ma demande"
-                : "Continuer"}{" "}
+                ? tr("Envoyer ma demande", "Send my request", "Enviar mi solicitud")
+                : tr("Continuer", "Continue", "Continuar")}{" "}
             <ArrowRight className="h-4 w-4" />
           </button>
         </div>

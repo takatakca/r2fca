@@ -10,6 +10,8 @@ import {
   sanitizeAttributionSearch,
   sanitizeReferrerOrigin,
   ATTRIBUTION_KEY,
+  TRACKING_CONSENT_KEY,
+  subscribeTrackingChoice,
   CONTEXT_DRAFT_KEY,
   rememberContextualRequestDraft,
   consumeContextualRequestDraft,
@@ -17,6 +19,7 @@ import {
 
 afterEach(() => {
   window.sessionStorage.clear();
+  window.localStorage.clear();
   window.history.replaceState({}, "", "/");
 });
 
@@ -50,7 +53,24 @@ describe("R2F lead validation", () => {
 });
 
 describe("R2F intent-scoped attribution", () => {
+  it("does not capture campaigns before consent", () => {
+    window.history.replaceState({}, "", "/?gclid=private");
+    rememberRequestEntryAttribution();
+    expect(window.sessionStorage.getItem(ATTRIBUTION_KEY)).toBeNull();
+    expect(readRequestEntryAttribution()).toBeNull();
+  });
+  it("purges captured campaigns after withdrawal", () => {
+    window.localStorage.setItem(TRACKING_CONSENT_KEY, "granted");
+    rememberRequestEntryAttribution();
+    expect(window.sessionStorage.getItem(ATTRIBUTION_KEY)).not.toBeNull();
+    window.localStorage.setItem(TRACKING_CONSENT_KEY, "denied");
+    expect(readRequestEntryAttribution()).toBeNull();
+    expect(window.sessionStorage.getItem(ATTRIBUTION_KEY)).toBeNull();
+    rememberRequestEntryAttribution();
+    expect(window.sessionStorage.getItem(ATTRIBUTION_KEY)).toBeNull();
+  });
   it("keeps campaign information after navigation to request form", () => {
+    window.localStorage.setItem(TRACKING_CONSENT_KEY, "granted");
     window.history.replaceState({}, "", "/?utm_source=google&utm_campaign=autumn&gclid=123");
     rememberRequestEntryAttribution();
     window.history.replaceState({}, "", "/demande");
@@ -62,6 +82,7 @@ describe("R2F intent-scoped attribution", () => {
   });
 
   it("drops private query values and preserves only allowlisted campaign fields", () => {
+    window.localStorage.setItem(TRACKING_CONSENT_KEY, "granted");
     window.history.replaceState(
       {},
       "",
@@ -85,6 +106,7 @@ describe("R2F intent-scoped attribution", () => {
   });
 
   it("cleans attribution stored by older versions without silently dropping campaigns", () => {
+    window.localStorage.setItem(TRACKING_CONSENT_KEY, "granted");
     window.sessionStorage.setItem(
       ATTRIBUTION_KEY,
       JSON.stringify({
@@ -111,6 +133,7 @@ describe("R2F intent-scoped attribution", () => {
   });
 
   it("discards stale campaign data", () => {
+    window.localStorage.setItem(TRACKING_CONSENT_KEY, "granted");
     window.sessionStorage.setItem(
       ATTRIBUTION_KEY,
       JSON.stringify({
@@ -148,5 +171,25 @@ describe("contextual navigation", () => {
     const draft = consumeContextualRequestDraft();
     expect(draft?.description).toHaveLength(4000);
     expect(draft?.city).toHaveLength(120);
+  });
+});
+
+describe("cross-tab consent", () => {
+  it("purges attribution and updates choice on remote withdrawal", () => {
+    window.localStorage.setItem(TRACKING_CONSENT_KEY, "granted");
+    rememberRequestEntryAttribution();
+    const choices: unknown[] = [];
+    const stop = subscribeTrackingChoice(value => choices.push(value));
+    try {
+      window.localStorage.setItem(TRACKING_CONSENT_KEY, "denied");
+      window.dispatchEvent(new StorageEvent("storage", { key: TRACKING_CONSENT_KEY, newValue: "denied" }));
+      expect(choices).toEqual(["granted", "denied"]);
+      expect(window.sessionStorage.getItem(ATTRIBUTION_KEY)).toBeNull();
+      window.localStorage.clear();
+      window.dispatchEvent(new StorageEvent("storage", { key: null }));
+      expect(choices).toEqual(["granted", "denied", null]);
+    } finally { stop(); }
+    window.dispatchEvent(new StorageEvent("storage", { key: TRACKING_CONSENT_KEY }));
+    expect(choices).toHaveLength(3);
   });
 });
