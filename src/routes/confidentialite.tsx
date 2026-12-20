@@ -130,6 +130,7 @@ function PrivacyRequestPage() {
 
   async function sendCode(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (busy) return;
     setBusy(true); setError("");
     const result = await requestR2FPrivacyCode({ data: { email, language } }).catch(() => ({ ok: false as const, code: "temporarily_unavailable" as const, retryable: true }));
     setBusy(false);
@@ -144,6 +145,7 @@ function PrivacyRequestPage() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (busy) return;
     setBusy(true); setError("");
     const result = await submitR2FPrivacyRequest({ data: {
       email, language, requestId, challengeId, code, action, details: details || undefined,
@@ -182,21 +184,21 @@ function PrivacyRequestPage() {
               {action === "access" && status === "fulfilled" && records.length === 0 && <p className="mt-3 text-sm">{t.noRecords}</p>}
             </section>
           ) : (
-            <form className="mt-8 space-y-5" onSubmit={verificationSent ? submit : sendCode}>
+            <form className="mt-8 space-y-5" onSubmit={verificationSent ? submit : sendCode} aria-busy={busy}>
               <div>
                 <label className="mb-2 block text-sm font-semibold" htmlFor="privacy-email">{t.email}</label>
-                <input id="privacy-email" type="email" required maxLength={254} autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} disabled={verificationSent} className="w-full rounded-lg border border-input bg-background px-4 py-3" />
+                <input id="privacy-email" type="email" required maxLength={254} autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} disabled={busy || verificationSent} className="w-full rounded-lg border border-input bg-background px-4 py-3" />
               </div>
               {verificationSent && (
                 <>
                   <p className="rounded-lg bg-secondary/50 p-3 text-sm">{t.verifySent}</p>
                   <div>
                     <label className="mb-2 block text-sm font-semibold" htmlFor="privacy-code">{t.code}</label>
-                    <input id="privacy-code" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} required value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))} className="w-full rounded-lg border border-input bg-background px-4 py-3" />
+                    <input id="privacy-code" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} required disabled={busy} value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))} className="w-full rounded-lg border border-input bg-background px-4 py-3" />
                   </div>
                   <div>
                     <label className="mb-2 block text-sm font-semibold" htmlFor="privacy-action">{t.action}</label>
-                    <select id="privacy-action" value={action} onChange={(event) => setAction(event.target.value as Action)} className="w-full rounded-lg border border-input bg-background px-4 py-3">
+                    <select id="privacy-action" disabled={busy} value={action} onChange={(event) => setAction(event.target.value as Action)} className="w-full rounded-lg border border-input bg-background px-4 py-3">
                       <option value="access">{t.access}</option>
                       <option value="rectification">{t.rectification}</option>
                       <option value="deletion">{t.deletion}</option>
@@ -206,7 +208,7 @@ function PrivacyRequestPage() {
                   {action === "rectification" && (
                     <div>
                       <label className="mb-2 block text-sm font-semibold" htmlFor="privacy-details">{t.details}</label>
-                      <textarea id="privacy-details" required maxLength={4000} value={details} onChange={(event) => setDetails(event.target.value)} rows={4} className="w-full rounded-lg border border-input bg-background px-4 py-3" />
+                      <textarea id="privacy-details" required maxLength={4000} disabled={busy} value={details} onChange={(event) => setDetails(event.target.value)} rows={4} className="w-full rounded-lg border border-input bg-background px-4 py-3" />
                     </div>
                   )}
                 </>
@@ -214,7 +216,7 @@ function PrivacyRequestPage() {
               {error && <p role="alert" className="text-sm font-medium text-destructive">{error}</p>}
               <button type="submit" disabled={busy} className="btn-cta w-full disabled:opacity-60">{busy ? t.wait : verificationSent ? t.submit : t.send}</button>
               {verificationSent && (
-                <button type="button" onClick={() => {
+                <button type="button" disabled={busy} onClick={() => {
                   setVerificationSent(false);
                   setChallengeId("");
                   setRequestId("");

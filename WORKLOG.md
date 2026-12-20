@@ -1,5 +1,7 @@
 # Work log
 
+- 2026-12-20 | Codex (signé) | feat/r2f-privacy-client-20261208 → PR #16 | état de la demande en cours protégé ; recette React simulée passée | Verrouiller le formulaire et le redémarrage pendant l’envoi. Une réponse antérieure ne peut plus remplacer une vérification redémarrée. Le redémarrage est réactivé après un échec. | Attendre la CI exacte et la recette autorisée après mise à disposition du backend TAKATAK.
+
 - 2026-12-20 | Codex (signé) | feat/r2f-privacy-client-20261208 → PR #16 | contrat client corrigé, recette synthétique vérifiée | Lire le requestId renvoyé par la fonction serveur hors de data. Le formulaire poursuit la vérification et une relance de la demande réutilise le même identifiant. | Attendre la CI exacte et la recette autorisée après preuve de migration et configuration TAKATAK.
 
 - 2026-12-08 | ChatGPT @ Chat | PR #16 + master PR #544 (draft) | active | R2F CI 68/68 green; master privacy API + staff workflow CI pending | certify master DB CI, owner SMTP/secrets, retention, LIVE
