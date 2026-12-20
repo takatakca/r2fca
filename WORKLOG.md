@@ -1,5 +1,7 @@
 # Work log
 
+- 2026-12-08 | ChatGPT @ Chat | PR #16 + master PR #544 (draft) | active | R2F CI 68/68 green; master privacy API + staff workflow CI pending | certify master DB CI, owner SMTP/secrets, retention, LIVE
+
 - 2026-12-07 | ChatGPT | PR #15 | PR #15 | CI verte et route export lue | API droits individuels
 
 - 2026-12-07 | ChatGPT | PR #15 | PR #15 | audit SEO permissions et CI documentaire | API identité et droits serveur

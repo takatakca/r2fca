@@ -1,16 +1,16 @@
 # R2F RAPIDE2FIX — Loi 25 release checklist
 
-Status date: 2026-12-08. This is an implementation and evidence checklist, not a legal opinion or a declaration of compliance.
+Status date: 2026-12-20. This is an implementation and evidence checklist, not a legal opinion or a declaration of compliance.
 
 ## Verified source-level implementation
 
 | Control | Evidence | State |
 |---|---|---|
-| Privacy rights entry point | `/confidentialite`, linked in the site footer | Implemented in PR #16; exact-head CI pending |
-| Languages | FR / EN / ES copy and browser language detection | Implemented; automated CI previously passed 68/68 on 225d16a; newer footer/officer copy requires exact-head CI |
-| Rights intake | Email OTP, signed server-to-server API, challenge/request/event ledger | Source code in R2F PR #16 and TAKATAK-V1 PR #544 |
+| Privacy rights entry point | `/confidentialite`, linked in the site footer | Implemented in PR #16. CI on the reconciled branch is pending. |
+| Languages | FR / EN / ES copy and browser language detection | Build, typecheck and 68 tests passed on [the previous R2F head](https://github.com/takatakca/r2fca/actions/runs/48010153760), `6ad802b64878e86098ada75a745995c9a57f0969`. |
+| Rights intake | Email OTP, signed server-to-server API, challenge/request/event ledger | R2F PR #16 and TAKATAK V1 commit [`fc308db`](https://github.com/takatakca/takatak-v1/commit/fc308db02702d18f4023b5669aa096f10405be19). |
 | OTP security | 6-digit code, 5-minute expiry, HMAC hash, 5 attempts, per-email cooldown and hourly limit | Source-level; live SMTP not tested |
-| Tenant isolation | configured client UUID, tenant-filtered queries, composite event FK, RLS and Data API grant revocation | Migration source + CI pending |
+| Tenant isolation | configured client UUID, tenant-filtered queries, composite event FK, RLS and Data API grant revocation | [TAKATAK PR CI passed](https://github.com/takatakca/takatak-v1/actions/runs/50638193291). Production migration evidence is pending. |
 | Staff processing | tenant-scoped dashboard and API, history, audit log, notification, explicit completion attestation | Source-level; staff runtime not tested |
 | Consent withdrawal | marketing consent set to false on matching R2F leads | Source-level and DB regression added |
 | Customer lead intake | optional attribution storage requires an explicit local consent flag; unverified attribution is stripped before TAKATAK submission | Source-level; no external analytics vendor found in the reviewed code paths |
@@ -32,8 +32,8 @@ Status date: 2026-12-08. This is an implementation and evidence checklist, not a
 
 ## Release constraints
 
-- PR #16 and TAKATAK-V1 PR #544 remain drafts; no merge.
-- Migration `20261208010000_r2f_privacy_rights` is source-only; no hosted database was changed.
+- R2F PR #16 is a draft. TAKATAK V1 integrated PR #544 at `fc308db02702d18f4023b5669aa096f10405be19`.
+- Verify the receipt for production migration `20261208010000_r2f_privacy_rights` and the server configuration before testing email verification on the public site.
 - No live SMTP email, customer lead POST, production deploy or real data deletion was performed.
 - Do not close issue #11 or send a `TERMINÉ` notice until the exact production SHA, health, integration and tenant-scoped evidence are confirmed.
 - Do not invent retention periods, processor names/locations, legal identity, consent or deployment facts.
@@ -45,4 +45,3 @@ Commission d'accès à l'information du Québec (CAI):
 - Collecte de renseignements personnels: https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/collecte-renseignements-personnels_entreprises/
 - Conservation et destruction: https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/conservation-destruction-renseignements-personnels
 - Responsabilité de l'entreprise: https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/responsable-protection-renseignements-personnels-entreprise
-
