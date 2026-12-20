@@ -4,6 +4,8 @@ La [CI exacte de main](https://github.com/takatakca/r2fca/actions/runs/505271847
 
 La preuve attendue est la valeur revision complète sur /health, avec service r2f et status ok. /health/integration doit rendre HTTP 200 avec integration configured avant d’aborder la recette autorisée de l’intake. La réception d’une demande se prouve séparément par une référence acceptée dans le bon tenant TAKATAK.
 
+La sonde en lecture seule effectue exactement deux GET, sans suivre de redirections. Elle limite chaque réponse JSON à 8 Kio, conserve le statut HTTP dans le reçu et refuse les réponses volumineuses ou d’un autre type. Le correctif a été vérifié sur des réponses simulées. Les observations publiques du 20 décembre restent celles consignées dans le relevé.
+
 ## Successor release check — 2026-12-14
 
 - Main `3c2b110059ca9096ebb0a26ba22c945ce0d2e377`; CI #47669105617 SUCCESS (verify job, 55/55 tests).

@@ -1,5 +1,7 @@
 # Work log
 
+- 2026-12-20 | Codex (signé) | docs/r2f-live-successor-20261214 → PR #17 | sonde GET publique corrigée et vérifiée localement | Valider le type JSON et borner chaque réponse à 8 Kio. Les sept tests de la sonde passent sans réseau externe. | Attendre la CI exacte et le reçu Coolify. Aucune nouvelle requête publique dans cette passe.
+
 - 2026-12-20 | Codex | docs/r2f-live-successor-20261214 → PR #17 | brouillon aligné sur #15, sept GET publics à 503 | réconcilier les preuves de source, de CI et de production | budget Actions et reçu Coolify à confirmer sous autorisation propriétaire avant livraison
 
 - 2026-12-08 | ChatGPT @ Chat | PR #16 + master PR #544 (draft) | active | R2F CI 68/68 green; master privacy API + staff workflow CI pending | certify master DB CI, owner SMTP/secrets, retention, LIVE
