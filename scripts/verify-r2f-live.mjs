@@ -31,7 +31,8 @@ async function readHealthJson(response) {
       if (size > MAX_HEALTH_BYTES) return null;
       text += decoder.decode(value, { stream: true });
     }
-  } catch {
+  } catch (error) {
+    if (error?.name === "TimeoutError") throw error;
     return null;
   } finally {
     await reader.cancel().catch(() => {});
@@ -40,23 +41,28 @@ async function readHealthJson(response) {
 }
 
 async function readStatus(path, request) {
+  const signal = AbortSignal.timeout(8000);
+  let status = null;
   try {
     const response = await request(`${LIVE_URL}${path}`, {
       method: "GET",
       redirect: "error",
       cache: "no-store",
-      signal: AbortSignal.timeout(8000),
+      signal,
     });
+    status = response.status;
     const body = await readHealthJson(response);
     // Never return upstream bodies: they could contain unanticipated private data.
-    return { http_status: response.status, body };
-  } catch {
-    return { http_status: null, body: null };
+    const error = status !== 200 ? "http" : body === null ? "invalid_response" : null;
+    return { http_status: status, body, error };
+  } catch (error) {
+    const timedOut = signal.aborted || error?.name === "TimeoutError";
+    return { http_status: status, body: null, error: timedOut ? "timeout" : "network" };
   }
 }
 
 export async function auditR2FLive(expectedSha, { request = fetch } = {}) {
-  if (!SHA_RE.test(expectedSha)) {
+  if (typeof expectedSha !== "string" || !SHA_RE.test(expectedSha)) {
     throw new TypeError("A full 40-character lowercase Git SHA is required.");
   }
 
@@ -90,6 +96,8 @@ export async function auditR2FLive(expectedSha, { request = fetch } = {}) {
     served_revision: servedRevision,
     health_http_status: health.http_status,
     integration_http_status: integration.http_status,
+    health_error: health.error,
+    integration_error: integration.error,
     app_healthy: appHealthy,
     configuration_present: configurationPresent,
     revision_matches: revisionMatches,

@@ -1,3 +1,7 @@
+## R2F #17 · 20 décembre 2026 · 17 h 14 HNE · signé Codex
+
+Les deux GET /health et /health/integration ont répondu 503 entre 22 h 14 min 16 s et 22 h 14 min 20 s UTC. Aucune révision confirmée ni livraison effectuée.
+
 ## Publication et preuve publique au 20 décembre 2026
 
 La [CI exacte de main](https://github.com/takatakca/r2fca/actions/runs/50527184798/job/155905342336) s’est arrêtée avant toute étape. Le [workflow Coolify du même commit](https://github.com/takatakca/r2fca/actions/runs/50527203731) a été ignoré. Les sept GET et leurs résultats sont consignés dans le [relevé du 20 décembre](./R2F_LIVE_SUCCESSOR_2026-12-14.md#20-décembre-2026--preuves-actuelles).

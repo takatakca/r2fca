@@ -1,3 +1,7 @@
+## R2F #17 · 20 décembre 2026 · 17 h 14 HNE · signé Codex
+
+Attendre la CI de la nouvelle tête et le retour des deux routes de santé. Comparer la révision publique au main courant avant revue.
+
 ## Priorités vérifiées le 20 décembre 2026
 
 - **R2F-004/005 et #11.** Confirmer la cible Coolify et l’image de retour auprès de l’opérateur. Après rétablissement de l’origine, obtenir le SHA exact et la santé de l’intégration. Une référence de demande dans le bon tenant reste une opération séparée soumise à autorisation.

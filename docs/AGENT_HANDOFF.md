@@ -1,3 +1,7 @@
+## R2F #17 · 20 décembre 2026 · 17 h 14 HNE · signé Codex
+
+La sonde distingue HTTP, réseau, délai dépassé et réponse illisible. Les neuf tests ciblés passent.
+
 ## Relève du 20 décembre 2026
 
 #17 reprend le travail documentaire après la fusion de #15. Les directives de langue, d’inscription, d’aide et de confidentialité intégrées à main sont conservées. Le [relevé du 20 décembre](./R2F_LIVE_SUCCESSOR_2026-12-14.md#20-décembre-2026--preuves-actuelles) donne les sept réponses publiques, la cause de l’arrêt de CI et les SHA des PR associées.

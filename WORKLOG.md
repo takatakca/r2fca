@@ -1,5 +1,7 @@
 # Work log
 
+- 2026-12-20 | Codex | docs/r2f-live-successor-20261214 → PR #17 | brouillon | diagnostic HTTP, réseau et délai, 9/9 tests ciblés, deux GET 503 | attendre CI et santé publique
+
 - 2026-12-20 | Codex (signé) | docs/r2f-live-successor-20261214 → PR #17 | sonde GET publique corrigée et vérifiée localement | Valider le type JSON et borner chaque réponse à 8 Kio. Les sept tests de la sonde passent sans réseau externe. | Attendre la CI exacte et le reçu Coolify. Aucune nouvelle requête publique dans cette passe.
 
 - 2026-12-20 | Codex | docs/r2f-live-successor-20261214 → PR #17 | brouillon aligné sur #15, sept GET publics à 503 | réconcilier les preuves de source, de CI et de production | budget Actions et reçu Coolify à confirmer sous autorisation propriétaire avant livraison

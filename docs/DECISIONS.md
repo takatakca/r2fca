@@ -1,3 +1,7 @@
+## R2F #17 · 20 décembre 2026 · 17 h 14 HNE · signé Codex
+
+Conserver le statut HTTP après expiration du flux. Ne jamais exposer les messages d’erreur distants. Refuser les SHA de type non textuel avant tout accès réseau.
+
 ## 20 décembre 2026 — Portée de la relève #17
 
 Conserver les décisions et le code de #15. La relève #17 rapproche les sources et les observations publiques après sa fusion. La disponibilité de la CI dépend du budget Actions. La décision de mise en production dépend toujours de la cible Coolify attestée et de l’autorisation du propriétaire. Les opérations SMTP, la migration, la validation juridique et les envois restent soumis aux accords prévus. Voir le [relevé du 20 décembre](./R2F_LIVE_SUCCESSOR_2026-12-14.md#20-décembre-2026--preuves-actuelles).

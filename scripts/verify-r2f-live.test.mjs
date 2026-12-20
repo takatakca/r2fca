@@ -58,6 +58,7 @@ describe("R2F LIVE read-only audit", () => {
     });
     expect(result.read_only_checks_passed).toBe(false);
     expect(result.integration_http_status).toBe(null);
+    expect(result.integration_error).toBe("network");
     expect(JSON.stringify(result)).not.toMatch(/secret|private/);
   });
 
@@ -70,6 +71,7 @@ describe("R2F LIVE read-only audit", () => {
         }),
     });
     expect(result.health_http_status).toBe(200);
+    expect(result.health_error).toBe("invalid_response");
     expect(result.app_healthy).toBe(false);
     expect(result.read_only_checks_passed).toBe(false);
   });
@@ -98,9 +100,36 @@ describe("R2F LIVE read-only audit", () => {
     expect(JSON.stringify(result)).not.toContain("privateDiagnostic");
   });
 
+  it("separates gateway HTTP failures from timeouts before headers", async () => {
+    const result = await auditR2FLive(SHA, {
+      request: async (url) => {
+        if (url.endsWith("/integration")) throw new DOMException("private", "TimeoutError");
+        return new Response("private", { status: 503 });
+      },
+    });
+    expect(result.health_http_status).toBe(503);
+    expect(result.health_error).toBe("http");
+    expect(result.integration_http_status).toBeNull();
+    expect(result.integration_error).toBe("timeout");
+    expect(JSON.stringify(result)).not.toContain("private");
+  });
+
+  it("preserves the status when a JSON stream times out after headers", async () => {
+    const result = await auditR2FLive(SHA, {
+      request: async () => new Response(new ReadableStream({
+        start(controller) { controller.error(new DOMException("private", "TimeoutError")); },
+      }), { headers: { "content-type": "application/json" } }),
+    });
+    expect(result.health_http_status).toBe(200);
+    expect(result.health_error).toBe("timeout");
+    expect(result.read_only_checks_passed).toBe(false);
+    expect(JSON.stringify(result)).not.toContain("private");
+  });
+
   it("rejects missing or malformed expected SHA before any HTTP call", async () => {
     const request = vi.fn();
     await expect(auditR2FLive("main", { request })).rejects.toThrow("40-character");
+    await expect(auditR2FLive([SHA], { request })).rejects.toThrow("40-character");
     expect(request).not.toHaveBeenCalled();
   });
 });

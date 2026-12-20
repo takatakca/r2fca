@@ -1,3 +1,7 @@
+## R2F #17 · 20 décembre 2026 · 17 h 14 HNE · signé Codex
+
+Avant correctif, tête ba51a646ee9ee5c8d42272180dc289afda116cfe, CI 50677550550 sans exécuteur. Main 9ef0679fd29df7a9fcc1d201d8561c5158a1b742.
+
 ## État vérifié le 20 décembre 2026
 
 Main est à 9ef0679fd29df7a9fcc1d201d8561c5158a1b742 après #15. Le job CI du commit n’a pas démarré à cause du budget Actions. La livraison Coolify associée a été ignorée. Sept GET publics ont renvoyé HTTP 503 en text/plain à 15 h 40 UTC. La révision servie et l’état de l’intégration restent inconnus. Voir le [relevé du 20 décembre](./R2F_LIVE_SUCCESSOR_2026-12-14.md#20-décembre-2026--preuves-actuelles) pour les routes et les références exactes.
