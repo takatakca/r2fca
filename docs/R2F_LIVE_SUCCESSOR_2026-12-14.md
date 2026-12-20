@@ -1,5 +1,33 @@
 # R2F.CA — Successor checkpoint — 2026-12-14
 
+## 20 décembre 2026 — preuves actuelles
+
+### GitHub
+
+- [#15](https://github.com/takatakca/r2fca/pull/15) est fusionnée depuis le 19 décembre à 19 h 02 UTC. Le main vérifié avant et après les GET est 9ef0679fd29df7a9fcc1d201d8561c5158a1b742.
+- La [CI exacte de main](https://github.com/takatakca/r2fca/actions/runs/50527184798/job/155905342336) indique zéro étape et runner_id à 0. L’annotation GitHub indique que le budget Actions empêche le démarrage du job. Le [workflow Coolify du même SHA](https://github.com/takatakca/r2fca/actions/runs/50527203731) a été ignoré. La [CI précédente de #17](https://github.com/takatakca/r2fca/actions/runs/49299850592/job/151690135784) n’avait pas démarré non plus et porte une annotation de facturation ou de plafond de dépenses.
+- [R2F #16](https://github.com/takatakca/r2fca/pull/16) est ouverte en brouillon sur 6ad802b64878e86098ada75a745995c9a57f0969. [TAKATAK V1 #544](https://github.com/takatakca/takatak-v1/pull/544) est ouverte hors brouillon sur 283e2f90eb75c9acc5c60fb43c9dfb7f7c69d100. L’approbation propriétaire, la validation juridique et les opérations SMTP et migration restent des étapes distinctes.
+
+### Production
+
+Relevé du 20 décembre 2026 à 15 h 40 min 18 s UTC. Les requêtes étaient des GET anonymes sans suivi des redirections.
+
+| URL | HTTP | Type |
+| --- | --- | --- |
+| https://r2f.ca/ | 503 | text/plain |
+| https://www.r2f.ca/ | 503 | text/plain |
+| https://r2f.ca/comparer-soumissions | 503 | text/plain |
+| https://r2f.ca/confidentialite | 503 | text/plain |
+| https://r2f.ca/health | 503 | text/plain |
+| https://r2f.ca/health/integration | 503 | text/plain |
+| https://r2f.ca/release.json | 503 | text/plain |
+
+Les réponses ne donnent ni révision ni état d’intégration. Le contrat de vérification du dépôt utilise le champ revision de /health et le champ integration de /health/integration. Ces GET ne déterminent pas la cause de l’indisponibilité. Le [ticket #11](https://github.com/takatakca/r2fca/issues/11) reste ouvert. Le prochain reçu doit identifier la ressource Coolify R2F existante, l’image active et le retour arrière. Après reprise publique, il reste à confirmer la révision et une intégration configurée. Toute soumission de recette et sa référence dans le bon tenant exigent un accord spécifique.
+
+Signé Codex / TAKATAK — relève R2F, 20 décembre 2026.
+
+## Archive du 14 décembre 2026
+
 **Verdict: NO-GO / NOT LIVE / not certified 100%.** This checkpoint records read-only verification only. No customer request was submitted, no email was sent, no secret was read, no migration was applied, and no production configuration, DNS, merge or deployment was changed.
 
 ## Scope selection and non-duplication

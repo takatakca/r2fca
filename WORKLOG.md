@@ -1,5 +1,40 @@
 # Work log
 
+- 2026-12-20 | Codex | docs/r2f-live-successor-20261214 → PR #17 | brouillon aligné sur #15, sept GET publics à 503 | réconcilier les preuves de source, de CI et de production | budget Actions et reçu Coolify à confirmer sous autorisation propriétaire avant livraison
+
+- 2026-12-08 | ChatGPT @ Chat | PR #16 + master PR #544 (draft) | active | R2F CI 68/68 green; master privacy API + staff workflow CI pending | certify master DB CI, owner SMTP/secrets, retention, LIVE
+
+- 2026-12-07 | ChatGPT | PR #15 | PR #15 | CI verte et route export lue | API droits individuels
+
+- 2026-12-07 | ChatGPT | PR #15 | PR #15 | audit SEO permissions et CI documentaire | API identité et droits serveur
+
+- 2026-12-07 | ChatGPT | PR #15 | PR #15 | CI 64/64, concurrent actualisé, coordination #538 | droits serveur et LIVE
+
+- 2026-12-07 | ChatGPT | PR #15 | PR #15 | 63/64, locale fix, master issue #538 | CI nouvelle et contrat
+
+- 2026-12-07 | ChatGPT | PR #15 | PR #15 | relance 403, tests huit étapes ajoutés | CI nouvelle, maître ES, droits
+
+- 2026-12-07 | ChatGPT | PR #15 | PR #15 | CI 61/61, maître FR/EN confirmé, tests ajoutés | CI nouvelle, droits et LIVE
+
+- 2026-12-07 | ChatGPT | PR #15 | PR #15 | TS2345 corrigé en code, catégories et erreurs traduites | CI, maître ES, droits et LIVE
+
+- 2026-12-07 | ChatGPT | PR #15 | PR #15 | CI 61/61, options traduites | CI nouvelle, catégories, droits, Drive
+
+- 2026-12-07 | ChatGPT | PR #15 | PR #15 | CI npm 404 relancée, politique préliminaire et traductions partielles | CI, droits, options et LIVE
+
+- 2026-12-07 | ChatGPT | PR #15 | PR #15 | CI 60/60, test retrait inter-onglets ajouté | CI nouvelle, traductions et politique
+
+- 2026-12-07 | ChatGPT | PR #15 | PR #15 | CI précédente 58/58, tests serveur ajoutés | CI nouvelle, inter-onglets, politique et traductions
+
+- 2026-12-07 | ChatGPT | PR #15 | PR #15 correctifs poussés | CI 55/57 ancienne, retrait inter-onglets, serveur fail closed | CI nouvelle, tests serveur, politique et traductions
+
+- 2026-12-07 | ChatGPT | PR #15 | code et tests poussés, CI non vérifiée | consentement capture/retrait/réessais | audit serveur, politique, traductions, Drive quota et LIVE
+
+- 2026-12-07 | ChatGPT | PR #15 | PR #15 code partiel, CI non certifiée | Header et préférences/attribution | audit capture amont, tests, politique et LIVE
+
+- 2026-12-07 | ChatGPT (GPT-6) pour Taktak | docs/r2f-sitewide-directives-20261207 → PR à ouvrir | documentation créée, fonctionnalités sitewide non publiées | Vérification publique accueil r2f.ca (français); inspection Header/LeadForm; aucun montant de rabais ni route privacy/inscription confirmé; note des exigences FR/EN/ES, popup, aide mobile et Loi 25 | prochaine étape : concevoir/implémenter les fonctions essentielles sur branche dédiée; inscription/avantage et détails juridiques à confirmer; aucune publication LIVE ni action externe
+
+
 Newest first, one line per piece of work. Rule: `AGENTS.md` › Work log rule.
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 

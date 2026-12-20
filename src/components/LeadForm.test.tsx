@@ -20,6 +20,7 @@ vi.mock("@tanstack/react-router", async () => {
 
 afterEach(() => {
   cleanup();
+  document.documentElement.lang = "fr";
   vi.clearAllMocks();
   window.sessionStorage.clear();
 });
@@ -83,5 +84,37 @@ describe("R2F request retries", () => {
     expect(submitMock.mock.calls[0]?.[0]?.data?.contact?.email).toBe("marie@example.test");
     expect(submitMock.mock.calls[0]?.[0]?.data?.project?.postalCode).toBe("H8N 1A1");
     expect(navigateMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("lead form language display", () => {
+  it.each([
+    ["fr", "J'ai un problème", "Continuer", "Plomberie", "Maison", "Code postal", "Ville", "Dans les prochains jours", "Prénom", "Nom", "Courriel", "Envoyer ma demande"],
+    ["en", "I have a problem", "Continue", "Plumbing", "House", "Postal code", "City", "In the next few days", "First name", "Last name", "Email", "Send my request"],
+    ["es", "Tengo un problema", "Continuar", "Fontanería", "Casa", "Código postal", "Ciudad", "En los próximos días", "Nombre", "Apellido", "Correo electrónico", "Enviar mi solicitud"],
+  ])("renders all eight steps in %s", (lang, need, nextLabel, service, property, postal, city, timing, first, last, email, send) => {
+    document.documentElement.lang = lang;
+    render(<LeadForm />);
+    fireEvent.click(screen.getByRole("button", { name: need }));
+    fireEvent.click(screen.getByRole("button", { name: nextLabel }));
+    fireEvent.click(screen.getByRole("button", { name: service }));
+    const advance = () => fireEvent.click(screen.getByRole("button", { name: nextLabel }));
+    advance();
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "Test description for plumbing" } });
+    advance();
+    fireEvent.click(screen.getByRole("button", { name: property }));
+    advance();
+    fireEvent.change(screen.getByLabelText(postal), { target: { value: "H8N1A1" } });
+    fireEvent.change(screen.getByLabelText(city), { target: { value: "Montréal" } });
+    advance();
+    fireEvent.click(screen.getByRole("button", { name: timing }));
+    advance();
+    fireEvent.change(screen.getByLabelText(first), { target: { value: "Marie" } });
+    fireEvent.change(screen.getByLabelText(last), { target: { value: "Test" } });
+    fireEvent.change(screen.getByLabelText(email), { target: { value: "test@example.test" } });
+    fireEvent.click(screen.getAllByRole("checkbox")[0]!);
+    advance();
+    expect(screen.getByRole("button", { name: send })).toBeTruthy();
+    expect(submitMock).not.toHaveBeenCalled();
   });
 });

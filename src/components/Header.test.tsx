@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ReactNode } from "react";
 import { Header } from "./Header";
 
@@ -20,9 +20,28 @@ vi.mock("@tanstack/react-router", async () => {
   };
 });
 
-afterEach(() => cleanup());
+beforeEach(() => {
+  localStorage.clear();
+  vi.spyOn(navigator, "language", "get").mockReturnValue("fr-CA");
+});
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+  vi.restoreAllMocks();
+});
 
 describe("R2F mobile navigation accessibility", () => {
+  it("uses browser language and persists explicit selection", () => {
+    vi.spyOn(navigator, "language", "get").mockReturnValue("en-CA");
+    const first = render(<Header />);
+    expect(screen.getByRole("button", { name: "Open menu" })).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "es" } });
+    expect(screen.getByRole("button", { name: "Abrir menú" })).toBeInTheDocument();
+    expect(localStorage.getItem("r2f-language")).toBe("es");
+    first.unmount();
+    render(<Header />);
+    expect(screen.getByRole("button", { name: "Abrir menú" })).toBeInTheDocument();
+  });
   it("exposes expanded state and returns focus to the trigger after Escape", () => {
     render(<Header />);
     const open = screen.getByRole("button", { name: "Ouvrir le menu" });
