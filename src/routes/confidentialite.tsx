@@ -135,7 +135,7 @@ function PrivacyRequestPage() {
     setBusy(false);
     if (!result.ok) { setError(result.code === "rate_limited" ? t.waitBeforeRetry : t.error); return; }
     const id = result.data["challengeId"];
-    const idempotencyKey = result.data["requestId"];
+    const idempotencyKey = result.requestId;
     if (typeof id !== "string" || typeof idempotencyKey !== "string") { setError(t.error); return; }
     setChallengeId(id);
     setRequestId(idempotencyKey);
