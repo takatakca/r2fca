@@ -1,3 +1,15 @@
+## R2F #17 · 20 décembre 2026 · 17 h 14 HNE · signé Codex
+
+Avant correctif, tête ba51a646ee9ee5c8d42272180dc289afda116cfe, CI 50677550550 sans exécuteur. Main 9ef0679fd29df7a9fcc1d201d8561c5158a1b742.
+
+## État vérifié le 20 décembre 2026
+
+Main est à 9ef0679fd29df7a9fcc1d201d8561c5158a1b742 après #15. Le job CI du commit n’a pas démarré à cause du budget Actions. La livraison Coolify associée a été ignorée. Sept GET publics ont renvoyé HTTP 503 en text/plain à 15 h 40 UTC. La révision servie et l’état de l’intégration restent inconnus. Voir le [relevé du 20 décembre](./R2F_LIVE_SUCCESSOR_2026-12-14.md#20-décembre-2026--preuves-actuelles) pour les routes et les références exactes.
+
+## Successor audit — 2026-12-14 (NO-GO / NOT LIVE)
+
+Current main: `3c2b110059ca9096ebb0a26ba22c945ce0d2e377`; exact CI #47669105617 SUCCESS (12/12 files, 55/55 tests); Coolify deploy #47669214650 SKIPPED. PR #16 and TAKATAK V1 PR #544 remain draft/unmerged. Fresh public health/integration/manifest and comparator-route proof unavailable; do not claim 100% LIVE. See [successor checkpoint](./R2F_LIVE_SUCCESSOR_2026-12-14.md) for evidence and exact owner gates.
+
 # R2F.CA — État réel du projet
 
 ## État consolidé après fusion — 2026-12-06 (signature ChatGPT GPT-6)

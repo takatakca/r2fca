@@ -1,3 +1,19 @@
+## R2F #17 · 20 décembre 2026 · 17 h 14 HNE · signé Codex
+
+La sonde distingue HTTP, réseau, délai dépassé et réponse illisible. Les neuf tests ciblés passent.
+
+## Relève du 20 décembre 2026
+
+#17 reprend le travail documentaire après la fusion de #15. Les directives de langue, d’inscription, d’aide et de confidentialité intégrées à main sont conservées. Le [relevé du 20 décembre](./R2F_LIVE_SUCCESSOR_2026-12-14.md#20-décembre-2026--preuves-actuelles) donne les sept réponses publiques, la cause de l’arrêt de CI et les SHA des PR associées.
+
+Pour reprendre la livraison, obtenir le reçu de la ressource Coolify R2F existante, avec la révision active et l’image de retour. Après rétablissement de l’origine, vérifier la même révision par GET /health puis l’état de /health/integration. Toute soumission synthétique et sa vérification dans le tenant TAKATAK sont soumises à un accord distinct.
+
+## Successor handoff — 2026-12-14 (NO-GO / NOT LIVE)
+
+The latest verified source is main `3c2b110059ca9096ebb0a26ba22c945ce0d2e377`; CI #47669105617 SUCCESS (55/55 tests); Coolify deploy #47669214650 SKIPPED. PR #16 (R2F privacy client) and TAKATAK V1 PR #544 remain draft/unmerged. Issue #11 remains open. Direct health/integration/manifest and comparator routes could not be freshly verified; last-week homepage crawl is not release proof.
+
+Read [R2F_LIVE_SUCCESSOR_2026-12-14.md](./R2F_LIVE_SUCCESSOR_2026-12-14.md) before continuing. Do not repeat PR #16 work or merge PR #16/#544. Next: obtain app-scoped read-only Coolify evidence (app/repo/branch/domain/image/SHA/rollback), then perform GET-only release checks. Any synthetic lead POST, private config, SMTP activation, migration or deployment needs its own explicit owner approval. No email, customer send, purchase, reset, logout, secrets or production writes.
+
 # R2F.CA — AGENT HANDOFF / Relève après PR #13 (2026-12-06)
 
 ## État consolidé après fusion — 2026-12-06 (signature ChatGPT GPT-6)

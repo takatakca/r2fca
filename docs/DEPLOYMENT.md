@@ -1,3 +1,24 @@
+## R2F #17 · 20 décembre 2026 · 17 h 14 HNE · signé Codex
+
+Les deux GET /health et /health/integration ont répondu 503 entre 22 h 14 min 16 s et 22 h 14 min 20 s UTC. Aucune révision confirmée ni livraison effectuée.
+
+## Publication et preuve publique au 20 décembre 2026
+
+La [CI exacte de main](https://github.com/takatakca/r2fca/actions/runs/50527184798/job/155905342336) s’est arrêtée avant toute étape. Le [workflow Coolify du même commit](https://github.com/takatakca/r2fca/actions/runs/50527203731) a été ignoré. Les sept GET et leurs résultats sont consignés dans le [relevé du 20 décembre](./R2F_LIVE_SUCCESSOR_2026-12-14.md#20-décembre-2026--preuves-actuelles).
+
+La preuve attendue est la valeur revision complète sur /health, avec service r2f et status ok. /health/integration doit rendre HTTP 200 avec integration configured avant d’aborder la recette autorisée de l’intake. La réception d’une demande se prouve séparément par une référence acceptée dans le bon tenant TAKATAK.
+
+La sonde en lecture seule effectue exactement deux GET, sans suivre de redirections. Elle limite chaque réponse JSON à 8 Kio, conserve le statut HTTP dans le reçu et refuse les réponses volumineuses ou d’un autre type. Le correctif a été vérifié sur des réponses simulées. Les observations publiques du 20 décembre restent celles consignées dans le relevé.
+
+## Successor release check — 2026-12-14
+
+- Main `3c2b110059ca9096ebb0a26ba22c945ce0d2e377`; CI #47669105617 SUCCESS (verify job, 55/55 tests).
+- Coolify deploy #47669214650 = **SKIPPED**. No production SHA, rollback or current integration status is proved.
+- Direct GETs for `/health`, `/health/integration`, `/release.json` and `/comparer-soumissions` were inaccessible via the available public reader; homepage result was crawled last week and is not fresh.
+- Do not claim LIVE or 100% complete. Next: obtain authorized app-scoped Coolify read-only evidence and a functioning public verification path; check exact served SHA and rollback. No DNS/Coolify change, merge, deploy, POST or secret access without explicit authorization.
+
+Evidence: [successor checkpoint](./R2F_LIVE_SUCCESSOR_2026-12-14.md).
+
 # Déploiement R2F.CA — Procédure et preuves
 
 ## Certificat de release GitHub — 2026-12-06, agent ChatGPT (GPT-6)
