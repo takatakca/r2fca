@@ -148,7 +148,8 @@ function PrivacyRequestPage() {
     if (busy) return;
     setBusy(true); setError("");
     const result = await submitR2FPrivacyRequest({ data: {
-      email, language, requestId, challengeId, code, action, details: details || undefined,
+      email, language, requestId, challengeId, code, action,
+      details: action === "rectification" ? details || undefined : undefined,
     } }).catch(() => ({ ok: false as const, code: "temporarily_unavailable" as const, retryable: true }));
     setBusy(false);
     if (!result.ok) { setError(t.error); return; }

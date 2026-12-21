@@ -116,3 +116,55 @@ it("blocks restart while a privacy decision is pending and unlocks it after fail
   await act(async () => { restart.click(); });
   expect(screen.queryByLabelText("Code à six chiffres")).toBeNull();
 });
+
+it.each(["access", "deletion", "consent_withdrawal", "rectification"] as const)(
+  "submits only visible details for %s",
+  async (action) => {
+    const transport = vi.mocked(sendR2FPrivacyRequestToTakatak);
+    transport
+      .mockResolvedValueOnce({
+        ok: true,
+        data: { ok: true, challengeId: "53b11eb3-27a5-4bc2-8242-cb6844b3fee6" },
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        data: { ok: true, reference: "R2F-SYNTHETIC", status: "received" },
+      });
+
+    const PrivacyRequestPage = Route.options.component!;
+    render(<PrivacyRequestPage />);
+    fireEvent.change(screen.getByLabelText("Adresse courriel associée à votre demande"), {
+      target: { value: "person@example.invalid" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Envoyer un code de vérification" }));
+    fireEvent.change(await screen.findByLabelText("Code à six chiffres"), {
+      target: { value: "123456" },
+    });
+
+    const choice = screen.getByLabelText("Votre demande");
+    const detailsLabel = "Précisions (obligatoires pour une rectification)";
+    const draft = "Précision fictive pour la rectification";
+    fireEvent.change(choice, { target: { value: "rectification" } });
+    fireEvent.change(screen.getByLabelText(detailsLabel), { target: { value: draft } });
+    fireEvent.change(choice, {
+      target: { value: action === "rectification" ? "access" : action },
+    });
+    expect(screen.queryByLabelText(detailsLabel)).toBeNull();
+
+    if (action === "rectification") {
+      fireEvent.change(choice, { target: { value: "rectification" } });
+      expect(screen.getByLabelText<HTMLTextAreaElement>(detailsLabel).value).toBe(draft);
+    }
+    fireEvent.click(screen.getByRole("button", { name: "Envoyer ma demande" }));
+    expect(await screen.findByText("R2F-SYNTHETIC")).toBeTruthy();
+
+    expect(transport).toHaveBeenNthCalledWith(
+      2,
+      expect.objectContaining({
+        operation: "submit_request",
+        action,
+        details: action === "rectification" ? draft : null,
+      }),
+    );
+  },
+);
