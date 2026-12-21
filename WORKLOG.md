@@ -1,5 +1,11 @@
 # Work log
 
+- 2026-12-20 | Codex | docs/r2f-live-successor-20261214 → PR #17 | brouillon | diagnostic HTTP, réseau et délai, 9/9 tests ciblés, deux GET 503 | attendre CI et santé publique
+
+- 2026-12-20 | Codex (signé) | docs/r2f-live-successor-20261214 → PR #17 | sonde GET publique corrigée et vérifiée localement | Valider le type JSON et borner chaque réponse à 8 Kio. Les sept tests de la sonde passent sans réseau externe. | Attendre la CI exacte et le reçu Coolify. Aucune nouvelle requête publique dans cette passe.
+
+- 2026-12-20 | Codex | docs/r2f-live-successor-20261214 → PR #17 | brouillon aligné sur #15, sept GET publics à 503 | réconcilier les preuves de source, de CI et de production | budget Actions et reçu Coolify à confirmer sous autorisation propriétaire avant livraison
+
 - 2026-12-08 | ChatGPT @ Chat | PR #16 + master PR #544 (draft) | active | R2F CI 68/68 green; master privacy API + staff workflow CI pending | certify master DB CI, owner SMTP/secrets, retention, LIVE
 
 - 2026-12-07 | ChatGPT | PR #15 | PR #15 | CI verte et route export lue | API droits individuels
@@ -35,6 +41,8 @@
 
 Newest first, one line per piece of work. Rule: `AGENTS.md` › Work log rule.
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
+
+- 2026-12-14 | ChatGPT (GPT-6.2) | docs/r2f-live-successor-20261214 → PR pending | blocked: owner Coolify access / fresh public health path / per-item approval | Main CI 55/55; deploy skipped; PR16/544 draft; direct health, integration, manifest and comparator routes inaccessible; no safe production mutation | Owner: provide app-scoped read-only Coolify evidence and approve each private config or synthetic POST separately
 
 - 2026-12-06 | ChatGPT (GPT-6) pour Taktak | main b0f730ada17 → docs/r2f-live-postmerge-handoff-20261206 | PR #13 fusionnée, CI main 47668766037 verte, CD 47668866315 skipped, pas LIVE prouvé | Comparateur de 3 devis de client + contrôles RBQ déclaratifs + impression locale, source d'un concurrent direct et correctif routeTree/build-first, relève signée GitHub + Drive | étape externe propriétaire : Coolify R2F/rollback/config, SHA public, lead réception tenant avec oui Matt par item, sans achat ni staging
 
