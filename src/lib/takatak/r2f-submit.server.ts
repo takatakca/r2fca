@@ -203,5 +203,23 @@ export async function sendR2FPrivacyRequestToTakatak(
     return { ok: false, code: "rejected", retryable: false };
   }
   if (!isJsonObject(body) || body["ok"] !== true) return { ok: false, code: "invalid_response", retryable: true };
-  return { ok: true, data: body };
+  // Only expose the operation-specific acknowledgement, never arbitrary upstream PII.
+  if (input["operation"] === "request_code") {
+    const challengeId = body["challengeId"];
+    const expires = body["expiresInSeconds"];
+    if (typeof challengeId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(challengeId) ||
+        (expires !== undefined && (typeof expires !== "number" || !Number.isSafeInteger(expires) || expires <= 0)) ||
+        (body["duplicate"] !== undefined && typeof body["duplicate"] !== "boolean")) {
+      return { ok: false, code: "invalid_response", retryable: true };
+    }
+    return { ok: true, data: { ok: true, challengeId, ...(typeof expires === "number" ? { expiresInSeconds: expires } : {}), duplicate: body["duplicate"] === true } };
+  }
+  if (input["operation"] === "submit_request") {
+    const reference = body["reference"];
+    if (typeof reference !== "string" || !/^[A-Za-z0-9-]{8,80}$/.test(reference) || body["status"] !== "received") {
+      return { ok: false, code: "invalid_response", retryable: true };
+    }
+    return { ok: true, data: { ok: true, reference, status: "received" } };
+  }
+  return { ok: false, code: "invalid_response", retryable: false };
 }
