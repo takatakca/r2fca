@@ -13,6 +13,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { clearRequestEntryAttribution, TRACKING_CONSENT_KEY, subscribeTrackingChoice } from "../lib/takatak/r2f-input";
 import appCss from "../styles.css?url";
 import { reportClientError } from "../lib/client-error-reporting";
+import { HelpBubble } from "../components/HelpBubble";
 
 function NotFoundComponent() {
   return (
@@ -140,21 +141,21 @@ function PrivacyPreferences() {
         <p>Nous recueillons les coordonnées et les renseignements sur votre projet que vous fournissez afin de traiter votre demande de service et de vous contacter. Les demandes sont transmises à la plateforme TAKATAK pour leur traitement. Le consentement aux communications marketing est facultatif.</p>
         <p>La mesure des campagnes est facultative et désactivée par défaut. Vous pouvez retirer votre choix ci-dessus. La transmission des données de campagne au serveur est actuellement désactivée.</p>
         <p>Pour demander l'accès, la rectification ou la suppression de renseignements lorsque applicable, ou retirer un consentement, contactez R2F et demandez Pierre Lévesque, responsable de la protection des renseignements personnels. Ne transmettez pas de documents sensibles dans un premier message.</p>
-        <a href="/contact" className="underline">Contacter R2F</a>
+        <a href="/contact" className="underline">Contacter R2F</a> <Link to="/confidentialite" className="ml-3 underline">Exercer mes droits</Link>
       </article>
       <article lang="en" className="space-y-2 py-3">
         <h2 className="font-semibold">Privacy — R2F RAPIDE2FIX</h2>
         <p>We collect the contact and project information you provide to process your service request and contact you. Requests are transmitted to the TAKATAK platform for processing. Consent to marketing communications is optional.</p>
         <p>Campaign measurement is optional and off by default. You can withdraw your choice above. Campaign data transmission to the server is currently disabled.</p>
         <p>To request access, correction or deletion where applicable, or withdraw consent, contact R2F and ask for Pierre Lévesque, the privacy officer. Do not send sensitive documents in your initial message.</p>
-        <a href="/contact" className="underline">Contact R2F</a>
+        <a href="/contact" className="underline">Contact R2F</a> <Link to="/confidentialite" className="ml-3 underline">Exercise my rights</Link>
       </article>
       <article lang="es" className="space-y-2 py-3">
         <h2 className="font-semibold">Privacidad — R2F RAPIDE2FIX</h2>
         <p>Recopilamos los datos de contacto y del proyecto que proporciona para gestionar su solicitud de servicio y comunicarnos con usted. Las solicitudes se transmiten a la plataforma TAKATAK para su tratamiento. El consentimiento para comunicaciones comerciales es opcional.</p>
         <p>La medición de campañas es opcional y está desactivada por defecto. Puede retirar su elección arriba. El envío de datos de campaña al servidor está actualmente desactivado.</p>
         <p>Para solicitar acceso, rectificación o supresión cuando corresponda, o retirar su consentimiento, contacte con R2F y solicite a Pierre Lévesque, responsable de privacidad. No envíe documentos sensibles en el primer mensaje.</p>
-        <a href="/contact" className="underline">Contactar con R2F</a>
+        <a href="/contact" className="underline">Contactar con R2F</a> <Link to="/confidentialite" className="ml-3 underline">Ejercer mis derechos</Link>
       </article>
     </details>
     <p>Responsable / Privacy officer / Responsable: Pierre Lévesque.</p>
@@ -170,6 +171,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <PrivacyPreferences />
+      <HelpBubble />
     </QueryClientProvider>
   );
 }
