@@ -12,16 +12,12 @@ type Config = {
 
 function readConfig(): Config | null {
   const rawOrigin = process.env["TAKATAK_R2F_API_ORIGIN"]?.trim() ?? "";
-  const integrationId =
-    process.env["TAKATAK_R2F_INTEGRATION_ID"]?.trim() ?? "";
+  const integrationId = process.env["TAKATAK_R2F_INTEGRATION_ID"]?.trim() ?? "";
   const secret = process.env["TAKATAK_R2F_INTAKE_SECRET"]?.trim() ?? "";
 
   // Integration identifiers enter HTTP headers: reject control characters and whitespace.
-  if (
-    !rawOrigin ||
-    !/^[A-Za-z0-9._:-]{1,160}$/.test(integrationId) ||
-    secret.length < 32
-  ) return null;
+  if (!rawOrigin || !/^[A-Za-z0-9._:-]{1,160}$/.test(integrationId) || secret.length < 32)
+    return null;
 
   let url: URL;
   try {
@@ -31,9 +27,7 @@ function readConfig(): Config | null {
   }
 
   const local =
-    url.hostname === "localhost" ||
-    url.hostname === "127.0.0.1" ||
-    url.hostname === "::1";
+    url.hostname === "localhost" || url.hostname === "127.0.0.1" || url.hostname === "::1";
 
   if (
     (url.protocol !== "https:" && !(local && url.protocol === "http:")) ||
@@ -75,9 +69,7 @@ export type SubmitR2FResult =
       retryable: boolean;
     };
 
-export async function sendR2FLeadToTakatak(
-  input: R2FSubmission,
-): Promise<SubmitR2FResult> {
+export async function sendR2FLeadToTakatak(input: R2FSubmission): Promise<SubmitR2FResult> {
   const config = readConfig();
   if (!config) {
     return { ok: false, code: "not_configured", retryable: false };
@@ -121,9 +113,11 @@ export async function sendR2FLeadToTakatak(
   }
 
   if (response.ok) {
-    const body = (await response.json().catch(() => null)) as
-      | { accepted?: unknown; reference?: unknown; duplicate?: unknown }
-      | null;
+    const body = (await response.json().catch(() => null)) as {
+      accepted?: unknown;
+      reference?: unknown;
+      duplicate?: unknown;
+    } | null;
     if (
       body?.accepted === true &&
       typeof body.reference === "string" &&
@@ -154,10 +148,20 @@ export async function sendR2FLeadToTakatak(
   return { ok: false, code: "rejected", retryable: false };
 }
 
-export type R2FPrivacyJsonValue = string | number | boolean | null | R2FPrivacyJsonValue[] | { [key: string]: R2FPrivacyJsonValue };
+export type R2FPrivacyJsonValue =
+  string | number | boolean | null | R2FPrivacyJsonValue[] | { [key: string]: R2FPrivacyJsonValue };
 export type R2FPrivacyTransportResult =
   | { ok: true; data: { [key: string]: R2FPrivacyJsonValue } }
-  | { ok: false; code: "not_configured" | "invalid_response" | "rejected" | "rate_limited" | "temporarily_unavailable"; retryable: boolean };
+  | {
+      ok: false;
+      code:
+        | "not_configured"
+        | "invalid_response"
+        | "rejected"
+        | "rate_limited"
+        | "temporarily_unavailable";
+      retryable: boolean;
+    };
 
 /** Signed server-to-server privacy API call; the browser never receives the integration secret. */
 export async function sendR2FPrivacyRequestToTakatak(
@@ -194,29 +198,47 @@ export async function sendR2FPrivacyRequestToTakatak(
     console.error("[r2f-privacy] master transport failed");
     return { ok: false, code: "temporarily_unavailable", retryable: true };
   }
-  const body = await response.json().catch(() => null) as unknown;
+  const body = (await response.json().catch(() => null)) as unknown;
   const isJsonObject = (value: unknown): value is { [key: string]: R2FPrivacyJsonValue } =>
     value !== null && typeof value === "object" && !Array.isArray(value);
   if (!response.ok) {
     if (response.status === 429) return { ok: false, code: "rate_limited", retryable: true };
-    if (response.status >= 500) return { ok: false, code: "temporarily_unavailable", retryable: true };
+    if (response.status >= 500)
+      return { ok: false, code: "temporarily_unavailable", retryable: true };
     return { ok: false, code: "rejected", retryable: false };
   }
-  if (!isJsonObject(body) || body["ok"] !== true) return { ok: false, code: "invalid_response", retryable: true };
+  if (!isJsonObject(body) || body["ok"] !== true)
+    return { ok: false, code: "invalid_response", retryable: true };
   // Only expose the operation-specific acknowledgement, never arbitrary upstream PII.
   if (input["operation"] === "request_code") {
     const challengeId = body["challengeId"];
     const expires = body["expiresInSeconds"];
-    if (typeof challengeId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(challengeId) ||
-        (expires !== undefined && (typeof expires !== "number" || !Number.isSafeInteger(expires) || expires <= 0)) ||
-        (body["duplicate"] !== undefined && typeof body["duplicate"] !== "boolean")) {
+    if (
+      typeof challengeId !== "string" ||
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(challengeId) ||
+      (expires !== undefined &&
+        (typeof expires !== "number" || !Number.isSafeInteger(expires) || expires <= 0)) ||
+      (body["duplicate"] !== undefined && typeof body["duplicate"] !== "boolean")
+    ) {
       return { ok: false, code: "invalid_response", retryable: true };
     }
-    return { ok: true, data: { ok: true, challengeId, ...(typeof expires === "number" ? { expiresInSeconds: expires } : {}), duplicate: body["duplicate"] === true } };
+    return {
+      ok: true,
+      data: {
+        ok: true,
+        challengeId,
+        ...(typeof expires === "number" ? { expiresInSeconds: expires } : {}),
+        duplicate: body["duplicate"] === true,
+      },
+    };
   }
   if (input["operation"] === "submit_request") {
     const reference = body["reference"];
-    if (typeof reference !== "string" || !/^[A-Za-z0-9-]{8,80}$/.test(reference) || body["status"] !== "received") {
+    if (
+      typeof reference !== "string" ||
+      !/^[A-Za-z0-9-]{8,80}$/.test(reference) ||
+      body["status"] !== "received"
+    ) {
       return { ok: false, code: "invalid_response", retryable: true };
     }
     return { ok: true, data: { ok: true, reference, status: "received" } };
