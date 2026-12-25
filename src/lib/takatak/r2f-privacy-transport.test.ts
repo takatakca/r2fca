@@ -14,8 +14,8 @@ function upstream(body: unknown, status = 200) {
   );
 }
 
-const send = (operation: string) =>
-  sendR2FPrivacyRequestToTakatak({ operation, requestId: "r2f-privacy-0001" });
+const send = (operation: string, action?: string) =>
+  sendR2FPrivacyRequestToTakatak({ operation, requestId: "r2f-privacy-0001", action });
 
 afterEach(() => {
   delete process.env["TAKATAK_R2F_API_ORIGIN"];
@@ -50,6 +50,45 @@ describe("privacy acknowledgement isolation", () => {
       ok: true,
       data: { ok: true, reference: "R2F-ABC12345", status: "received" },
     });
+  });
+
+  it("returns the requester's records for a fulfilled access request, minus unknown fields", async () => {
+    upstream({
+      ok: true,
+      reference: "R2F-ABC12345",
+      status: "fulfilled",
+      resultCount: 1,
+      records: [{ id: "1", email: "a@b.test", internalNote: "x" }],
+    });
+    expect(await send("submit_request", "access")).toEqual({
+      ok: true,
+      data: {
+        ok: true,
+        reference: "R2F-ABC12345",
+        status: "fulfilled",
+        records: [{ id: "1", email: "a@b.test" }],
+      },
+    });
+  });
+
+  it("accepts a fulfilled consent withdrawal and a manual access request", async () => {
+    upstream({ ok: true, reference: "R2F-ABC12345", status: "fulfilled" });
+    expect(await send("submit_request", "consent_withdrawal")).toMatchObject({ ok: true });
+    upstream({
+      ok: true,
+      reference: "R2F-ABC12345",
+      status: "received",
+      requiresManualCompletion: true,
+    });
+    expect(await send("submit_request", "access")).toMatchObject({
+      ok: true,
+      data: { requiresManualCompletion: true },
+    });
+  });
+
+  it("rejects a fulfilled access request that carries no records", async () => {
+    upstream({ ok: true, reference: "R2F-ABC12345", status: "fulfilled" });
+    expect(await send("submit_request", "access")).toMatchObject({ code: "invalid_response" });
   });
 
   it.each([

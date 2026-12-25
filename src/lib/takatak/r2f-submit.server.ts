@@ -163,6 +163,21 @@ export type R2FPrivacyTransportResult =
       retryable: boolean;
     };
 
+const PRIVACY_RECORD_FIELDS = [
+  "id",
+  "name",
+  "email",
+  "phone",
+  "message",
+  "status",
+  "priority",
+  "valueCents",
+  "currency",
+  "metadata",
+  "createdAt",
+  "updatedAt",
+];
+
 /** Signed server-to-server privacy API call; the browser never receives the integration secret. */
 export async function sendR2FPrivacyRequestToTakatak(
   input: Record<string, unknown>,
@@ -217,7 +232,7 @@ export async function sendR2FPrivacyRequestToTakatak(
       typeof challengeId !== "string" ||
       !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(challengeId) ||
       (expires !== undefined &&
-        (typeof expires !== "number" || !Number.isSafeInteger(expires) || expires <= 0)) ||
+        (typeof expires !== "number" || !Number.isSafeInteger(expires) || expires < 0)) ||
       (body["duplicate"] !== undefined && typeof body["duplicate"] !== "boolean")
     ) {
       return { ok: false, code: "invalid_response", retryable: true };
@@ -233,15 +248,31 @@ export async function sendR2FPrivacyRequestToTakatak(
     };
   }
   if (input["operation"] === "submit_request") {
+    // Contract: takatak-v1 src/app/api/v1/integrations/r2f/privacy/route.ts.
     const reference = body["reference"];
+    const status = body["status"];
     if (
       typeof reference !== "string" ||
       !/^[A-Za-z0-9-]{8,80}$/.test(reference) ||
-      body["status"] !== "received"
+      (status !== "received" && status !== "fulfilled")
     ) {
       return { ok: false, code: "invalid_response", retryable: true };
     }
-    return { ok: true, data: { ok: true, reference, status: "received" } };
+    const data: { [key: string]: R2FPrivacyJsonValue } = { ok: true, reference, status };
+    if (body["requiresManualCompletion"] === true) data["requiresManualCompletion"] = true;
+    // The verified requester's own data, returned for a completed access request only.
+    if (input["action"] === "access" && status === "fulfilled") {
+      const records = body["records"];
+      if (!Array.isArray(records) || records.length > 500 || !records.every(isJsonObject)) {
+        return { ok: false, code: "invalid_response", retryable: true };
+      }
+      data["records"] = records.map((row) =>
+        Object.fromEntries(
+          PRIVACY_RECORD_FIELDS.filter((key) => key in row).map((key) => [key, row[key]!]),
+        ),
+      );
+    }
+    return { ok: true, data };
   }
   return { ok: false, code: "invalid_response", retryable: false };
 }
