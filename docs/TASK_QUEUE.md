@@ -1,3 +1,7 @@
+## 25 décembre 2026 · Codex · PR #19
+
+Vérifier la CI sur la nouvelle tête de #19. Avant activation, faire valider la liste des champs d’accès, notamment metadata, et le traitement manuel au-delà de 500 fiches. Base de vérification `583f0e14`. CI de cette base réussie, run 51847571830. Aucun déploiement.
+
 ## R2F #17 · 20 décembre 2026 · 17 h 14 HNE · signé Codex
 
 Attendre la CI de la nouvelle tête et le retour des deux routes de santé. Comparer la révision publique au main courant avant revue.

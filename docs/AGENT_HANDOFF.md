@@ -1,3 +1,7 @@
+## 2026-12-25 — PR #19 · Codex
+
+Base de travail `583f0e14f0e84c23201e572565f720640e3c887f`. Opérations inconnues refusées avant le réseau. Contrôle de cohérence du nombre de fiches renvoyées pour une demande d’accès traitée. 5 échecs reproduits puis 10/10 tests Node sur transport simulé. Vérifier la CI et faire approuver le périmètre des champs avant publication. Aucune mise en production par cette intervention.
+
 ## R2F #17 · 20 décembre 2026 · 17 h 14 HNE · signé Codex
 
 La sonde distingue HTTP, réseau, délai dépassé et réponse illisible. Les neuf tests ciblés passent.

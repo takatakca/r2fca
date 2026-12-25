@@ -91,6 +91,34 @@ describe("privacy acknowledgement isolation", () => {
     expect(await send("submit_request", "access")).toMatchObject({ code: "invalid_response" });
   });
 
+  it("does not transmit an unknown operation", async () => {
+    upstream({ ok: true });
+    expect(await send("unknown_operation")).toMatchObject({ ok: false, retryable: false });
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it.each([0, 2, "1", null])("rejects inconsistent access record count %j", async (resultCount) => {
+    upstream({
+      ok: true,
+      reference: "R2F-ABC12345",
+      status: "fulfilled",
+      resultCount,
+      records: [{ id: "1" }],
+    });
+    expect(await send("submit_request", "access")).toMatchObject({ code: "invalid_response" });
+  });
+
+  it("allows a verified empty access response", async () => {
+    upstream({
+      ok: true,
+      reference: "R2F-ABC12345",
+      status: "fulfilled",
+      resultCount: 0,
+      records: [],
+    });
+    expect(await send("submit_request", "access")).toMatchObject({ ok: true, data: { records: [] } });
+  });
+
   it.each([
     ["request_code", { ok: true }],
     ["request_code", { ok: true, challengeId: "not-a-uuid" }],

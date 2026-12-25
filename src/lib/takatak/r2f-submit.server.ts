@@ -188,6 +188,9 @@ export async function sendR2FPrivacyRequestToTakatak(
   if (!/^[A-Za-z0-9._:-]{8,160}$/.test(requestId)) {
     return { ok: false, code: "rejected", retryable: false };
   }
+  if (input["operation"] !== "request_code" && input["operation"] !== "submit_request") {
+    return { ok: false, code: "invalid_response", retryable: false };
+  }
   const rawBody = JSON.stringify(input);
   const timestamp = String(Math.floor(Date.now() / 1000));
   const signature = createHmac("sha256", config.secret)
@@ -263,7 +266,13 @@ export async function sendR2FPrivacyRequestToTakatak(
     // The verified requester's own data, returned for a completed access request only.
     if (input["action"] === "access" && status === "fulfilled") {
       const records = body["records"];
-      if (!Array.isArray(records) || records.length > 500 || !records.every(isJsonObject)) {
+      const count = body["resultCount"];
+      if (
+        !Array.isArray(records) ||
+        records.length > 500 ||
+        (count !== undefined && count !== records.length) ||
+        !records.every(isJsonObject)
+      ) {
         return { ok: false, code: "invalid_response", retryable: true };
       }
       data["records"] = records.map((row) =>
