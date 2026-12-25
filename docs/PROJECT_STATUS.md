@@ -1,3 +1,7 @@
+## 25 décembre 2026 · Codex · PR #19
+
+Le transport refuse une opération inconnue avant tout envoi. Une réponse d’accès avec un total fourni doit contenir exactement ce nombre de fiches. Dix tests locaux réussis avec des données inventées. Base de vérification `583f0e14`. CI de cette base réussie, run 51847571830. Aucun déploiement.
+
 ## R2F #17 · 20 décembre 2026 · 17 h 14 HNE · signé Codex
 
 Avant correctif, tête ba51a646ee9ee5c8d42272180dc289afda116cfe, CI 50677550550 sans exécuteur. Main 9ef0679fd29df7a9fcc1d201d8561c5158a1b742.

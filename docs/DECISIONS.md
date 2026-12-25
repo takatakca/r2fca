@@ -1,3 +1,7 @@
+## 25 décembre 2026 · Codex · PR #19
+
+Le contrat TAKATAK de la révision 0b50f7eb fournit resultCount. En cas de divergence avec la liste reçue pour un accès terminé, refuser la réponse. Le plafond de 500 reste inchangé. Base de vérification `583f0e14`. CI de cette base réussie, run 51847571830. Aucun déploiement.
+
 ## R2F #17 · 20 décembre 2026 · 17 h 14 HNE · signé Codex
 
 Conserver le statut HTTP après expiration du flux. Ne jamais exposer les messages d’erreur distants. Refuser les SHA de type non textuel avant tout accès réseau.

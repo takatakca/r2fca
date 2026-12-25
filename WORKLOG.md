@@ -1,5 +1,8 @@
 # Work log
 
+- 2026-12-25 | Codex | klean/p0-06-privacy-response-20261223 → PR #19 | Opérations inconnues refusées avant le réseau. Contrôle de cohérence du nombre de fiches renvoyées pour une demande d’accès traitée. 5 échecs reproduits puis 10/10 tests Node sur transport simulé. | Vérifier la CI et faire approuver le périmètre des champs avant publication.
+
+- 2026-12-25 | KLEAN | klean/p0-06-privacy-response-20261223 → PR #19 | done | added tests for privacy acknowledgement allowlist | merge only on green exact-head CI; upstream contract still unverified
 - 2026-12-20 | Codex | docs/r2f-live-successor-20261214 → PR #17 | brouillon | diagnostic HTTP, réseau et délai, 9/9 tests ciblés, deux GET 503 | attendre CI et santé publique
 
 - 2026-12-20 | Codex (signé) | docs/r2f-live-successor-20261214 → PR #17 | sonde GET publique corrigée et vérifiée localement | Valider le type JSON et borner chaque réponse à 8 Kio. Les sept tests de la sonde passent sans réseau externe. | Attendre la CI exacte et le reçu Coolify. Aucune nouvelle requête publique dans cette passe.
