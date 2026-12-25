@@ -116,7 +116,10 @@ describe("privacy acknowledgement isolation", () => {
       resultCount: 0,
       records: [],
     });
-    expect(await send("submit_request", "access")).toMatchObject({ ok: true, data: { records: [] } });
+    expect(await send("submit_request", "access")).toMatchObject({
+      ok: true,
+      data: { records: [] },
+    });
   });
 
   it.each([
